@@ -1,0 +1,22 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.next/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
