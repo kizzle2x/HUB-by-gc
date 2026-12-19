@@ -16,3 +16,5 @@
 - [x] Initial repo scaffold & shared Grok Bot + Claude workflow rules (`AGENTS.md`, `CLAUDE.md`, `SPEC.md`, `TASKS.md`) — Grok Bot (`d2edcfb`)
 - [x] Shared repo memory system (`memory/INDEX.md`, `FACTS.md`, `DECISIONS.md`, `log-grok.md`, `log-claude.md`) — Grok Bot (`54b8192`)
 - [x] Lock in v1 Personal OS / iOS-glass Hub vision in `SPEC.md` and split build tasks in `TASKS.md` — Grok Bot
+- [ ] **[Grok Bot — `grok/projects-memory-plugins`]** Wire Projects directory schema, `memory/` markdown loader, and `docs/plugin-research.md` feed into the Hub data layer
+- [ ] **[Claude — `claude/projects-and-radar-ui`]** Add Projects Launcher, Memory Explorer, and Plugin Radar glass views to the sidebar & dashboard

@@ -28,3 +28,11 @@ Transform Kiz's To-Do List into a sleek, futuristic **Personal OS Command Center
 - **Frontend:** Vite + React + TypeScript + Tailwind CSS (fast local dev on Kiz's ASUS ROG Strix, zero-cost deployment to Cloudflare Pages or Vercel, PWA-ready for phone home screen).
 - **Scaffolding Rule:** Initial app scaffold MUST be generated via a single Python generator script (`scripts/scaffold_app.py`), verified, and then iterated via direct edits.
 - **State / Storage (v1):** Clean JSON/localStorage persistence with easy import/export and a seed dataset migrated from Kiz's existing To-Do List so it feels alive immediately (ready to wire to Supabase / Cloudflare D1 in v2 for live multi-device sync).
+
+## 5. Additional Core Modules (Added 2026-12-19)
+5. **Projects Launcher & Hub**
+   - Central directory of all Kiz's projects (GitHub repos, live app URLs, local PC paths, status badges, active branch/agent, quick-open links) so Kiz can access every project straight from the Hub.
+6. **Live Memory Explorer**
+   - Clean glassmorphic viewer inside the Hub displaying shared repo memory (`memory/FACTS.md`, `memory/DECISIONS.md`, `memory/log-grok.md`, `memory/log-claude.md`) so Kiz can see what both Grok Bot and Claude remember at any time.
+7. **Plugin Radar (3-Day Research Feed)**
+   - Dedicated view reading `docs/plugin-research.md` — automatically updated every 3 days by Grok Bot's recurring research routine covering the best Claude plugins, MCP servers, and workflow tools by category, with "Recommended / Installed / Skip" status pills.
