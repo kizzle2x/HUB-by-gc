@@ -2,7 +2,7 @@
 
 > **Read this first.** Grok Bot and Claude: do NOT scan or search the repo to find files — look here. If you add, move, rename or delete a file/folder, update this map **in the same commit**. Owner of this file and the folder structure: **Grok Bot**.
 
-_Last updated: 2026-12-19_
+_Last updated: 2026-12-19 (v1 app scaffold)_
 
 ## Top-level files and folders
 | Path | What lives there |
@@ -16,7 +16,8 @@ _Last updated: 2026-12-19_
 | `.gitignore` | Files git must never track (secrets, temp files, build output). |
 | `docs/` | Documentation and research. |
 | `memory/` | Shared long-term memory for both agents (facts, decisions, per-agent logs). |
-| `scripts/` | Scripts, including the future Python scaffold generator (`scripts/scaffold_app.py`). |
+| `scripts/` | Scripts, including the Python scaffold generator (`scripts/scaffold_app.py`). |
+| `app/` | The HUB-by-gc web app (Vite + React 18 + TypeScript + Tailwind + lucide-react). Run: `cd app && npm install && npm run dev`. |
 
 ## Inside `docs/`
 | Path | What lives there |
@@ -36,9 +37,27 @@ _Last updated: 2026-12-19_
 ## Inside `scripts/`
 | Path | What lives there |
 | --- | --- |
+| `scripts/scaffold_app.py` | ONE-TIME generator that wrote everything under `app/` (config, glass design system, state, 6 views, seed data). Refuses to overwrite unless `--force`. After the first run, edit `app/` files directly instead of re-running. |
 | `scripts/.gitkeep` | Placeholder; generator and helper scripts go here. |
+
+## Inside `app/`
+| Path | What lives there |
+| --- | --- |
+| `app/package.json` | Scripts: `dev`, `build` (`tsc --noEmit && vite build`), `typecheck`, `preview`. |
+| `app/index.html`, `app/vite.config.ts`, `app/tsconfig.json`, `app/tailwind.config.js`, `app/postcss.config.js` | Vite / TypeScript / Tailwind config (glass shadows + animations live in `tailwind.config.js`). |
+| `app/README.md` | How to run and where things live inside the app. |
+| `app/public/favicon.svg` | App icon. |
+| `app/src/main.tsx`, `app/src/App.tsx` | Entry point and shell (ambient orbs, sidebar, active view, command bar, toast). |
+| `app/src/index.css` | Liquid-glass component classes (`.glass`, `.glass-strong`, `.pill`, `.btn`, `.input`). |
+| `app/src/types.ts` | All shared TypeScript types. |
+| `app/src/data/seedData.ts` | Seed tasks (Kiz's real To-Do list), projects, memory snapshot, plugin radar, agents. **Edit here to change seed content.** |
+| `app/src/state/HubContext.tsx` | All state, localStorage persistence, focus-timer logic, export/reset. |
+| `app/src/lib/` | `storage.ts` (localStorage hook), `time.ts` (Europe/London clock, weekend dates), `styles.ts` (colour maps, stage/workspace lists). |
+| `app/src/components/` | `Sidebar.tsx` (sidebar + mobile nav + `NAV` list), `CommandBar.tsx` (floating Ctrl/Cmd+K bar), `ui.tsx` (Glass, Modal, headers). |
+| `app/src/views/` | `CommandCenter.tsx`, `TodoHub.tsx`, `Projects.tsx`, `MemoryVault.tsx`, `PluginRadar.tsx`, `AgentMap.tsx`. |
+| `app/node_modules/`, `app/dist/` | Generated, git-ignored. |
 
 ## Conventions (owned by Grok Bot)
 - Branches: `grok/<slug>`, `claude/<slug>`; PRs into `main`.
-- Docs go in `docs/`, scripts in `scripts/`, shared memory in `memory/`. App code location will be added here once the scaffold lands.
+- Docs go in `docs/`, scripts in `scripts/`, shared memory in `memory/`. App code lives in `app/` (see above).
 - File names: lowercase-kebab-case for new files/folders (existing all-caps root docs stay as they are).

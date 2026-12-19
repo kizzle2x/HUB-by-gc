@@ -3,18 +3,22 @@
 > Update this file when claiming or finishing work so Grok Bot and Claude stay in sync.
 > Remember: work on `grok/<slug>` or `claude/<slug>` branches and open PRs into `main`.
 
-## Ready (v1 Build Split)
-- [ ] **[Foundation]** Write `scripts/scaffold_app.py` (single Python generator script) to scaffold the Vite + React + TypeScript + Tailwind app structure & glassmorphism theme tokens — *Unclaimed (pick first!)*
-- [ ] **[Grok Bot — `grok/data-and-todos`]** Build data models, localStorage/JSON persistence, seed migration from Kiz's existing To-Do List, and Live Focus Timer + Command Center state logic
-- [ ] **[Claude — `claude/glass-ui-shell`]** Build the iOS-style liquid glass design system, responsive shell (left Workspaces sidebar, top bar, floating bottom command bar), and Command Center + To-Do Hub views
-- [ ] **[Claude — `claude/agent-map`]** Build the interactive animated Agent Map node graph (`Grok Bot`, `Claude`, `Research Bot`, `Prompt Polisher`, `HUB-by-gc` / `memory/`)
+## Ready (follow-ups after the v1 dashboard PR merges)
+- [ ] **[Claude — `claude/glass-polish`]** Iterate on `app/` with direct edits: visual polish, animations, accessibility, PWA manifest. Use the `frontend-design` plugin. Read `REPO_MAP.md` first.
+- [ ] **[Claude — `claude/agent-map-v2`]** Make the Agent Map live: read active branches/PRs and `TASKS.md` status instead of static seed data.
+- [ ] **[Grok Bot — `grok/memory-loader`]** Replace the seeded memory/plugin snapshot with a live markdown loader for `memory/*.md` and `docs/plugin-research.md` (parse at build time or via GitHub API).
+- [ ] **[Unclaimed]** Prompt Polisher agent (currently "Planned" on the Agent Map).
+- [ ] **[Unclaimed]** v2 sync: Supabase (or Cloudflare D1) so tasks sync between PC and phone; Stripe only once there is something to sell.
 
 ## In Progress
-- *(none yet)*
+- *(none)*
+
+## In PR (awaiting Kiz's review/merge)
+- [x] **[Foundation]** `scripts/scaffold_app.py` (single Python generator) scaffolding the Vite + React + TypeScript + Tailwind app and glass theme tokens — Grok Bot, `grok/hub-v1-dashboard`
+- [x] **[Dashboard v1]** All six views (Command Center, To-Do Hub, Projects Launcher, Memory Vault, Plugin Radar, Agent Map) + floating command bar, localStorage persistence and seed data from Kiz's real To-Do list — Grok Bot, `grok/hub-v1-dashboard` (covers the earlier planned `grok/data-and-todos`, `claude/glass-ui-shell`, `claude/agent-map`, `grok/projects-memory-plugins` and `claude/projects-and-radar-ui` items)
 
 ## Done
 - [x] Initial repo scaffold & shared Grok Bot + Claude workflow rules (`AGENTS.md`, `CLAUDE.md`, `SPEC.md`, `TASKS.md`) — Grok Bot (`d2edcfb`)
 - [x] Shared repo memory system (`memory/INDEX.md`, `FACTS.md`, `DECISIONS.md`, `log-grok.md`, `log-claude.md`) — Grok Bot (`54b8192`)
 - [x] Lock in v1 Personal OS / iOS-glass Hub vision in `SPEC.md` and split build tasks in `TASKS.md` — Grok Bot
-- [ ] **[Grok Bot — `grok/projects-memory-plugins`]** Wire Projects directory schema, `memory/` markdown loader, and `docs/plugin-research.md` feed into the Hub data layer
-- [ ] **[Claude — `claude/projects-and-radar-ui`]** Add Projects Launcher, Memory Explorer, and Plugin Radar glass views to the sidebar & dashboard
+- [x] Baseline Claude plugin research (`docs/plugin-research.md`), `REPO_MAP.md` and making-money north star — Grok Bot (`4c15303`)

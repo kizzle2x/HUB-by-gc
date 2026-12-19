@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-ink-950 font-sans text-white antialiased;
+  background-image: radial-gradient(ellipse at 20% 0%, #14123a 0%, #080a1a 45%, #04050d 100%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.45);
+}
+
+select option {
+  background: #0a0c1c;
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+@layer components {
+  /* Frosted liquid-glass surface */
+  .glass {
+    @apply relative rounded-3xl border border-white/[0.12] bg-white/[0.06] bg-gradient-to-b from-white/[0.07] to-transparent shadow-glass backdrop-blur-[20px] backdrop-saturate-150;
+  }
+  .glass-hover {
+    @apply transition duration-300 ease-out hover:-translate-y-0.5 hover:border-white/[0.22] hover:bg-white/[0.09] hover:shadow-lift;
+  }
+  .glass-strong {
+    @apply relative rounded-3xl border border-white/[0.16] bg-white/[0.10] bg-gradient-to-b from-white/[0.12] to-transparent shadow-lift backdrop-blur-[28px] backdrop-saturate-150;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.07] px-3 py-1 text-xs font-medium text-white/80 backdrop-blur-xl transition;
+  }
+  .pill-active {
+    @apply border-violet-300/50 bg-violet-400/25 text-white shadow-glow;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.08] px-3.5 py-1.5 text-xs font-semibold text-white/90 transition hover:border-white/30 hover:bg-white/[0.16] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-violet-300/40 bg-gradient-to-r from-violet-500/70 to-cyan-500/60 text-white shadow-glow hover:from-violet-400/80 hover:to-cyan-400/70;
+  }
+  .btn-danger {
+    @apply hover:border-rose-300/50 hover:bg-rose-500/25;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-white/[0.12] bg-black/25 px-3.5 py-2.5 text-sm text-white placeholder-white/35 outline-none backdrop-blur-xl transition focus:border-violet-300/60 focus:bg-black/35 focus:ring-2 focus:ring-violet-400/20;
+  }
+  .label {
+    @apply mb-1 block text-[11px] font-semibold uppercase tracking-wider text-white/45;
+  }
+  .kpi-label {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-white/50;
+  }
+}
