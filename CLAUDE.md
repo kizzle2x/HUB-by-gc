@@ -2,6 +2,7 @@
 
 Welcome! This repo is shared between **Claude** (on Kiz's PC) and **Grok Bot** so you can work simultaneously without clashing.
 
-1. Read `AGENTS.md` first — it contains the shared workflow and Kiz's standing scaffolding rules.
-2. Always pull `origin/main` before starting, then create a `claude/<task-slug>` branch and open a PR into `main`.
-3. Check `SPEC.md` for Kiz's project vision and `TASKS.md` to see what Grok Bot is currently handling vs what is open for Claude.
+1. **Read shared memory first:** Always pull `origin/main`, then read `memory/FACTS.md`, `memory/DECISIONS.md`, `memory/log-grok.md`, and `memory/log-claude.md`.
+2. **Follow `AGENTS.md`:** Use `claude/<task-slug>` branches, open PRs into `main`, and follow Kiz's Python generator scaffolding rule for new builds.
+3. **Update shared memory before finishing:** Append your dated handoff to `memory/log-claude.md` (never write to `memory/log-grok.md`), and add any new facts/decisions to `memory/FACTS.md` and `memory/DECISIONS.md`.
+4. **Coordinate via `SPEC.md` and `TASKS.md`** so you and Grok Bot never duplicate work.
