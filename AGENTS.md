@@ -3,7 +3,7 @@
 These rules apply to **both Grok Bot and Claude** when working in `kizzle2x/HUB-by-gc`.
 
 ## 1. Shared Repo Memory (Read First, Write Before Finishing)
-- Every session starts by pulling `origin/main` and reading:
+- Every session starts by pulling `origin/main`, reading `REPO_MAP.md` (see §6), and then reading:
   - `memory/FACTS.md`
   - `memory/DECISIONS.md`
   - `memory/log-grok.md` and `memory/log-claude.md`
@@ -31,3 +31,9 @@ These rules apply to **both Grok Bot and Claude** when working in `kizzle2x/HUB-
 ## 5. Environment Context
 - Owner: Kiz (Europe/London timezone)
 - Local PC: ASUS ROG Strix (16 GB RAM, NVIDIA RTX 2060 6 GB VRAM)
+
+## 6. Repo Organization & File Map
+- **Grok Bot owns** the folder structure, naming conventions and `REPO_MAP.md`.
+- **Both agents MUST read `REPO_MAP.md` first** to locate files — do not scan, glob or search the repo to find things (it wastes tokens/usage).
+- **Claude does not reorganize folders on its own.** If a structure change is needed, ask Grok Bot (note it in `TASKS.md`).
+- Whenever either agent adds, moves, renames or deletes a file or folder, update `REPO_MAP.md` **in the same commit**.

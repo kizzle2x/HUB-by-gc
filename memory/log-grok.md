@@ -13,3 +13,9 @@
 ## 2026-12-19 — Added Projects Hub, Memory Explorer, and 3-Day Plugin Research Cycle
 - Expanded `SPEC.md` and `TASKS.md` with Projects Launcher, Memory Explorer, and Plugin Radar (`docs/plugin-research.md`).
 - Created `docs/plugin-research.md` as the target file for the automated 3-day Claude plugin research routine.
+
+## 2026-12-19 — Baseline Claude Plugin/MCP Research + Repo Map
+- Ran baseline plugin research (verified live against Anthropic docs, the official `claude-plugins-official` marketplace.json and vendor docs) and wrote `docs/plugin-research.md`. Top 5 "Install First": frontend-design, Context7, Stripe, Supabase, Vercel. Next wave: Playwright, feature-dev, code-review, security-guidance, GitHub MCP.
+- Recorded north star (making money) in `memory/FACTS.md` and `memory/DECISIONS.md`.
+- Added `REPO_MAP.md` and the "Repo Organization & File Map" rule (`AGENTS.md` §6, `CLAUDE.md`): Grok Bot owns structure; both agents read the map first.
+- **Next:** refresh research ~2026-12-22; scaffold the app via `scripts/scaffold_app.py` once Kiz approves.
