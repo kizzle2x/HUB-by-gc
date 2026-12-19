@@ -21,7 +21,7 @@
 - **Next:** refresh research ~2026-12-22; scaffold the app via `scripts/scaffold_app.py` once Kiz approves.
 
 ## 2026-12-19 — Built the v1 Dashboard (`app/`)
-- Branch: `grok/hub-v1-dashboard` — PR: PR_URL_PLACEHOLDER
+- Branch: `grok/hub-v1-dashboard` — PR: https://github.com/kizzle2x/HUB-by-gc/pull/1
 - Ran the single generator `scripts/scaffold_app.py` (27 files) to create `app/`: Vite + React 18 + TypeScript + Tailwind + lucide-react, liquid-glass design system, six views (Command Center, To-Do Hub, Projects Launcher, Memory Vault, Plugin Radar, Agent Map) and the floating Ctrl/Cmd+K command bar.
 - Seeded from Kiz's real to-do list (`life-app/todo.md` + `todo-status.json`, 13 tasks) plus HUB board tasks; Memory Vault and Plugin Radar seeded from `memory/*.md` and `docs/plugin-research.md` (static snapshot; live loader is a follow-up in `TASKS.md`). All edits persist in localStorage.
 - Verified: `npx tsc --noEmit && npm run build` = 0 errors; headless Chrome click-through of all six views with no console errors, focus timer ticking, command bar `add`, localStorage persistence after reload.
