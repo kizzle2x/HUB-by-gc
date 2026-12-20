@@ -45,3 +45,6 @@ TradeOS opens at **http://localhost:5174**. (After you merge the PR, use `git ch
 
 ---
 PR: https://github.com/kizzle2x/HUB-by-gc/pull/2 (into main, review before merging)
+
+## 7-Day First Money Plan (Sun 20 Dec – Sun 27 Dec)
+- Read `FIRST_MONEY_WEEK_PLAN.md` at the repo root for your day-by-day outreach, target UK trades/areas, copy-paste DM & call scripts, and daily Reels to land your first £375–£1,000+ by next Sunday.
