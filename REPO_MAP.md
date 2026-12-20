@@ -9,6 +9,7 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | --- | --- |
 | `README.md` | Repo overview and the parallel Grok Bot ⇄ Claude workflow. |
 | `REPO_MAP.md` | This file: one-line description of every top-level item (read first). |
+| `ROLES.md` | Division of labor: Claude = deep coding & architecture; Grok Bot = scaffolding, research, ops, quick visuals; shared sync rules (read first). |
 | `AGENTS.md` | Shared rules for both agents: memory, git branches/PRs, Python scaffolding, repo organization. |
 | `CLAUDE.md` | Instructions Claude Code reads automatically on startup (points to AGENTS.md + memory). |
 | `SPEC.md` | Product spec for the v1 liquid-glass Personal OS (Command Center, To-Do Hub, Workspaces, Agent Map, Projects, Memory Explorer, Plugin Radar). |
@@ -32,6 +33,7 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | `memory/FACTS.md` | Durable facts, preferences, PC specs, standing rules, north star (making money). |
 | `memory/DECISIONS.md` | Dated product/technical decisions and why. |
 | `memory/log-grok.md` | Grok Bot's session handoff log (only Grok writes here). |
+| `memory/usage.json` | Shared AI usage snapshot (Grok Bot real numbers; Claude block is null until synced). Read by the dashboard's AI Usage card. Each agent updates only its own block. |
 | `memory/log-claude.md` | Claude's session handoff log (only Claude writes here). |
 
 ## Inside `scripts/`
@@ -44,16 +46,17 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | Path | What lives there |
 | --- | --- |
 | `app/package.json` | Scripts: `dev`, `build` (`tsc --noEmit && vite build`), `typecheck`, `preview`. |
-| `app/index.html`, `app/vite.config.ts`, `app/tsconfig.json`, `app/tailwind.config.js`, `app/postcss.config.js` | Vite / TypeScript / Tailwind config (glass shadows + animations live in `tailwind.config.js`). |
+| `app/index.html`, `app/vite.config.ts` (allows importing ../memory/usage.json in dev), `app/tsconfig.json`, `app/tailwind.config.js`, `app/postcss.config.js` | Vite / TypeScript / Tailwind config (glass shadows + animations live in `tailwind.config.js`). |
 | `app/README.md` | How to run and where things live inside the app. |
 | `app/public/favicon.svg` | App icon. |
 | `app/src/main.tsx`, `app/src/App.tsx` | Entry point and shell (ambient orbs, sidebar, active view, command bar, toast). |
 | `app/src/index.css` | Batman-obsidian base, accent CSS variables (`--accent`, `--accent-soft`, `--accent-glow`, `--accent-border` via `data-accent` on <html>) and iOS liquid-glass classes (`.glass`, `.glass-strong`, `.pill`, `.btn`, `.input`). |
 | `app/src/types.ts` | All shared TypeScript types. |
+| `app/src/data/usage.ts` | Types + formatters for `memory/usage.json` (imported directly, so the file stays the single source of truth). |
 | `app/src/data/seedData.ts` | Seed tasks (Kiz's real To-Do list), projects, memory snapshot, plugin radar, agents. **Edit here to change seed content.** |
 | `app/src/state/HubContext.tsx` | All state, localStorage persistence, focus-timer logic, export/reset. |
 | `app/src/lib/` | `storage.ts` (localStorage hook), `time.ts` (Europe/London clock, weekend dates), `styles.ts` (colour maps, stage/workspace lists), `accent.ts` (Neon Pink / Tactical Green / Stealth Ice presets, persisted). |
-| `app/src/components/` | `Sidebar.tsx` (sidebar + mobile nav + `NAV` list), `CommandBar.tsx` (floating Ctrl/Cmd+K bar), `TopBar.tsx` (Dynamic Island status pill + accent switcher), `ui.tsx` (Glass, Modal, headers, iOS Toggle + Segmented control). |
+| `app/src/components/` | `Sidebar.tsx` (sidebar + mobile nav + `NAV` list), `CommandBar.tsx` (floating Ctrl/Cmd+K bar), `TopBar.tsx` (Dynamic Island status pill + accent switcher), `UsageCard.tsx` (AI Usage card: Grok Bot + Claude, Claude % quick-log in localStorage), `ui.tsx` (Glass, Modal, headers, iOS Toggle + Segmented control). |
 | `app/src/views/` | `CommandCenter.tsx`, `TodoHub.tsx`, `Projects.tsx`, `MemoryVault.tsx`, `PluginRadar.tsx`, `AgentMap.tsx`. |
 | `app/node_modules/`, `app/dist/` | Generated, git-ignored. |
 

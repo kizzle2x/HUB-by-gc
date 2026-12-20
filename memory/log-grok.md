@@ -32,3 +32,4 @@
 ## 2026-12-20 — Batman Obsidian × iOS 26 Liquid-Glass restyle (PR #1, `grok/hub-v1-dashboard`)
 - Direct edits in `app/` (no regen): OLED obsidian base (#030305), smoked liquid-glass cards, Apple font stack, Dynamic Island status pill, grouped inset lists, segmented controls/toggles, floating pill mobile tab bar; accents via CSS vars (`pink` default, `green`, `ice`) switchable in the top bar and saved in localStorage.
 - Verified `tsc --noEmit && npm run build` = 0 errors, no console errors; screenshots in `/workspace/screenshots/hub-v2/`. `scaffold_app.py` is now behind `app/`: never re-run it with `--force`.
+- 2026-12-20: Added `memory/usage.json` (Grok real snapshot 69.2% weekly, Claude not synced / null) + AI Usage card in Command Center, and `ROLES.md` (Claude = deep coding, Grok Bot = scaffolding/research/ops/quick visuals).

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import {
   Bot, Brain, CheckCheck, Clock, FolderKanban, Pause, Play, PoundSterling, Puzzle, RotateCcw, Search, Sparkles, Target, Timer, Zap,
 } from "lucide-react";
+import { UsageCard } from "../components/UsageCard";
 import { Glass, SectionTitle, Toggle, cx } from "../components/ui";
 import { PRIORITY_STYLE, PRIORITY_WEIGHT, STAGE_STYLE, STAGE_WEIGHT } from "../lib/styles";
 import { formatClock, formatDateLong, formatElapsed, formatShort, greeting, useNow, weekendDates } from "../lib/time";
@@ -280,6 +281,8 @@ export function CommandCenter() {
       {query.trim() && <SearchResults query={query} />}
 
       <Kpis />
+
+      <UsageCard />
 
       <div className="grid gap-6 lg:grid-cols-5">
         <FocusTimer />

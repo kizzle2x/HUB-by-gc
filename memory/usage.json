@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "_readme": "Shared AI usage snapshot read by the HUB dashboard (Command Center > AI Usage). Grok Bot and Claude each update ONLY their own block, then bump updatedAt. Numbers must be real (copied from the app or /usage), never guessed; use null when unknown. Never store secrets here.",
+  "grok": {
+    "plan": "Premium",
+    "weeklyUsedPct": 69.2,
+    "weeklyNote": "Shared weekly limit; Grok Bot accounts for 38.6%",
+    "grokBotShareOfLimitPct": 38.6,
+    "resetsAt": "Tue, Dec 22 at 12:44 GMT",
+    "onDemandCredits": "$0",
+    "updatedAt": "2026-12-20 00:10 GMT",
+    "botBreakdown": [
+      {
+        "name": "Research Bot",
+        "sharePct": 62
+      },
+      {
+        "name": "Grok Bot",
+        "sharePct": 38
+      },
+      {
+        "name": "Prompt Polisher",
+        "sharePct": 0.5
+      },
+      {
+        "name": "blob",
+        "sharePct": 0.5
+      }
+    ]
+  },
+  "claude": {
+    "status": "Not synced yet",
+    "plan": "Claude",
+    "sessionUsedPct": null,
+    "weeklyUsedPct": null,
+    "resetsAt": null,
+    "updatedAt": null,
+    "syncHint": "Run /usage in Claude Code or click Update to log your current %"
+  }
+}
