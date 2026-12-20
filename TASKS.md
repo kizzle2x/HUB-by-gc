@@ -3,12 +3,23 @@
 > Update this file when claiming or finishing work so Grok Bot and Claude stay in sync.
 > Remember: work on `grok/<slug>` or `claude/<slug>` branches and open PRs into `main`.
 
-## Ready (follow-ups after the v1 dashboard PR merges)
-- [ ] **[Claude — `claude/glass-polish`]** Iterate on `app/` with direct edits: visual polish, animations, accessibility, PWA manifest. Use the `frontend-design` plugin. Read `REPO_MAP.md` first.
-- [ ] **[Claude — `claude/agent-map-v2`]** Make the Agent Map live: read active branches/PRs and `TASKS.md` status instead of static seed data.
-- [ ] **[Grok Bot — `grok/memory-loader`]** Replace the seeded memory/plugin snapshot with a live markdown loader for `memory/*.md` and `docs/plugin-research.md` (parse at build time or via GitHub API).
-- [ ] **[Unclaimed]** Prompt Polisher agent (currently "Planned" on the Agent Map).
-- [ ] **[Unclaimed]** v2 sync: Supabase (or Cloudflare D1) so tasks sync between PC and phone; Stripe only once there is something to sell.
+## Money Plan — priority order (see `docs/business-plan.md`)
+> One lane: done-for-you websites + booking + monthly care plans for UK local trades. Weekly number: **businesses contacted**. Hub work only if it helps close or deliver paid work.
+
+1. [ ] **[Claude — `claude/client-site-template`]** Reusable mobile site template for local trades (click-to-call/WhatsApp, quote form, booking-ready) + 2 demo sites + a one-page offer. Target: new client site in under 2 hours.
+2. [ ] **[Grok Bot — `grok/lead-list`]** 50 local leads from public listings (name, niche, area, has website?, reviews, phone) as `memory/leads.json` (business data only, no private individuals' details). Draft outreach messages into `memory/approvals.json` for Kiz to approve and send himself.
+3. [ ] **[Claude — `claude/pipeline-view`]** Pipeline (CRM-lite) view: Lead → Contacted → Talking → Proposal → Won/Lost, follow-up dates, value, weekly "contacted" counter on the Command Center. Reads `memory/leads.json`.
+4. [ ] **[Claude — `claude/money-view`]** Money view on top of the Calendar: day-job + client income, monthly recurring (care plans), weekly target vs actual.
+5. [ ] **[Claude — `claude/approvals-mobile-template`]** From `prompts/for-claude.md`: Approvals view (A) and iPhone LAN access (B) now; white-label template mode (C) moves to Phase 2.
+6. [ ] **[Kiz]** Each week: contact target (start: 30), deposits taken, reviews + referrals asked.
+
+## Paused until the first paying client
+- [ ] **[Claude — `claude/glass-polish`]** Visual polish, animations, accessibility, PWA manifest.
+- [ ] **[Claude — `claude/agent-map-v2`]** Live Agent Map from branches/PRs and `TASKS.md`.
+- [ ] **[Grok Bot — `grok/memory-loader`]** Live markdown loader for `memory/*.md` and `docs/plugin-research.md`.
+- [ ] **[Unclaimed]** Prompt Polisher agent.
+- [ ] **[Unclaimed]** v2 sync: Supabase (or Cloudflare D1) between PC and phone; Stripe once client payments need it.
+- [ ] **[Parked lanes]** Shorts/Reels monetisation, TikTok Shop, faceless YouTube, video pipelines, white-label HUB template (Phase 2). **Dropped:** AI OnlyFans management, trading bot.
 
 ## In Progress
 - *(none)*

@@ -24,6 +24,7 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | Path | What lives there |
 | --- | --- |
 | `docs/plugin-research.md` | Claude Code plugin / MCP / skills / hooks research (baseline 2026-12-19, refreshed every 3 days). Top 5 "Install First" list. |
+| `docs/business-plan.md` | **The money plan** (Claude, 2026-12-20): lane scoring, the one offer (sites + booking + care plans for UK local trades), who does what, 30-day sprint, hub build order. Filter every task through it. |
 | `docs/.gitkeep` | Keeps the folder in git. |
 
 ## Inside `memory/`
