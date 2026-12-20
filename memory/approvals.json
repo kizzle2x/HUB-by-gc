@@ -1,12 +1,14 @@
 {
   "schema": "hub-approvals-v1",
-  "_readme": "Shared verification/approval queue. Grok Bot or Claude appends pending items here; Kiz approves or rejects them from the HUB dashboard.",
+  "_readme": "Shared verification/approval queue. Grok Bot or Claude appends pending items to `items` (status: \"pending\"); Kiz approves or rejects them from the HUB dashboard (Approvals view). Decisions are stored in the browser (localStorage) and can be exported back to this file with the Export approvals.json button.",
   "policy": {
     "requireApprovalFor": [
       "Spending money or changing billing/subscriptions",
       "Sending outbound emails, DMs, or public posts on Kiz's behalf",
       "Deleting data, repositories, or production deployments",
-      "Major architectural or production changes"
+      "Major architectural or production changes",
+      "Merging pull requests into main",
+      "Publishing anything to a live public URL"
     ],
     "autoAllowed": [
       "Research, analysis, and reading public info",
@@ -14,5 +16,26 @@
       "Updating own agent memory log (log-grok.md / log-claude.md)"
     ]
   },
-  "items": []
+  "items": [
+    {
+      "id": "apr-example-001",
+      "title": "Merge TradeOS Overnight Demo PR into main",
+      "detail": "EXAMPLE / PENDING: Review the TradeOS overnight demo pull request (branch grok/tradeos-overnight-demo) and approve merging it into main. Test the Approve / Reject buttons on this card when you wake up.",
+      "requestedBy": "Grok Bot",
+      "category": "Major change",
+      "createdAt": "2026-12-20 02:00 GMT",
+      "status": "pending",
+      "example": true
+    },
+    {
+      "id": "apr-example-002",
+      "title": "Publish TradeOS demo to live mobile URL",
+      "detail": "EXAMPLE / PENDING: Deploy the TradeOS demo to a public HTTPS URL so you can open it on your iPhone away from home and show prospects. Publishing is externally visible, so it needs your sign-off.",
+      "requestedBy": "Grok Bot",
+      "category": "Publishing",
+      "createdAt": "2026-12-20 02:00 GMT",
+      "status": "pending",
+      "example": true
+    }
+  ]
 }

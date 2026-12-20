@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
 import {
-  Bot, Brain, CheckCheck, Clock, FolderKanban, Pause, Play, PoundSterling, Puzzle, RotateCcw, Search, Sparkles, Target, Timer, Zap,
+  Bot, Brain, Plus, Sparkle, CheckCheck, Clock, FolderKanban, Pause, Play, PoundSterling, Puzzle, RotateCcw, Search, Sparkles, Target, Timer, Zap,
 } from "lucide-react";
 import { UsageCard } from "../components/UsageCard";
+import { useLocalStorage } from "../lib/storage";
 import { Glass, SectionTitle, Toggle, cx } from "../components/ui";
 import { PRIORITY_STYLE, PRIORITY_WEIGHT, STAGE_STYLE, STAGE_WEIGHT } from "../lib/styles";
 import { formatClock, formatDateLong, formatElapsed, formatShort, greeting, useNow, weekendDates } from "../lib/time";
@@ -117,6 +118,131 @@ function FocusTimer() {
   );
 }
 
+interface OnlineEntry {
+  amount: number;
+  at: string;
+}
+
+function gbp(n: number): string {
+  return "£" + (Number.isInteger(n) ? n.toLocaleString("en-GB") : n.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+}
+
+function EarningsPair({
+  weekend,
+  earnings,
+  toggleEarning,
+  earned,
+}: {
+  weekend: { sat: string; sun: string; current: boolean };
+  earnings: Record<string, boolean>;
+  toggleEarning: (ymd: string) => void;
+  earned: number;
+}) {
+  const [lastWeek, setLastWeek] = useLocalStorage<number>("earnings.lastWeek", DAY_RATE_GBP * 2);
+  const [entries, setEntries] = useLocalStorage<OnlineEntry[]>("online.entries", []);
+  const [editingLast, setEditingLast] = useState(false);
+  const [lastDraft, setLastDraft] = useState("");
+  const [logDraft, setLogDraft] = useState("");
+  const { notify } = useHub();
+  const online = entries.reduce((sum, e) => sum + e.amount, 0);
+  const days = [weekend.sat, weekend.sun];
+
+  const saveLast = () => {
+    const n = parseFloat(lastDraft);
+    if (Number.isFinite(n) && n >= 0) setLastWeek(n);
+    setEditingLast(false);
+  };
+  const logOnline = () => {
+    const n = parseFloat(logDraft);
+    if (!Number.isFinite(n) || n <= 0) return;
+    setEntries((l) => [...l, { amount: n, at: new Date().toISOString() }]);
+    setLogDraft("");
+    notify("Logged " + gbp(n) + " online money");
+  };
+
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <Glass hover className="p-5">
+        <div className="kpi-label flex items-center gap-1.5"><PoundSterling size={13} /> This week</div>
+        <div className="mt-2 text-4xl font-semibold tabular-nums">
+          {"£" + earned} <span className="text-lg font-normal text-white/50">/ {"£" + DAY_RATE_GBP * 2}</span>
+        </div>
+        <div className="mt-3 space-y-1.5">
+          {days.map((d) => (
+            <div key={d} className="flex items-center justify-between text-xs text-white/60">
+              <span className="whitespace-nowrap">{dayLabel(d)}</span>
+              <Toggle small on={!!earnings[d]} onChange={() => toggleEarning(d)} label={"Mark " + dayLabel(d) + " as worked (£" + DAY_RATE_GBP + "/day)"} />
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex items-center gap-1.5 text-[11px] text-white/40">
+          {editingLast ? (
+            <>
+              <span>Last week: £</span>
+              <input
+                autoFocus
+                aria-label="Last week earnings"
+                className="w-20 rounded-lg border border-white/10 bg-black/40 px-2 py-0.5 text-[11px] text-white outline-none focus:border-accent/60"
+                inputMode="decimal"
+                value={lastDraft}
+                onChange={(e) => setLastDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") saveLast();
+                  if (e.key === "Escape") setEditingLast(false);
+                }}
+                onBlur={saveLast}
+              />
+            </>
+          ) : (
+            <button
+              className="transition hover:text-white/70"
+              title="Click to edit last week's number"
+              onClick={() => {
+                setLastDraft(String(lastWeek));
+                setEditingLast(true);
+              }}
+            >
+              Last week: {gbp(lastWeek)}
+            </button>
+          )}
+        </div>
+      </Glass>
+
+      <div
+        className="glass glass-hover relative p-5"
+        style={{ borderColor: "var(--accent-border)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.14), 0 0 34px -8px var(--accent-glow), 0 24px 60px -18px rgba(0,0,0,0.8)" }}
+      >
+        <div className="kpi-label flex items-center gap-1.5 !text-accent"><Sparkle size={13} /> Online money</div>
+        <div className="mt-2 text-4xl font-semibold tabular-nums text-accent" style={{ textShadow: "0 0 22px var(--accent-glow)" }} data-testid="online-total">
+          {gbp(online)}
+        </div>
+        <div className="mt-3 flex gap-1.5">
+          <input
+            aria-label="Log online money in pounds"
+            className="input !w-full !rounded-full !px-3 !py-1.5 text-xs"
+            inputMode="decimal"
+            placeholder="£ amount"
+            value={logDraft}
+            onChange={(e) => setLogDraft(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && logOnline()}
+          />
+          <button className="btn btn-primary shrink-0" onClick={logOnline} disabled={!(parseFloat(logDraft) > 0)}>
+            <Plus size={12} /> Log £
+          </button>
+        </div>
+        <div className="mt-3 flex items-center justify-between text-[11px] text-white/40">
+          <span>AI &amp; projects target</span>
+          {entries.length > 0 && (
+            <button className="transition hover:text-white/70" onClick={() => setEntries((l) => l.slice(0, -1))}>
+              Undo last ({entries.length})
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Kpis() {
   const { tasks, totalFocusSec, timer, earnings, toggleEarning } = useHub();
   const now = useNow(1000);
@@ -130,7 +256,8 @@ function Kpis() {
   const agents = activeAgentCount();
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="space-y-3">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
       <Glass hover className="p-4">
         <div className="kpi-label flex items-center gap-1.5"><CheckCheck size={13} /> Tasks Done</div>
         <div className="mt-2 text-3xl font-semibold tabular-nums">{done} <span className="text-lg font-normal text-white/50">of {tasks.length}</span></div>
@@ -143,25 +270,13 @@ function Kpis() {
         <div className="mt-2 text-3xl font-semibold tabular-nums">{formatShort(focusSec)}</div>
         <div className="mt-3 text-xs text-white/50">{focusedTasks} task{focusedTasks === 1 ? "" : "s"} tracked{timer.running ? " - clock running" : ""}</div>
       </Glass>
-      <Glass hover className="p-4">
-        <div className="kpi-label flex items-center gap-1.5"><PoundSterling size={13} /> {wk.current ? "This weekend" : "Next weekend"}</div>
-        <div className="mt-2 text-3xl font-semibold tabular-nums">
-          {"£" + earned} <span className="text-lg font-normal text-white/50">/ {"£" + DAY_RATE_GBP * 2}</span>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          {days.map((d) => (
-            <div key={d} className="flex items-center justify-between text-xs text-white/60">
-              <span className="whitespace-nowrap">{dayLabel(d)}</span>
-              <Toggle small on={!!earnings[d]} onChange={() => toggleEarning(d)} label={"Mark " + dayLabel(d) + " as worked (£" + DAY_RATE_GBP + "/day)"} />
-            </div>
-          ))}
-        </div>
-      </Glass>
-      <Glass hover className="p-4">
+      <Glass hover className="col-span-2 p-4 lg:col-span-1">
         <div className="kpi-label flex items-center gap-1.5"><Bot size={13} /> Active Agents</div>
         <div className="mt-2 text-3xl font-semibold tabular-nums">{agents.active} <span className="text-lg font-normal text-white/50">of {agents.total}</span></div>
         <div className="mt-3 truncate text-xs text-white/50">{agents.names.join(" - ")}</div>
       </Glass>
+    </div>
+    <EarningsPair weekend={wk} earnings={earnings} toggleEarning={toggleEarning} earned={earned} />
     </div>
   );
 }
