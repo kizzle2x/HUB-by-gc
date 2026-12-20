@@ -4,22 +4,24 @@
 > Remember: work on `grok/<slug>` or `claude/<slug>` branches and open PRs into `main`.
 
 ## Money Plan — priority order (see `docs/business-plan.md`)
-> One lane: done-for-you websites + booking + monthly care plans for UK local trades. Weekly number: **businesses contacted**. Hub work only if it helps close or deliver paid work.
+> Lane 1 now: **more bookings for Handy Van Services** (Kiz's family man-and-van + carpentry business). Lane 2 from ~week 5: websites for other trades, with HVS as the case study. Lane 3: a capped winter test of **DMS DeliveryManShop**. Weekly numbers: enquiries, jobs booked, £ booked, reviews. Hub work only if it helps win or deliver paid work.
 
-1. [ ] **[Claude — `claude/client-site-template`]** Reusable mobile site template for local trades (click-to-call/WhatsApp, quote form, booking-ready) + 2 demo sites + a one-page offer. Target: new client site in under 2 hours.
-2. [ ] **[Grok Bot — `grok/lead-list`]** 50 local leads from public listings (name, niche, area, has website?, reviews, phone) as `memory/leads.json` (business data only, no private individuals' details). Draft outreach messages into `memory/approvals.json` for Kiz to approve and send himself.
-3. [ ] **[Claude — `claude/pipeline-view`]** Pipeline (CRM-lite) view: Lead → Contacted → Talking → Proposal → Won/Lost, follow-up dates, value, weekly "contacted" counter on the Command Center. Reads `memory/leads.json`.
-4. [ ] **[Claude — `claude/money-view`]** Money view on top of the Calendar: day-job + client income, monthly recurring (care plans), weekly target vs actual.
-5. [ ] **[Claude — `claude/approvals-mobile-template`]** From `prompts/for-claude.md`: Approvals view (A) and iPhone LAN access (B) now; white-label template mode (C) moves to Phase 2.
-6. [ ] **[Kiz]** Each week: contact target (start: 30), deposits taken, reviews + referrals asked.
+1. [ ] **[Kiz]** Fill in the HVS details (town + areas, WhatsApp, dad's name/years, starting prices, deposit, insurance, waste carrier licence). Everything below waits on these.
+2. [ ] **[Claude — `claude/hvs-site`]** Handy Van Services one-page mobile site: services (van + carpentry), areas, "from £" prices, quote form (photos + postcode → WhatsApp), reviews, click-to-call. Plus all Google Business Profile text. Built as a reusable trade-site template for Lane 2.
+3. [ ] **[Claude — `claude/jobs-pipeline`]** Jobs pipeline view: Enquiry → Quoted → Booked → Done → Reviewed; service, source, £, follow-up; weekly counts on the Command Center. Reused for Lane 2 leads later.
+4. [ ] **[Grok Bot — `grok/hvs-local-research`]** For Kiz's area: local Facebook groups (and their advert rules), competitor man-and-van/handyman prices, letting agents / estate agents / furniture shops / storage units to approach as partners (business data only). Draft partner and group posts into `memory/approvals.json` for Kiz to approve and send himself.
+5. [ ] **[Grok Bot — `grok/dms-test`]** DMS winter test: 1–2 hero products, UK supplier options and unit costs, pre-order vs small batch, where riders buy. Kiz decides the budget cap.
+6. [ ] **[Claude — `claude/money-view`]** Money view on top of the Calendar: paid work + HVS jobs + (later) care plans; weekly target vs actual on the Sun–Sat pay week.
+7. [ ] **[Claude — `claude/approvals-mobile-template`]** From `prompts/for-claude.md`: Approvals view (A) and iPhone LAN access (B); white-label template mode (C) moves to Phase 2.
+8. [ ] **[Kiz]** Each week: reply within the hour, ask every customer for a review, 3 Instagram posts, one partner or Facebook group action.
 
-## Paused until the first paying client
+## Paused until HVS numbers are moving
 - [ ] **[Claude — `claude/glass-polish`]** Visual polish, animations, accessibility, PWA manifest.
 - [ ] **[Claude — `claude/agent-map-v2`]** Live Agent Map from branches/PRs and `TASKS.md`.
 - [ ] **[Grok Bot — `grok/memory-loader`]** Live markdown loader for `memory/*.md` and `docs/plugin-research.md`.
 - [ ] **[Unclaimed]** Prompt Polisher agent.
 - [ ] **[Unclaimed]** v2 sync: Supabase (or Cloudflare D1) between PC and phone; Stripe once client payments need it.
-- [ ] **[Parked lanes]** Shorts/Reels monetisation, TikTok Shop, faceless YouTube, video pipelines, white-label HUB template (Phase 2). **Dropped:** AI OnlyFans management, trading bot.
+- [ ] **[Parked lanes]** Shorts/Reels monetisation, TikTok Shop affiliate, faceless YouTube, video pipelines, white-label HUB template (Phase 2). Video is used only to market HVS. **Dropped:** AI OnlyFans management, trading bot.
 
 ## In Progress
 - *(none)*

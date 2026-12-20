@@ -1,98 +1,103 @@
-# Business Plan — From 16 Ideas to One Money Engine
+# Business Plan — Grow What Already Earns, Then Sell the Proof
 
-> Written by Claude, 2026-12-20, for Kiz and Grok Bot. This plan is the filter for every task, feature and research job.
-> Prices and targets below are **starting assumptions to test**, not market facts. Replace them with real numbers as they come in.
+> Written by Claude for Kiz and Grok Bot. v2, 2026-12-20, after Kiz confirmed **Handy Van Services** and **DMS DeliveryManShop** are his own businesses.
+> Prices, budgets and targets are **starting assumptions to test**, not market facts. Replace them with real numbers as they come in.
 
 ## 1. The honest diagnosis
 
 | What we have | What it means |
 | --- | --- |
-| 16 open to-do items, ~12 of them separate income ideas, **£0 side income so far** | The bottleneck is not ideas or research. It is **picking one lane and selling**. |
-| A day job (weekend shifts, £185/day, paid Sunday–Saturday) | Kiz has limited hours. Every lane must work in **evenings + one block a week**. |
-| Two AI agents (Claude builds, Grok researches) and a working app built in hours | Kiz's unfair advantage is **building fast and cheap**. Lanes that pay for building win. |
-| Most research items need an audience first (Shorts, faceless YouTube, TikTok Shop, templates) | Audience lanes take months before the first £. They are bad *first* lanes. |
-| A hub that is getting better faster than the business | From now on, **hub work only happens if it helps close or deliver paid work.** |
+| **Handy Van Services**: a real family business. Kiz does removals, deliveries and marketplace collections; his dad is a carpenter. Customers already pay. | The fastest extra money is **more bookings for a business that already works**, not a new idea. |
+| **DMS DeliveryManShop**: a rider-gear shop concept (thermals, LED beanies, gloves, head torches, powerbanks). Storefront preview only, no sales yet. | A product business needs stock and cash. Test it cheaply in its **winter season (now to Feb)** before spending. |
+| ~12 other income ideas on the to-do list, none earning | Research is not the bottleneck. **Focus is.** |
+| Paid work tracked at £185/day, paid weekly Sunday–Saturday (confirm with Kiz whether this is a separate job or HVS van days) | Limited spare hours (~7 a week assumed). Every lane must fit evenings + one block. |
+| Claude builds fast; Grok researches fast | Use them to remove Kiz's grunt work, not to add new projects. |
 
-**The 10x move is subtraction:** one lane, one offer, one weekly number.
+**The 10x move:** stop starting things. Put the hours into the business that already has customers, measure it every week, and turn its results into the proof that sells websites to other trades later.
 
 ## 2. Scoring the lanes
 
-Score 1–5 (5 = best). "Time to £" = how fast the first payment realistically arrives.
+Score 1–5 (5 = best).
 
-| Lane | Time to £ | Cost | Fits Kiz + AI | Repeatable / recurring | Risk | Total | Verdict |
+| Lane | Time to £ | Cost | Fits Kiz | Repeatable | Risk | Total | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Websites + booking for UK local trades (done-for-you)** | 5 | 5 | 5 | 4 (monthly care plan) | 5 | **24** | **PRIMARY** |
-| Paid UGC videos for brands | 4 | 5 | 3 | 3 | 4 | 19 | Backup lane |
-| Streamer / creator clipping (paid per clip or view) | 3 | 4 | 4 | 3 | 4 | 18 | Content side-lane, later |
-| Micro-SaaS / Etsy digital templates | 2 | 4 | 4 | 4 | 4 | 18 | Phase 2 (built from client work) |
-| TikTok Shop affiliate | 2 | 4 | 2 | 3 | 3 | 14 | Park |
-| Shorts / Reels monetisation | 1 | 5 | 3 | 3 | 4 | 16 | Park (use only as marketing) |
-| Faceless long-form YouTube (£1,000 budget) | 1 | 2 | 3 | 4 | 2 | 12 | Park |
-| Sell the HUB as a white-label template | 2 | 5 | 4 | 3 | 4 | 18 | Phase 2 |
-| AI OnlyFans management | 2 | 3 | 1 | 2 | 1 | 9 | **Drop** (platform policy + legal + reputational risk) |
+| **Handy Van Services: more bookings** | 5 | 5 | 5 | 5 | 5 | **25** | **LANE 1 — now** |
+| Websites + booking for other UK trades (sold with HVS as the case study) | 4 | 5 | 5 | 4 | 5 | 23 | **LANE 2 — from ~week 5** |
+| **DMS: small winter test** | 3 | 2 | 4 | 3 | 3 | 15 | **LANE 3 — capped test only** |
+| Paid UGC videos | 4 | 5 | 3 | 3 | 4 | 19 | Backup |
+| Micro-SaaS / templates / white-label HUB | 2 | 4 | 4 | 4 | 4 | 18 | Phase 2 |
+| Clipping, Shorts, TikTok Shop affiliate, faceless YouTube | 1–3 | 2–5 | 2–4 | 3–4 | 2–4 | 12–18 | Park (use video only to market HVS) |
+| AI OnlyFans management | 2 | 3 | 1 | 2 | 1 | 9 | **Drop** (platform policy, legal, reputational risk) |
 | Multi-agent trading bot | 1 | 2 | 2 | 1 | 1 | 7 | **Drop** (no edge; capital loss risk) |
 
-If Kiz already runs or works in a van / delivery / handyman business ("DMS DeliveryManShop", "Handy Van Services"), that business is **client #1 and the first case study** — confirm with Kiz.
+## 3. Lane 1 — Handy Van Services: more bookings (start now)
 
-## 3. The offer (productised, so it is fast to sell and fast to build)
+**Weekly numbers:** enquiries, quotes sent, jobs booked, £ booked, reviews gained. Watch "enquiry → booked" rate; it shows whether the problem is getting seen or closing.
 
-Target: UK local trades and services with no site, a bad site, or no online booking — van hire, removals, man-and-van, handymen, cleaners, mobile mechanics, barbers, takeaways.
-
-| Package | What they get | Suggested price (test) |
+| Lever | Why it matters | Owner |
 | --- | --- | --- |
-| **Starter — "Online in 48 hours"** | 1-page mobile site, click-to-call/WhatsApp, quote form, Google Business Profile set-up/clean-up, domain hookup | £249–£399 one-off |
-| **Booking** | Starter + online booking/quote calendar + automatic SMS/email confirmations | £449–£699 one-off |
-| **Care plan (the real business)** | Hosting, edits, monthly Google post, review-request messages, small fixes | £29–£59 / month |
+| **Google Business Profile** (free) with photos, services, service area, prices "from £" | Most "man and van near me" searches end on Google Maps, not Instagram | Kiz sets up, Claude writes all the text |
+| **One-page site + quote form** (send photos + postcode → WhatsApp) | Somewhere to send Google, Instagram and flyer traffic; looks established | Claude builds |
+| **Reply within an hour, fixed prices, 20–30% deposit** | First to reply usually wins; fixed prices book more; deposits stop no-shows | Kiz (saved reply templates are already in the Instagram plan) |
+| **Review machine**: ask every happy customer the same day with a direct link | Reviews drive Google ranking and trust | Kiz, with a message template |
+| **Cross-sell van ⇄ carpentry** on every quote ("we can build it too") | Two services, one customer: bigger tickets | Kiz + dad |
+| **Marketplace collections** ("bought it on Facebook Marketplace, can't fit it in the car?") | Constant demand, small fast jobs, natural upsell to assembly | Instagram post #6 + local Facebook groups |
+| **Partners**: letting agents, estate agents, furniture shops, storage units | People moving need a van *and* a handyman; one partner sends repeat work | Kiz visits, Grok makes the list |
+| **Instagram plan** (already written 2026-12-18): 3 posts a week, film every job | Proof + reach; also becomes Lane 2 marketing | Kiz films, Claude writes captions |
 
-Why this wins: one sale pays for itself in days; the **care plan compounds** (20 clients × £39 ≈ £780/month recurring); every site becomes a reusable template (feeds the Phase 2 template lane).
+**Fill in first** (the Instagram plan's table is still empty, and everything above needs it): town + areas covered, WhatsApp number, dad's name and years, starting prices (removal, single item, handyman hour), deposit, insurance (goods in transit + public liability), waste carrier licence (only for tip runs).
 
-Rules: take a deposit (50%) before building; fixed scope; one revision round; Kiz owns the client relationship and the money.
+## 4. Lane 2 — Websites for other trades (from ~week 5, once HVS has results)
 
-## 4. Who does what (agents do the volume, Kiz does the trust)
+The offer is "what I did for my family's business, done for yours": site + quote form + Google profile + review system.
+
+| Package | Suggested price (test) |
+| --- | --- |
+| Starter: 1-page mobile site, click-to-call/WhatsApp, quote form, Google profile set-up | £249–£399 one-off |
+| Booking: Starter + booking calendar + automatic confirmations | £449–£699 one-off |
+| **Care plan** (the real business): hosting, edits, monthly Google post, review requests | £29–£59 / month |
+
+20 care-plan clients × £39 ≈ £780/month recurring. Deposit 50% before building; fixed scope; one revision round. Outreach is done **by Kiz personally** (phone, walk-in, WhatsApp/DM to a business, email to a company address). No bulk automated cold email or SMS: UK PECR rules restrict it, especially to sole traders.
+
+## 5. Lane 3 — DMS DeliveryManShop: a capped winter test
+
+Riders need this gear **now** (December–February); after that demand drops until next autumn. So test fast and small, or park it until September.
+
+- **Pick 1–2 hero products** (for example LED beanie + thermal gloves) instead of a full shop.
+- **Validate before stock**: pre-orders, or a small batch from a UK wholesaler, sold first in rider WhatsApp/Facebook groups and at pickup hubs (Kiz knows this world).
+- **Hard budget cap decided by Kiz** (Claude suggests no more than ~£150–£300 for the test) and a stop rule: if it doesn't sell 20 units in 3 weeks, park it until autumn.
+- If it sells, *then* list on TikTok Shop / Etsy and finish the real storefront.
+
+## 6. Who does what
 
 | Who | Does | Never does |
 | --- | --- | --- |
-| **Kiz** | Calls, visits, sends messages, takes payment, approves anything outbound or paid | Builds from scratch, does research rabbit-holes |
-| **Grok Bot** | Lead lists from public listings (business name, niche, area, has site? reviews?), research per lead, first-draft outreach messages into the Approvals queue | Sends messages, spends money |
-| **Claude** | Site template + per-client build (target < 2 hours each), the hub's Pipeline + Money views, proposals, invoices | Sends messages, spends money, merges to `main` |
+| **Kiz** | Jobs, calls, replies, visits, takes payment, approves any spend or outbound message | Builds from scratch, research rabbit-holes |
+| **Grok Bot** | Local research: Facebook groups in the area, competitor man-and-van prices, letting agents / furniture shops / storage units to approach, DMS supplier options. Drafts into the Approvals queue | Sends messages, spends money |
+| **Claude** | HVS website + Google profile text, the hub's Jobs pipeline + Money views, proposals, invoices; later client sites in < 2 h each | Sends messages, spends money, merges to `main` |
 
-Outreach is sent **by Kiz, personally** (phone, walk-in, WhatsApp/DM to a business, or email to a company address). No bulk automated cold email or SMS — UK PECR rules restrict unsolicited electronic marketing, especially to sole traders. When in doubt: phone or walk in.
-
-## 5. 30-day sprint (fits around the day job)
-
-Time budget: **~1 hour on 4 weekday evenings + one 3-hour block** ≈ 7 hours a week.
+## 7. 30-day sprint (Sunday–Saturday weeks, ~7 hours a week)
 
 | Week | Goal | Done when |
 | --- | --- | --- |
-| 1 (Sun 20–Sat 26 Dec) | **Make it sellable.** Claude builds 2 demo sites (one for Kiz's own business if real, one niche demo clearly labelled "demo") + a simple offer page. Grok builds a list of 50 local leads. | Demo links work on a phone; 50 leads in the Pipeline |
-| 2 (27 Dec–2 Jan) | **Talk to 30 businesses.** Holiday week: good for visits and calls to quieter trades. | 30 contacted, 5 conversations |
-| 3 (3–9 Jan) | **Close 1–2.** Deposit taken. | First £ in |
-| 4 (10–16 Jan) | **Deliver in 48h, ask for a review + 2 referrals, raise the price 20%.** | Live client site; first care-plan subscriber |
+| 1 (Sun 20–Sat 26 Dec) | **Make HVS easy to find and book.** Fill in the details; Claude builds the site + writes the Google profile; Kiz sets the profile live; Jobs pipeline in the hub. | Google profile live, site live, every enquiry logged |
+| 2 (27 Dec–2 Jan) | **New-year movers + marketplace season.** Post in 5 local Facebook groups; ask past customers for reviews; start the 9 Instagram posts. DMS: pick hero products and price them. | 5+ reviews asked, 3 posts up, DMS decision made |
+| 3 (3–9 Jan) | **Partners.** Visit or call 10 letting agents / furniture shops / storage units with a card. | 10 partners contacted, first referral |
+| 4 (10–16 Jan) | **Review the numbers.** Raise prices if you're turning work away; fix the weak step (enquiries vs closing). Prepare the HVS case study for Lane 2. | Before/after numbers written down |
 
-**The one weekly number:** businesses contacted. Revenue follows contacts; research does not.
+**Decision gate (day 30):** if HVS enquiries haven't grown, the problem is visibility (more Google + Facebook + partners); if enquiries grew but bookings didn't, it's replies/pricing. If HVS is clearly up, start Lane 2 using it as proof.
 
-**Decision gate (day 30):** fewer than 1 sale after 60+ real conversations → change the niche or the offer, not the plan. 2+ sales → keep going and add the care-plan upsell to every past client.
+## 8. What changes in the hub (build order)
 
-## 6. What changes in the hub (build order)
+1. **Jobs pipeline** — Enquiry → Quoted → Booked → Done → Reviewed; service (van / carpentry), source (Instagram / Google / Facebook / referral / partner), £ value, date, follow-up. Weekly counts on the Command Center. Reused for Lane 2 leads later.
+2. **Money view** — extends the Calendar: day job + HVS jobs + (later) client care plans; weekly target vs actual on the Sun–Sat pay week.
+3. **Approvals queue** + **iPhone access** (Grok's brief) — log a job straight after a call.
+4. White-label template mode — Phase 2.
 
-Only features that help close or deliver paid work. In priority order:
+Paused until HVS numbers are moving: glass polish, live Agent Map, plugin research, video pipelines.
 
-1. **Pipeline view (CRM-lite)** — leads move `Lead → Contacted → Talking → Proposal → Won / Lost`; next follow-up date; value; notes. Weekly "contacted" counter on the Command Center.
-2. **Money view** — extends the Calendar: day-job income + client income + **monthly recurring (care plans)** + weekly target vs actual.
-3. **Approvals queue** (already in Grok's brief) — Grok's outreach drafts land here; Kiz approves and sends.
-4. **iPhone access** — so Kiz can update the Pipeline straight after a call or visit.
-5. Template mode / white-label — **Phase 2**, after 3 paying clients.
+## 9. Weekly rhythm
 
-Paused until revenue: glass polish, live Agent Map, plugin research refresh, video pipelines.
-
-## 7. Phase 2 (only after ~3 paying clients)
-
-- Turn the client-site template into a product (Etsy/Gumroad template, or "site in a day" for other freelancers).
-- Clip the build process into Shorts/TikToks ("I built a plumber's website in 48 hours") — content that also brings leads, so the short-form lane finally pays twice.
-- Consider UGC as a parallel lane if Kiz enjoys being on camera.
-
-## 8. Weekly rhythm
-
-- **Sunday (pay-week start, 15 min):** look at last week's number in the hub, set this week's contact target, pick the 10 leads to contact.
-- **Weekday evenings (1 h):** 5–8 contacts + follow-ups. Claude builds anything sold.
-- **Saturday or free block (3 h):** deliver client work, publish one piece of proof (screenshot, review, before/after).
+- **Sunday (15 min):** check last week's numbers in the hub, set this week's targets.
+- **Weekday evenings (1 h):** reply to every enquiry, follow up quotes, one post or story, one partner/Facebook group action.
+- **Weekend / jobs:** film 10 seconds on every job; ask for the review before leaving.
