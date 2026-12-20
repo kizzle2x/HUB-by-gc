@@ -48,3 +48,10 @@ PR: https://github.com/kizzle2x/HUB-by-gc/pull/2 (into main, review before mergi
 
 ## 7-Day First Money Plan (Sun 20 Dec – Sun 27 Dec)
 - Read `FIRST_MONEY_WEEK_PLAN.md` at the repo root for your day-by-day outreach, target UK trades/areas, copy-paste DM & call scripts, and daily Reels to land your first £375–£1,000+ by next Sunday.
+
+## First-Run Plugin Install (Requested Dec 20)
+Run these commands in Claude Code right away to install Kiz's verified marketing skills pack (`coreyhaines31/marketingskills`, 67K+ stars):
+```
+/plugin marketplace add coreyhaines31/marketingskills
+/plugin install marketing-skills
+```
