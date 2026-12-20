@@ -1,4 +1,4 @@
-import { Brain, FolderKanban, LayoutDashboard, ListChecks, Network, Puzzle, Sparkles, Target } from "lucide-react";
+import { Brain, CalendarDays, FolderKanban, LayoutDashboard, ListChecks, Network, Puzzle, Sparkles, Target } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { WORKSPACES } from "../lib/styles";
 import { useHub } from "../state/HubContext";
@@ -15,6 +15,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { id: "command", label: "Command Center", icon: LayoutDashboard, aliases: ["home", "command", "center", "dashboard"] },
   { id: "todo", label: "To-Do Hub", icon: ListChecks, aliases: ["todo", "to-do", "tasks", "task"] },
+  { id: "calendar", label: "Calendar", icon: CalendarDays, aliases: ["calendar", "cal", "work", "income", "pay", "earnings", "money"] },
   { id: "projects", label: "Projects", icon: FolderKanban, aliases: ["project", "launcher", "repos"] },
   { id: "memory", label: "Memory Vault", icon: Brain, aliases: ["memory", "vault", "facts", "decisions"] },
   { id: "plugins", label: "Plugin Radar", icon: Puzzle, aliases: ["plugin", "plugins", "radar", "mcp"] },

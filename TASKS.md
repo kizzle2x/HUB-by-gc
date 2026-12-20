@@ -11,7 +11,7 @@
 - [ ] **[Unclaimed]** v2 sync: Supabase (or Cloudflare D1) so tasks sync between PC and phone; Stripe only once there is something to sell.
 
 ## In Progress
-- *(none)*
+- [ ] **[Claude — `claude/calendar-and-usage`]** Calendar view (worked days → daily/weekly/monthly income) + Claude block of the AI Usage card synced from real plan limits. Built and verified locally; awaiting Kiz's OK to commit/PR.
 
 ## In PR (awaiting Kiz's review/merge)
 - [x] **[Foundation]** `scripts/scaffold_app.py` (single Python generator) scaffolding the Vite + React + TypeScript + Tailwind app and glass theme tokens — Grok Bot, `grok/hub-v1-dashboard`

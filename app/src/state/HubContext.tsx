@@ -48,8 +48,18 @@ interface Hub {
   pluginStatus: Record<string, PluginStatus>;
   setPluginStatus: (id: string, s: PluginStatus) => void;
 
+  /** Days marked as worked (YYYY-MM-DD, Europe/London). Shared by the weekend card and the Calendar. */
   earnings: Record<string, boolean>;
   toggleEarning: (ymd: string) => void;
+  setWorked: (ymd: string, worked: boolean) => void;
+  /** Default pay for a worked day (GBP). */
+  dayRate: number;
+  setDayRate: (gbp: number) => void;
+  /** Per-day pay overrides (overtime, half days). Missing = dayRate. */
+  earningAmounts: Record<string, number>;
+  setEarningAmount: (ymd: string, gbp: number | null) => void;
+  /** Income for a day: 0 if not worked, else its override or the day rate. */
+  incomeFor: (ymd: string) => number;
 
   toast: string | null;
   notify: (msg: string) => void;
@@ -81,6 +91,8 @@ export function HubProvider({ children }: { children: ReactNode }) {
   const [memories, setMemories] = useLocalStorage<MemoryEntry[]>("memories", SEED_MEMORY);
   const [pluginStatus, setPluginStatusMap] = useLocalStorage<Record<string, PluginStatus>>("pluginStatus", {});
   const [earnings, setEarnings] = useLocalStorage<Record<string, boolean>>("earnings", {});
+  const [dayRate, setDayRateRaw] = useLocalStorage<number>("dayRate", DAY_RATE_GBP);
+  const [earningAmounts, setEarningAmounts] = useLocalStorage<Record<string, number>>("earningAmounts", {});
 
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number | undefined>(undefined);
@@ -252,6 +264,38 @@ export function HubProvider({ children }: { children: ReactNode }) {
     [setEarnings],
   );
 
+  const setWorked = useCallback(
+    (ymd: string, worked: boolean) =>
+      setEarnings((prev) => {
+        const next = { ...prev };
+        if (worked) next[ymd] = true;
+        else delete next[ymd];
+        return next;
+      }),
+    [setEarnings],
+  );
+
+  const setDayRate = useCallback(
+    (gbp: number) => setDayRateRaw(Number.isFinite(gbp) && gbp >= 0 ? Math.round(gbp * 100) / 100 : DAY_RATE_GBP),
+    [setDayRateRaw],
+  );
+
+  const setEarningAmount = useCallback(
+    (ymd: string, gbp: number | null) =>
+      setEarningAmounts((prev) => {
+        const next = { ...prev };
+        if (gbp === null || !Number.isFinite(gbp) || gbp < 0) delete next[ymd];
+        else next[ymd] = Math.round(gbp * 100) / 100;
+        return next;
+      }),
+    [setEarningAmounts],
+  );
+
+  const incomeFor = useCallback(
+    (ymd: string) => (earnings[ymd] ? earningAmounts[ymd] ?? dayRate : 0),
+    [earnings, earningAmounts, dayRate],
+  );
+
   /* ---------- export / reset ---------- */
   const exportJSON = useCallback(() => {
     const data = {
@@ -263,6 +307,8 @@ export function HubProvider({ children }: { children: ReactNode }) {
       memories: memories.filter((m) => m.custom),
       pluginStatus,
       earnings,
+      earningAmounts,
+      dayRate,
       timer,
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -273,7 +319,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
     a.click();
     URL.revokeObjectURL(url);
     notify("Exported JSON");
-  }, [tasks, projects, memories, pluginStatus, earnings, timer, notify]);
+  }, [tasks, projects, memories, pluginStatus, earnings, earningAmounts, dayRate, timer, notify]);
 
   const resetAll = useCallback(() => {
     clearHubStorage();
@@ -288,14 +334,15 @@ export function HubProvider({ children }: { children: ReactNode }) {
       projects, addProject, deleteProject,
       memories, addMemory, deleteMemory,
       plugins: PLUGINS, pluginStatus, setPluginStatus,
-      earnings, toggleEarning,
+      earnings, toggleEarning, setWorked, dayRate, setDayRate, earningAmounts, setEarningAmount, incomeFor,
       toast, notify, exportJSON, resetAll,
     }),
     [
       view, workspaceFilter, stageFilter, tasks, addTask, updateTask, deleteTask, setStage, cycleStage, resetTasks,
       timer, focusTask, toggleTimer, pauseTimer, resetTimer, elapsedFor, totalFocusSec,
       projects, addProject, deleteProject, memories, addMemory, deleteMemory,
-      pluginStatus, setPluginStatus, earnings, toggleEarning, toast, notify, exportJSON, resetAll,
+      pluginStatus, setPluginStatus, earnings, toggleEarning, setWorked, dayRate, setDayRate, earningAmounts, setEarningAmount,
+      incomeFor, toast, notify, exportJSON, resetAll,
     ],
   );
 

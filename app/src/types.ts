@@ -1,4 +1,4 @@
-export type ViewId = "command" | "todo" | "projects" | "memory" | "plugins" | "agents";
+export type ViewId = "command" | "todo" | "calendar" | "projects" | "memory" | "plugins" | "agents";
 export type Workspace = "Life" | "Work" | "Projects" | "Research";
 export type Stage = "Backlog" | "Research" | "Ready" | "Trying" | "Done";
 export type Priority = "High" | "Medium" | "Low";

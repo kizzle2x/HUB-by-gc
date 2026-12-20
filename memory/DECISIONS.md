@@ -9,4 +9,5 @@
 | 2026-12-19 | Kiz | **North star: making money is the primary goal of HUB-by-gc and all projects/plugins built around it** | Every feature, plugin and workflow choice is ranked by how fast it helps Kiz ship and earn (SaaS, client work, payments, lead gen, automation). |
 | 2026-12-19 | Kiz | Grok Bot owns repo structure & `REPO_MAP.md` to eliminate file-hunting usage | Both agents read `REPO_MAP.md` first instead of scanning the repo; Claude doesn't reorganize folders; any add/move updates `REPO_MAP.md` in the same commit. |
 
+- **2026-12-20 (Claude):** Calendar income tracking reuses the existing `earnings` worked-day map (one source of truth with the weekend card); default day rate £185 is editable, with optional per-day overrides. Claude usage is synced into `memory/usage.json` by Claude from the desktop app's plan limits rather than typed by hand.
 - **2026-12-20:** Added Verification/Approvals queue (`memory/approvals.json`), laptop + iPhone LAN/mobile access, and white-label customizable template strategy (`template/hub-v1-base` tag + `templateConfig.ts`) so Kiz can sell customized versions of HUB-by-gc.

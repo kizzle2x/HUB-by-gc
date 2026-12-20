@@ -4,6 +4,7 @@ import { MobileNav, Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/TopBar";
 import { HubProvider, useHub } from "./state/HubContext";
 import { AgentMap } from "./views/AgentMap";
+import { Calendar } from "./views/Calendar";
 import { CommandCenter } from "./views/CommandCenter";
 import { MemoryVault } from "./views/MemoryVault";
 import { PluginRadar } from "./views/PluginRadar";
@@ -43,6 +44,7 @@ function Shell() {
             <TopBar />
             {view === "command" && <CommandCenter />}
             {view === "todo" && <TodoHub />}
+            {view === "calendar" && <Calendar />}
             {view === "projects" && <Projects />}
             {view === "memory" && <MemoryVault />}
             {view === "plugins" && <PluginRadar />}

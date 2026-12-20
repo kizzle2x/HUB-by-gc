@@ -6,7 +6,7 @@ import { UsageCard } from "../components/UsageCard";
 import { Glass, SectionTitle, Toggle, cx } from "../components/ui";
 import { PRIORITY_STYLE, PRIORITY_WEIGHT, STAGE_STYLE, STAGE_WEIGHT } from "../lib/styles";
 import { formatClock, formatDateLong, formatElapsed, formatShort, greeting, useNow, weekendDates } from "../lib/time";
-import { DAY_RATE_GBP, activeAgentCount, useHub } from "../state/HubContext";
+import { activeAgentCount, useHub } from "../state/HubContext";
 import type { Task } from "../types";
 
 function dayLabel(ymd: string): string {
@@ -118,7 +118,7 @@ function FocusTimer() {
 }
 
 function Kpis() {
-  const { tasks, totalFocusSec, timer, earnings, toggleEarning } = useHub();
+  const { tasks, totalFocusSec, timer, earnings, toggleEarning, incomeFor, dayRate } = useHub();
   const now = useNow(1000);
   const done = tasks.filter((t) => t.stage === "Done").length;
   const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
@@ -126,7 +126,7 @@ function Kpis() {
   const focusedTasks = tasks.filter((t) => t.elapsedSec > 0 || t.id === timer.activeId).length;
   const wk = weekendDates(now);
   const days = [wk.sat, wk.sun];
-  const earned = days.filter((d) => earnings[d]).length * DAY_RATE_GBP;
+  const earned = days.reduce((sum, d) => sum + incomeFor(d), 0);
   const agents = activeAgentCount();
 
   return (
@@ -146,13 +146,13 @@ function Kpis() {
       <Glass hover className="p-4">
         <div className="kpi-label flex items-center gap-1.5"><PoundSterling size={13} /> {wk.current ? "This weekend" : "Next weekend"}</div>
         <div className="mt-2 text-3xl font-semibold tabular-nums">
-          {"£" + earned} <span className="text-lg font-normal text-white/50">/ {"£" + DAY_RATE_GBP * 2}</span>
+          {"£" + earned} <span className="text-lg font-normal text-white/50">/ {"£" + dayRate * 2}</span>
         </div>
         <div className="mt-3 space-y-1.5">
           {days.map((d) => (
             <div key={d} className="flex items-center justify-between text-xs text-white/60">
               <span className="whitespace-nowrap">{dayLabel(d)}</span>
-              <Toggle small on={!!earnings[d]} onChange={() => toggleEarning(d)} label={"Mark " + dayLabel(d) + " as worked (£" + DAY_RATE_GBP + "/day)"} />
+              <Toggle small on={!!earnings[d]} onChange={() => toggleEarning(d)} label={"Mark " + dayLabel(d) + " as worked (£" + dayRate + "/day)"} />
             </div>
           ))}
         </div>

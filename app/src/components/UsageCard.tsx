@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Bot, Clock, Gauge, RotateCcw, Sparkles } from "lucide-react";
-import { USAGE, formatReset, formatSnapshot, pct } from "../data/usage";
+import { USAGE, formatReset, formatSnapshot, pct, snapshotMs } from "../data/usage";
 import { useLocalStorage } from "../lib/storage";
 import { useHub } from "../state/HubContext";
 import { Glass, SectionTitle, cx } from "./ui";
@@ -11,6 +11,13 @@ interface ClaudeLog {
   weeklyUsedPct: number | null;
   resetsAt: string;
   updatedAt: string;
+  /** When it was logged (epoch ms), so a newer memory/usage.json sync wins. */
+  loggedAtMs?: number;
+}
+
+interface ClaudeView extends ClaudeLog {
+  sessionResetsAt: string;
+  fromLog: boolean;
 }
 
 function londonStamp(): string {
@@ -85,7 +92,19 @@ function ClaudePanel() {
 
   const c = USAGE.claude;
   const fromFile = c.sessionUsedPct !== null || c.weeklyUsedPct !== null;
-  const data = log ?? (fromFile ? { sessionUsedPct: c.sessionUsedPct, weeklyUsedPct: c.weeklyUsedPct, resetsAt: c.resetsAt ?? "", updatedAt: c.updatedAt ?? "" } : null);
+  const fileView: ClaudeView | null = fromFile
+    ? {
+        sessionUsedPct: c.sessionUsedPct,
+        weeklyUsedPct: c.weeklyUsedPct,
+        resetsAt: c.resetsAt ? formatReset(c.resetsAt) : "",
+        sessionResetsAt: c.sessionResetsAt ? formatReset(c.sessionResetsAt) : "",
+        updatedAt: c.updatedAt ?? "",
+        fromLog: false,
+      }
+    : null;
+  // A manual log only wins if it is newer than the last sync written to memory/usage.json.
+  const logWins = log !== null && (!fileView || (log.loggedAtMs ?? 0) > snapshotMs(c.updatedAt));
+  const data: ClaudeView | null = logWins && log ? { ...log, sessionResetsAt: "", fromLog: true } : fileView;
   const synced = data !== null;
 
   const parse = (v: string): number | null | "bad" => {
@@ -109,7 +128,7 @@ function ClaudePanel() {
     const w = parse(weekly);
     if (s === "bad" || w === "bad") return setErr("Percentages must be numbers from 0 to 100.");
     if (s === null && w === null) return setErr("Enter at least one percentage.");
-    setLog({ sessionUsedPct: s, weeklyUsedPct: w, resetsAt: reset.trim(), updatedAt: londonStamp() });
+    setLog({ sessionUsedPct: s, weeklyUsedPct: w, resetsAt: reset.trim(), updatedAt: londonStamp(), loggedAtMs: Date.now() });
     setOpen(false);
     notify("Claude usage logged");
   };
@@ -140,10 +159,11 @@ function ClaudePanel() {
           {data.sessionUsedPct !== null && <Bar value={data.sessionUsedPct} label="5h session" />}
           {data.weeklyUsedPct !== null && <Bar value={data.weeklyUsedPct} label="Weekly" />}
           <div className="flex flex-wrap gap-1.5">
-            {data.resetsAt && <span className="pill pill-active !py-0.5 text-[10px]"><Clock size={11} /> Resets {data.resetsAt}</span>}
-            <span className="pill !py-0.5 text-[10px]">{log ? "Logged here (this browser)" : "From memory/usage.json"}</span>
+            {data.sessionResetsAt && <span className="pill !py-0.5 text-[10px]"><Clock size={11} /> 5h resets {data.sessionResetsAt}</span>}
+            {data.resetsAt && <span className="pill pill-active !py-0.5 text-[10px]"><Clock size={11} /> {data.sessionResetsAt ? "Weekly resets" : "Resets"} {data.resetsAt}</span>}
+            <span className="pill !py-0.5 text-[10px]">{data.fromLog ? "Logged here (this browser)" : "Synced by Claude"}</span>
           </div>
-          {data.updatedAt && <div className="text-[11px] text-white/40">Logged {formatSnapshot(data.updatedAt)}</div>}
+          {data.updatedAt && <div className="text-[11px] text-white/40">{data.fromLog ? "Logged" : "Synced"} {formatSnapshot(data.updatedAt)}</div>}
         </div>
       )}
 
@@ -180,8 +200,8 @@ function ClaudePanel() {
       )}
 
       <p className="mt-3 text-[11px] leading-relaxed text-white/40">
-        Run <code className="rounded bg-white/10 px-1 font-mono text-white/70">/usage</code> in Claude Code or ask Claude to update{" "}
-        <code className="rounded bg-white/10 px-1 font-mono text-white/70">memory/usage.json</code>. Numbers here are only what you log, never estimated.
+        Say <b className="text-white/70">"update my Claude usage"</b> to Claude and it writes your real plan limits to{" "}
+        <code className="rounded bg-white/10 px-1 font-mono text-white/70">memory/usage.json</code>. Snapshot, not live; never estimated.
       </p>
     </Panel>
   );

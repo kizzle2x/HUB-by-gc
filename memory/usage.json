@@ -29,12 +29,14 @@
     ]
   },
   "claude": {
-    "status": "Not synced yet",
-    "plan": "Claude",
-    "sessionUsedPct": null,
-    "weeklyUsedPct": null,
-    "resetsAt": null,
-    "updatedAt": null,
-    "syncHint": "Run /usage in Claude Code or click Update to log your current %"
+    "status": "Synced",
+    "plan": "Pro",
+    "sessionUsedPct": 6,
+    "sessionResetsAt": "Sun, Dec 20 at 04:00 GMT",
+    "weeklyUsedPct": 3,
+    "resetsAt": "Thu, Dec 24 at 14:00 GMT",
+    "updatedAt": "2026-12-20 01:17 GMT",
+    "source": "Claude desktop app plan limits (read by Claude, not estimated)",
+    "syncHint": "Say \"update my Claude usage\" (or \"open hub\") to Claude and it refreshes this block"
   }
 }
