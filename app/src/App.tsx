@@ -3,8 +3,11 @@ import { CommandBar } from "./components/CommandBar";
 import { MobileNav, Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/TopBar";
 import { HubProvider, useHub } from "./state/HubContext";
+import { ApprovalsProvider } from "./state/ApprovalsContext";
 import { AgentMap } from "./views/AgentMap";
+import { ApprovalsView } from "./views/ApprovalsView";
 import { CommandCenter } from "./views/CommandCenter";
+import { GoalsTimelineView } from "./views/GoalsTimelineView";
 import { MemoryVault } from "./views/MemoryVault";
 import { PluginRadar } from "./views/PluginRadar";
 import { Projects } from "./views/Projects";
@@ -47,6 +50,8 @@ function Shell() {
             {view === "memory" && <MemoryVault />}
             {view === "plugins" && <PluginRadar />}
             {view === "agents" && <AgentMap />}
+            {view === "approvals" && <ApprovalsView />}
+            {view === "goals" && <GoalsTimelineView />}
           </div>
         </main>
       </div>
@@ -60,7 +65,9 @@ function Shell() {
 export default function App() {
   return (
     <HubProvider>
-      <Shell />
+      <ApprovalsProvider>
+        <Shell />
+      </ApprovalsProvider>
     </HubProvider>
   );
 }

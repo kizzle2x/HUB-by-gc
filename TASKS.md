@@ -17,6 +17,8 @@
 - [x] **[Foundation]** `scripts/scaffold_app.py` (single Python generator) scaffolding the Vite + React + TypeScript + Tailwind app and glass theme tokens — Grok Bot, `grok/hub-v1-dashboard`
 - [x] **[Dashboard v1]** All six views (Command Center, To-Do Hub, Projects Launcher, Memory Vault, Plugin Radar, Agent Map) + floating command bar, localStorage persistence and seed data from Kiz's real To-Do list — Grok Bot, `grok/hub-v1-dashboard` (covers the earlier planned `grok/data-and-todos`, `claude/glass-ui-shell`, `claude/agent-map`, `grok/projects-memory-plugins` and `claude/projects-and-radar-ui` items)
 
+- [x] **[TradeOS + Approvals + 2027 Goals]** `tradeos/` demo, HUB Approvals queue, laptop/iPhone LAN config, earnings pair, 2027 Goals Timeline, `MORNING_STATUS.md` - Grok Bot, `grok/tradeos-overnight-demo`
+
 ## Done
 - [x] Initial repo scaffold & shared Grok Bot + Claude workflow rules (`AGENTS.md`, `CLAUDE.md`, `SPEC.md`, `TASKS.md`) — Grok Bot (`d2edcfb`)
 - [x] Shared repo memory system (`memory/INDEX.md`, `FACTS.md`, `DECISIONS.md`, `log-grok.md`, `log-claude.md`) — Grok Bot (`54b8192`)
