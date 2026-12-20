@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Check, Copy, ExternalLink, Radar } from "lucide-react";
-import { Glass, PageHeader, SectionTitle, cx } from "../components/ui";
+import { Glass, PageHeader, Segmented, SectionTitle, cx } from "../components/ui";
 import { useHub } from "../state/HubContext";
 import type { Plugin, PluginStatus } from "../types";
 
 const STATUSES: PluginStatus[] = ["Recommended", "Installed", "Skip"];
 const STATUS_ACTIVE: Record<PluginStatus, string> = {
-  Recommended: "border-violet-300/50 bg-violet-400/30 text-white",
-  Installed: "border-emerald-300/50 bg-emerald-400/30 text-white",
-  Skip: "border-slate-300/40 bg-slate-400/25 text-white",
+  Recommended: "bg-accent text-[#05060a] shadow-[0_0_14px_var(--accent-glow)]",
+  Installed: "bg-emerald-400 text-[#05060a] shadow-[0_0_14px_rgba(52,211,153,0.5)]",
+  Skip: "bg-white/[0.2] text-white",
 };
 
 async function copyText(text: string): Promise<boolean> {
@@ -67,16 +67,13 @@ function PluginCard({ plugin, rank }: { plugin: Plugin; rank?: number }) {
         </button>
       </div>
 
-      <div className="mt-3 flex gap-1.5">
-        {STATUSES.map((s) => (
-          <button
-            key={s}
-            onClick={() => setPluginStatus(plugin.id, s)}
-            className={cx("pill flex-1 justify-center", status === s && STATUS_ACTIVE[s])}
-          >
-            {s}
-          </button>
-        ))}
+      <div className="mt-3">
+        <Segmented
+          full
+          value={status}
+          onChange={(s) => setPluginStatus(plugin.id, s)}
+          options={STATUSES.map((s) => ({ id: s, label: s, activeClass: STATUS_ACTIVE[s] }))}
+        />
       </div>
     </Glass>
   );

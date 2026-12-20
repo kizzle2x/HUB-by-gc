@@ -48,7 +48,7 @@ export function PageHeader({ title, subtitle, right }: { title: string; subtitle
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3 animate-rise">
       <div>
-        <h1 className="bg-gradient-to-r from-white via-violet-100 to-cyan-200 bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl">
+        <h1 className="bg-gradient-to-r from-white to-white/60 bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl">
           {title}
         </h1>
         <p className="mt-1 text-sm text-white/55">{subtitle}</p>
@@ -78,6 +78,84 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
         </div>
         {children}
       </div>
+    </div>
+  );
+}
+
+/** iOS-style switch. */
+export function Toggle({ on, onChange, label, small }: { on: boolean; onChange: (next: boolean) => void; label: string; small?: boolean }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={() => onChange(!on)}
+      className={cx(
+        "relative shrink-0 rounded-full transition-colors duration-200",
+        small ? "h-5 w-9" : "h-[26px] w-[44px]",
+        on ? "bg-accent shadow-[0_0_14px_var(--accent-glow)]" : "bg-white/[0.16]",
+      )}
+    >
+      <span
+        className={cx(
+          "absolute top-[2px] rounded-full bg-white shadow-md transition-all duration-200",
+          small ? "h-4 w-4" : "h-[22px] w-[22px]",
+          on ? (small ? "left-[18px]" : "left-[20px]") : "left-[2px]",
+        )}
+      />
+    </button>
+  );
+}
+
+export interface SegOption<T extends string> {
+  id: T;
+  label: string;
+  count?: number;
+  activeClass?: string;
+}
+
+/** iOS-style segmented control (pill track, raised selected segment). */
+export function Segmented<T extends string>({
+  options,
+  value,
+  onChange,
+  full,
+}: {
+  options: Array<SegOption<T>>;
+  value: T;
+  onChange: (v: T) => void;
+  full?: boolean;
+}) {
+  return (
+    <div
+      role="tablist"
+      className={cx(
+        "no-scrollbar inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full border border-white/[0.08] bg-black/45 p-1 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]",
+        full && "flex w-full",
+      )}
+    >
+      {options.map((o) => {
+        const active = o.id === value;
+        return (
+          <button
+            key={o.id}
+            role="tab"
+            aria-selected={active}
+            onClick={() => onChange(o.id)}
+            className={cx(
+              "flex shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition duration-200",
+              full && "flex-1",
+              active
+                ? o.activeClass ?? "bg-white/[0.16] text-white shadow-[0_1px_6px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)]"
+                : "text-white/55 hover:text-white/85",
+            )}
+          >
+            {o.label}
+            {o.count !== undefined && <span className={cx("tabular-nums", active ? "text-white/70" : "text-white/35")}>{o.count}</span>}
+          </button>
+        );
+      })}
     </div>
   );
 }

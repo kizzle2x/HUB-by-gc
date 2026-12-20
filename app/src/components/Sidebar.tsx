@@ -26,9 +26,9 @@ export function Sidebar() {
 
   return (
     <aside className="sticky top-4 m-4 hidden h-[calc(100vh-2rem)] w-64 shrink-0 flex-col md:flex">
-      <div className="glass flex h-full flex-col p-4">
+      <div className="glass flex h-full flex-col !rounded-[28px] p-4">
         <div className="mb-6 flex items-center gap-3 px-1">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br from-violet-500/60 to-cyan-400/50 shadow-glow">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-accent text-[#05060a] shadow-glow">
             <Sparkles size={18} />
           </div>
           <div>
@@ -46,13 +46,13 @@ export function Sidebar() {
                 key={n.id}
                 onClick={() => setView(n.id)}
                 className={cx(
-                  "flex w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-sm font-medium transition",
+                  "flex w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-sm font-medium tracking-[-0.01em] transition",
                   active
-                    ? "border-violet-300/40 bg-violet-400/20 text-white shadow-glow"
+                    ? "border-white/[0.08] bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
                     : "border-transparent text-white/65 hover:bg-white/[0.07] hover:text-white",
                 )}
               >
-                <Icon size={17} />
+                <Icon size={17} className={active ? "text-accent" : ""} />
                 {n.label}
               </button>
             );
@@ -98,7 +98,7 @@ export function Sidebar() {
 export function MobileNav() {
   const { view, setView } = useHub();
   return (
-    <nav className="glass-strong fixed inset-x-3 bottom-3 z-30 flex justify-around p-1.5 md:hidden">
+    <nav className="glass-strong fixed inset-x-4 bottom-4 z-30 flex justify-around !rounded-full p-1.5 md:hidden">
       {NAV.map((n) => {
         const Icon = n.icon;
         return (
@@ -107,11 +107,11 @@ export function MobileNav() {
             aria-label={n.label}
             onClick={() => setView(n.id)}
             className={cx(
-              "flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-2 text-[10px] transition",
-              view === n.id ? "bg-violet-400/25 text-white" : "text-white/55",
+              "flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[10px] font-medium transition",
+              view === n.id ? "bg-white/[0.14] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]" : "text-white/50",
             )}
           >
-            <Icon size={18} />
+            <Icon size={18} className={view === n.id ? "text-accent" : ""} />
             {n.label.split(" ")[0]}
           </button>
         );

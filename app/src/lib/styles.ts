@@ -31,7 +31,7 @@ export const AGENT_STATUS_STYLE: Record<AgentStatus, string> = {
 };
 
 export const TONE_RING: Record<string, string> = {
-  violet: "border-violet-300/60 shadow-[0_0_32px_rgba(167,139,250,0.55)]",
+  violet: "border-accent/60 shadow-[0_0_32px_var(--accent-glow)]",
   cyan: "border-cyan-300/60 shadow-[0_0_32px_rgba(34,211,238,0.5)]",
   amber: "border-amber-300/60 shadow-[0_0_32px_rgba(251,191,36,0.45)]",
   pink: "border-pink-300/60 shadow-[0_0_32px_rgba(244,114,182,0.5)]",
@@ -39,7 +39,7 @@ export const TONE_RING: Record<string, string> = {
 };
 
 export const TONE_STROKE: Record<string, string> = {
-  violet: "#a78bfa",
+  violet: "#ff2d78",
   cyan: "#22d3ee",
   amber: "#fbbf24",
   pink: "#f472b6",

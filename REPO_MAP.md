@@ -48,12 +48,12 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | `app/README.md` | How to run and where things live inside the app. |
 | `app/public/favicon.svg` | App icon. |
 | `app/src/main.tsx`, `app/src/App.tsx` | Entry point and shell (ambient orbs, sidebar, active view, command bar, toast). |
-| `app/src/index.css` | Liquid-glass component classes (`.glass`, `.glass-strong`, `.pill`, `.btn`, `.input`). |
+| `app/src/index.css` | Batman-obsidian base, accent CSS variables (`--accent`, `--accent-soft`, `--accent-glow`, `--accent-border` via `data-accent` on <html>) and iOS liquid-glass classes (`.glass`, `.glass-strong`, `.pill`, `.btn`, `.input`). |
 | `app/src/types.ts` | All shared TypeScript types. |
 | `app/src/data/seedData.ts` | Seed tasks (Kiz's real To-Do list), projects, memory snapshot, plugin radar, agents. **Edit here to change seed content.** |
 | `app/src/state/HubContext.tsx` | All state, localStorage persistence, focus-timer logic, export/reset. |
-| `app/src/lib/` | `storage.ts` (localStorage hook), `time.ts` (Europe/London clock, weekend dates), `styles.ts` (colour maps, stage/workspace lists). |
-| `app/src/components/` | `Sidebar.tsx` (sidebar + mobile nav + `NAV` list), `CommandBar.tsx` (floating Ctrl/Cmd+K bar), `ui.tsx` (Glass, Modal, headers). |
+| `app/src/lib/` | `storage.ts` (localStorage hook), `time.ts` (Europe/London clock, weekend dates), `styles.ts` (colour maps, stage/workspace lists), `accent.ts` (Neon Pink / Tactical Green / Stealth Ice presets, persisted). |
+| `app/src/components/` | `Sidebar.tsx` (sidebar + mobile nav + `NAV` list), `CommandBar.tsx` (floating Ctrl/Cmd+K bar), `TopBar.tsx` (Dynamic Island status pill + accent switcher), `ui.tsx` (Glass, Modal, headers, iOS Toggle + Segmented control). |
 | `app/src/views/` | `CommandCenter.tsx`, `TodoHub.tsx`, `Projects.tsx`, `MemoryVault.tsx`, `PluginRadar.tsx`, `AgentMap.tsx`. |
 | `app/node_modules/`, `app/dist/` | Generated, git-ignored. |
 

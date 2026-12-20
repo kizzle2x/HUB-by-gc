@@ -4,16 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: { 950: "#05060f", 900: "#0a0c1c", 800: "#10132b" },
+        ink: { 950: "#030305", 900: "#06070A", 800: "#0d0e13" },
+        accent: "rgb(var(--accent-rgb) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["Inter", "SF Pro Display", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+        sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro Text", "system-ui", "Inter", "Segoe UI", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       boxShadow: {
-        glass: "0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.04)",
-        lift: "0 18px 48px rgba(0,0,0,0.45), 0 0 0 1px rgba(167,139,250,0.12), inset 0 1px 0 rgba(255,255,255,0.3)",
-        glow: "0 0 24px rgba(167,139,250,0.35)",
+        glass: "inset 0 1px 0 rgba(255,255,255,0.14), 0 24px 60px -18px rgba(0,0,0,0.8), 0 4px 14px rgba(0,0,0,0.35)",
+        lift: "inset 0 1px 0 rgba(255,255,255,0.18), 0 30px 70px -18px rgba(0,0,0,0.9), 0 6px 18px rgba(0,0,0,0.45)",
+        glow: "inset 0 1px 0 rgba(255,255,255,0.18), 0 0 26px var(--accent-glow)",
       },
       keyframes: {
         floaty: {

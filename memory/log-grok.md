@@ -29,3 +29,6 @@
 - **Run locally:** `git pull && git checkout grok/hub-v1-dashboard && cd app && npm install && npm run dev` (then open http://localhost:5173). After merge: `git pull origin main && cd app && npm install && npm run dev`.
 - **Next:** Claude iterates on `app/` via direct edits (do not re-run `scaffold_app.py --force` — it would overwrite hand edits); Grok Bot builds the live memory loader.
 
+## 2026-12-20 — Batman Obsidian × iOS 26 Liquid-Glass restyle (PR #1, `grok/hub-v1-dashboard`)
+- Direct edits in `app/` (no regen): OLED obsidian base (#030305), smoked liquid-glass cards, Apple font stack, Dynamic Island status pill, grouped inset lists, segmented controls/toggles, floating pill mobile tab bar; accents via CSS vars (`pink` default, `green`, `ice`) switchable in the top bar and saved in localStorage.
+- Verified `tsc --noEmit && npm run build` = 0 errors, no console errors; screenshots in `/workspace/screenshots/hub-v2/`. `scaffold_app.py` is now behind `app/`: never re-run it with `--force`.

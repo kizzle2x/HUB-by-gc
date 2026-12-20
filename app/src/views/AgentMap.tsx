@@ -2,7 +2,7 @@ import { useState } from "react";
 import { GitBranch, Network, Radio } from "lucide-react";
 import { Glass, PageHeader, cx } from "../components/ui";
 import { AGENTS } from "../data/seedData";
-import { AGENT_STATUS_STYLE, TONE_RING, TONE_STROKE } from "../lib/styles";
+import { AGENT_STATUS_STYLE } from "../lib/styles";
 
 export function AgentMap() {
   const [selectedId, setSelectedId] = useState("hub");
@@ -19,12 +19,12 @@ export function AgentMap() {
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {spokes.map((a) => (
               <g key={a.id}>
-                <line x1={hub.x} y1={hub.y} x2={a.x} y2={a.y} stroke={TONE_STROKE[a.tone]} strokeOpacity="0.18" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+                <line x1={hub.x} y1={hub.y} x2={a.x} y2={a.y} style={{ stroke: "var(--accent)" }} strokeOpacity="0.18" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
                 <line
                   x1={hub.x} y1={hub.y} x2={a.x} y2={a.y}
-                  stroke={TONE_STROKE[a.tone]} strokeWidth="2" strokeLinecap="round" strokeDasharray="6 18"
+                  strokeWidth="2" strokeLinecap="round" strokeDasharray="6 18"
                   vectorEffect="non-scaling-stroke" className="animate-dash"
-                  style={{ filter: "drop-shadow(0 0 4px " + TONE_STROKE[a.tone] + ")" }}
+                  style={{ stroke: "var(--accent)", filter: "drop-shadow(0 0 4px var(--accent))" }}
                   opacity={a.status === "Planned" ? 0.35 : 0.95}
                 />
               </g>
@@ -43,8 +43,11 @@ export function AgentMap() {
                 className={cx(
                   "absolute -translate-x-1/2 -translate-y-1/2 rounded-3xl border bg-ink-900/85 text-center backdrop-blur-xl transition duration-300 hover:scale-105",
                   isHub ? "w-36 px-3 py-4 sm:w-44" : "w-28 px-2 py-3 sm:w-36",
-                  TONE_RING[a.tone],
-                  active && "scale-105 bg-ink-800 ring-2 ring-white/40",
+                  active
+                    ? "scale-105 border-accent/70 bg-ink-800 shadow-[0_0_30px_var(--accent-glow)]"
+                    : isHub
+                      ? "border-accent/40 shadow-[0_0_24px_var(--accent-soft)]"
+                      : "border-white/[0.14]",
                 )}
                 aria-label={"Inspect " + a.name}
               >

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import {
   Bot, Brain, CheckCheck, Clock, FolderKanban, Pause, Play, PoundSterling, Puzzle, RotateCcw, Search, Sparkles, Target, Timer, Zap,
 } from "lucide-react";
-import { Glass, SectionTitle, cx } from "../components/ui";
+import { Glass, SectionTitle, Toggle, cx } from "../components/ui";
 import { PRIORITY_STYLE, PRIORITY_WEIGHT, STAGE_STYLE, STAGE_WEIGHT } from "../lib/styles";
 import { formatClock, formatDateLong, formatElapsed, formatShort, greeting, useNow, weekendDates } from "../lib/time";
 import { DAY_RATE_GBP, activeAgentCount, useHub } from "../state/HubContext";
@@ -57,15 +57,15 @@ function FocusTimer() {
           <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
             <defs>
               <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#a78bfa" />
-                <stop offset="1" stopColor="#22d3ee" />
+                <stop offset="0" style={{ stopColor: "var(--accent)" }} />
+                <stop offset="1" style={{ stopColor: "var(--accent)", stopOpacity: 0.35 }} />
               </linearGradient>
             </defs>
             <circle cx="64" cy="64" r={R} fill="none" stroke="rgba(255,255,255,0.09)" strokeWidth="8" />
             <circle
               cx="64" cy="64" r={R} fill="none" stroke="url(#ringGrad)" strokeWidth="8" strokeLinecap="round"
               strokeDasharray={C} strokeDashoffset={C * (1 - progress)}
-              style={{ transition: "stroke-dashoffset 0.9s linear", filter: "drop-shadow(0 0 6px rgba(167,139,250,0.7))" }}
+              style={{ transition: "stroke-dashoffset 0.9s linear", filter: "drop-shadow(0 0 6px var(--accent-glow))" }}
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -134,7 +134,7 @@ function Kpis() {
         <div className="kpi-label flex items-center gap-1.5"><CheckCheck size={13} /> Tasks Done</div>
         <div className="mt-2 text-3xl font-semibold tabular-nums">{done} <span className="text-lg font-normal text-white/50">of {tasks.length}</span></div>
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full rounded-full bg-gradient-to-r from-violet-400 to-cyan-300 transition-all duration-500" style={{ width: pct + "%" }} />
+          <div className="h-full rounded-full bg-accent shadow-[0_0_10px_var(--accent-glow)] transition-all duration-500" style={{ width: pct + "%" }} />
         </div>
       </Glass>
       <Glass hover className="p-4">
@@ -147,16 +147,12 @@ function Kpis() {
         <div className="mt-2 text-3xl font-semibold tabular-nums">
           {"£" + earned} <span className="text-lg font-normal text-white/50">/ {"£" + DAY_RATE_GBP * 2}</span>
         </div>
-        <div className="mt-3 flex gap-1.5">
+        <div className="mt-3 space-y-1.5">
           {days.map((d) => (
-            <button
-              key={d}
-              onClick={() => toggleEarning(d)}
-              className={cx("pill !px-2 !py-0.5 text-[10px]", earnings[d] && "pill-active")}
-              title={"Mark " + dayLabel(d) + " as worked (" + "£" + DAY_RATE_GBP + "/day)"}
-            >
-              {dayLabel(d)}
-            </button>
+            <div key={d} className="flex items-center justify-between text-xs text-white/60">
+              <span className="whitespace-nowrap">{dayLabel(d)}</span>
+              <Toggle small on={!!earnings[d]} onChange={() => toggleEarning(d)} label={"Mark " + dayLabel(d) + " as worked (£" + DAY_RATE_GBP + "/day)"} />
+            </div>
           ))}
         </div>
       </Glass>
@@ -187,10 +183,16 @@ function UpNext() {
   return (
     <div className="lg:col-span-3">
       <SectionTitle icon={<Target size={15} />} title="Up Next" hint="Highest priority first, then closest to done" />
-      <div className="space-y-2.5">
-        {queue.length === 0 && <Glass className="p-6 text-center text-sm text-white/55">All clear. Add a task with the command bar below.</Glass>}
+      <Glass className="divide-y divide-white/[0.06] overflow-hidden">
+        {queue.length === 0 && <div className="p-6 text-center text-sm text-white/55">All clear. Add a task with the command bar below.</div>}
         {queue.map((t) => (
-          <Glass key={t.id} hover className={cx("flex flex-col gap-3 p-4 sm:flex-row sm:items-center", t.id === timer.activeId && "!border-violet-300/50 shadow-glow")}>
+          <div
+            key={t.id}
+            className={cx(
+              "flex flex-col gap-3 px-4 py-3.5 transition hover:bg-white/[0.035] sm:flex-row sm:items-center",
+              t.id === timer.activeId && "bg-accent/[0.08]",
+            )}
+          >
             <div className="min-w-0 flex-1">
               <div className="line-clamp-2 text-sm font-medium leading-snug">{t.title}</div>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -201,9 +203,9 @@ function UpNext() {
               </div>
             </div>
             <TaskActions task={t} />
-          </Glass>
+          </div>
         ))}
-      </div>
+      </Glass>
     </div>
   );
 }
@@ -231,7 +233,7 @@ function SearchResults({ query }: { query: string }) {
       {none && <div className="px-3 py-2 text-sm text-white/55">Nothing matches "{query}".</div>}
       {t.map((x) => (
         <div key={x.id} className="flex items-center gap-2 rounded-xl px-3 py-1.5 hover:bg-white/10">
-          <Sparkles size={14} className="text-violet-200" />
+          <Sparkles size={14} className="text-accent" />
           <span className="line-clamp-1 flex-1 text-sm">{x.title}</span>
           <span className={cx("pill !py-0.5 text-[10px]", STAGE_STYLE[x.stage])}>{x.stage}</span>
           {x.stage !== "Done" && (
@@ -255,7 +257,7 @@ export function CommandCenter() {
       <header className="flex flex-wrap items-end justify-between gap-4 animate-rise">
         <div>
           <div className="text-sm text-white/50">{formatDateLong(now)} - London</div>
-          <h1 className="bg-gradient-to-r from-white via-violet-100 to-cyan-200 bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl">
+          <h1 className="bg-gradient-to-r from-white to-white/60 bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl">
             {greeting(now)}, Kiz
           </h1>
           <div className="mt-1 font-mono text-lg tabular-nums text-white/70">{formatClock(now)}</div>

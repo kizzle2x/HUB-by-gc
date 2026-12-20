@@ -104,7 +104,7 @@ export function Projects() {
           <Glass key={p.id} hover className="flex flex-col p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-br from-violet-500/40 to-cyan-400/30">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-accent/30 bg-accent/15 text-accent">
                   <FolderGit2 size={18} />
                 </div>
                 <div className="text-lg font-semibold leading-tight">{p.name}</div>

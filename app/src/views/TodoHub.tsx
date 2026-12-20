@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { ChevronDown, Download, Plus, RotateCcw, Trash2, Zap, CheckCheck } from "lucide-react";
-import { Glass, PageHeader, SectionTitle, cx } from "../components/ui";
+import { Glass, PageHeader, Segmented, SectionTitle, cx } from "../components/ui";
 import { PRIORITIES, PRIORITY_STYLE, PRIORITY_WEIGHT, STAGES, STAGE_STYLE, STAGE_WEIGHT, WORKSPACES } from "../lib/styles";
 import { formatShort } from "../lib/time";
 import { useHub } from "../state/HubContext";
@@ -69,14 +69,14 @@ function TaskCard({ task }: { task: Task }) {
   const isActive = timer.activeId === task.id;
 
   return (
-    <Glass hover className={cx("p-4", isActive && "!border-violet-300/50 shadow-glow")}>
+    <div className={cx("px-4 py-3.5 transition hover:bg-white/[0.035]", isActive && "bg-accent/[0.08]")}>
       <div className="flex items-start gap-3">
         <button
           aria-label={done ? "Reopen task" : "Mark done"}
           onClick={() => setStage(task.id, done ? "Backlog" : "Done")}
           className={cx(
             "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition",
-            done ? "border-emerald-300 bg-emerald-400/60" : "border-white/30 hover:border-violet-300",
+            done ? "border-emerald-300 bg-emerald-400/60" : "border-white/30 hover:border-accent",
           )}
         >
           {done && <CheckCheck size={11} />}
@@ -124,7 +124,7 @@ function TaskCard({ task }: { task: Task }) {
           <div className="mt-2 text-[11px] text-white/40">Created {task.createdAt}{task.completedAt ? " - completed " + task.completedAt : ""}</div>
         </div>
       )}
-    </Glass>
+    </div>
   );
 }
 
@@ -162,26 +162,22 @@ export function TodoHub() {
       <QuickAdd />
 
       <div className="space-y-3">
-        <div className="flex flex-wrap gap-2">
-          {(["All", ...STAGES] as Array<Stage | "All">).map((s) => (
-            <button key={s} onClick={() => setStageFilter(s)} className={cx("pill", stageFilter === s && "pill-active")}>
-              {s} <span className="text-white/50">{stageCount(s)}</span>
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {(["All", ...WORKSPACES] as Array<Workspace | "All">).map((w) => (
-            <button key={w} onClick={() => setWorkspaceFilter(w)} className={cx("pill", workspaceFilter === w && "pill-active")}>
-              {w}
-            </button>
-          ))}
-        </div>
+        <Segmented
+          value={stageFilter}
+          onChange={setStageFilter}
+          options={(["All", ...STAGES] as Array<Stage | "All">).map((s) => ({ id: s, label: s, count: stageCount(s) }))}
+        />
+        <Segmented
+          value={workspaceFilter}
+          onChange={setWorkspaceFilter}
+          options={(["All", ...WORKSPACES] as Array<Workspace | "All">).map((w) => ({ id: w, label: w }))}
+        />
       </div>
 
       <SectionTitle title={visible.length + " task" + (visible.length === 1 ? "" : "s")} />
-      <div className="grid gap-3 xl:grid-cols-2">
+      <Glass className="divide-y divide-white/[0.06] overflow-hidden">
         {visible.map((t) => <TaskCard key={t.id} task={t} />)}
-      </div>
+      </Glass>
       {visible.length === 0 && <Glass className="p-8 text-center text-sm text-white/55">No tasks here. Add one above or change the filters.</Glass>}
     </div>
   );

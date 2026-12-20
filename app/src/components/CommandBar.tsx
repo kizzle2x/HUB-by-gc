@@ -78,7 +78,7 @@ export function CommandBar() {
                   }}
                   className={"flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition hover:bg-white/10 " + (i === 0 ? "bg-white/[0.07]" : "")}
                 >
-                  <Icon size={16} className="text-violet-200" />
+                  <Icon size={16} className="text-accent" />
                   {n.label}
                   {i === 0 && <CornerDownLeft size={13} className="ml-auto text-white/40" />}
                 </button>
@@ -89,7 +89,7 @@ export function CommandBar() {
         </div>
       )}
       <form onSubmit={submit} className="glass-strong flex items-center gap-3 !rounded-full px-5 py-2.5">
-        <Command size={16} className="shrink-0 text-violet-200" />
+        <Command size={16} className="shrink-0 text-accent" />
         <input
           ref={inputRef}
           value={text}

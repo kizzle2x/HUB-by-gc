@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Bot, Brain, GitCommitHorizontal, Pin, Plus, Search, Sparkles, Trash2 } from "lucide-react";
-import { Glass, Modal, PageHeader, SectionTitle, cx } from "../components/ui";
+import { Glass, Modal, PageHeader, Segmented, SectionTitle, cx } from "../components/ui";
 import { useHub } from "../state/HubContext";
 import type { MemoryEntry, MemoryKind } from "../types";
 
@@ -127,13 +127,7 @@ export function MemoryVault() {
           <Search size={15} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-white/45" />
           <input className="input !rounded-full pl-10" placeholder="Search memory..." value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search memory" />
         </div>
-        <div className="flex flex-wrap gap-2">
-          {FILTERS.map((f) => (
-            <button key={f.id} onClick={() => setFilter(f.id)} className={cx("pill", filter === f.id && "pill-active")}>
-              {f.label}
-            </button>
-          ))}
-        </div>
+        <Segmented value={filter} onChange={setFilter} options={FILTERS.map((f) => ({ id: f.id, label: f.label }))} />
       </div>
 
       {showPinned && pinned.length > 0 && (
@@ -150,7 +144,7 @@ export function MemoryVault() {
                     "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium backdrop-blur-xl transition hover:-translate-y-0.5",
                     star
                       ? "animate-pulse-glow border-amber-300/50 bg-amber-300/20 text-amber-50"
-                      : "border-violet-300/30 bg-violet-400/15 text-white shadow-[0_0_20px_rgba(167,139,250,0.25)]",
+                      : "border-accent/30 bg-accent/15 text-white shadow-[0_0_20px_var(--accent-soft)]",
                     openPin === p.id && "ring-2 ring-white/30",
                   )}
                 >
@@ -191,7 +185,7 @@ export function MemoryVault() {
             {decisions.length === 0 && <div className="text-sm text-white/50">Nothing matches.</div>}
             {decisions.map((d) => (
               <div key={d.id} className="relative mb-4 animate-rise">
-                <span className="absolute -left-[31px] top-5 h-3 w-3 rounded-full border border-violet-200/60 bg-violet-400 shadow-[0_0_12px_rgba(167,139,250,0.9)]" />
+                <span className="absolute -left-[31px] top-5 h-3 w-3 rounded-full border border-accent/60 bg-accent shadow-[0_0_12px_var(--accent)]" />
                 <Glass hover className="p-4">
                   <div className="flex flex-wrap items-center gap-2 text-[11px] text-white/45">
                     <span className="pill !py-0.5 text-[10px]">{d.date}</span>

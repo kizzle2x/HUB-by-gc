@@ -1,6 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
 import { CommandBar } from "./components/CommandBar";
 import { MobileNav, Sidebar } from "./components/Sidebar";
+import { TopBar } from "./components/TopBar";
 import { HubProvider, useHub } from "./state/HubContext";
 import { AgentMap } from "./views/AgentMap";
 import { CommandCenter } from "./views/CommandCenter";
@@ -12,9 +13,9 @@ import { TodoHub } from "./views/TodoHub";
 function Ambient() {
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-      <div className="absolute -left-32 -top-32 h-[520px] w-[520px] animate-floaty rounded-full bg-violet-600/30 blur-[120px]" />
-      <div className="absolute right-[-120px] top-[18%] h-[460px] w-[460px] animate-floaty-slow rounded-full bg-indigo-500/25 blur-[120px]" />
-      <div className="absolute bottom-[-160px] left-[28%] h-[520px] w-[520px] animate-floaty rounded-full bg-cyan-500/20 blur-[130px]" />
+      <div className="absolute -left-32 -top-32 h-[520px] w-[520px] animate-floaty rounded-full bg-white/[0.05] blur-[130px]" />
+      <div className="absolute right-[-120px] top-[18%] h-[460px] w-[460px] animate-floaty-slow rounded-full bg-white/[0.035] blur-[130px]" />
+      <div className="absolute bottom-[-160px] left-[28%] h-[520px] w-[520px] animate-floaty rounded-full bg-accent/[0.05] blur-[150px]" />
     </div>
   );
 }
@@ -37,8 +38,9 @@ function Shell() {
       <Ambient />
       <div className="relative z-10 flex min-h-screen">
         <Sidebar />
-        <main className="min-w-0 flex-1 px-4 pb-52 pt-6 md:px-6 md:pb-32 lg:px-10">
+        <main className="min-w-0 flex-1 px-4 pb-52 pt-3 md:px-6 md:pb-32 lg:px-10">
           <div className="mx-auto max-w-6xl">
+            <TopBar />
             {view === "command" && <CommandCenter />}
             {view === "todo" && <TodoHub />}
             {view === "projects" && <Projects />}
