@@ -8,3 +8,6 @@ Welcome! This repo is shared between **Claude** (on Kiz's PC) and **Grok Bot** s
 4. **Coordinate via `SPEC.md` and `TASKS.md`** so you and Grok Bot never duplicate work.
 5. **Read `REPO_MAP.md` first** — never scan/search the repo to find files. **Grok Bot owns folder structure, naming and `REPO_MAP.md`;** do not reorganize folders on your own. If you add or move a file, update `REPO_MAP.md` in the same commit (see `AGENTS.md` §6).
 6. **North star: making money.** Prefer choices that help ship and earn faster (see `memory/FACTS.md`). Plugin/MCP recommendations: `docs/plugin-research.md`.
+
+## Quick Command: "Open my hub"
+Whenever Kiz asks you to open his HUB (or run `prompts/for-claude.md`), pull `main`, run `cd app && npm install && npm run dev`, and open `http://localhost:5173` in his browser (`start http://localhost:5173` on Windows).
