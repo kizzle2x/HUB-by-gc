@@ -42,3 +42,6 @@ TradeOS opens at **http://localhost:5174**. (After you merge the PR, use `git ch
 - All TradeOS names, postcodes and amounts are fictional demo data. Matt's (`@mattxwebb`) video itself was not viewable (only the caption), so the TradeOS offer is based on the niche, not his exact screens.
 - Online money is honestly **£0** until you log a real £. Goals numbers are targets, not forecasts.
 - Approvals decisions live in your browser (localStorage); use **Export approvals.json** and commit it to sync Grok Bot/Claude.
+
+---
+PR: https://github.com/kizzle2x/HUB-by-gc/pull/2 (into main, review before merging)
