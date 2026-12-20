@@ -33,7 +33,8 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | `memory/FACTS.md` | Durable facts, preferences, PC specs, standing rules, north star (making money). |
 | `memory/DECISIONS.md` | Dated product/technical decisions and why. |
 | `memory/log-grok.md` | Grok Bot's session handoff log (only Grok writes here). |
-| `memory/usage.json` | Shared AI usage snapshot (Grok Bot real numbers; Claude block is null until synced). Read by the dashboard's AI Usage card. Each agent updates only its own block. |
+| `memory/usage.json
+  - `memory/approvals.json` — Shared verification/approval queue & rules for Grok Bot and Claude` | Shared AI usage snapshot (Grok Bot real numbers; Claude block is null until synced). Read by the dashboard's AI Usage card. Each agent updates only its own block. |
 | `memory/log-claude.md` | Claude's session handoff log (only Claude writes here). |
 
 ## Inside `scripts/`
@@ -46,13 +47,15 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | Path | What lives there |
 | --- | --- |
 | `app/package.json` | Scripts: `dev`, `build` (`tsc --noEmit && vite build`), `typecheck`, `preview`. |
-| `app/index.html`, `app/vite.config.ts` (allows importing ../memory/usage.json in dev), `app/tsconfig.json`, `app/tailwind.config.js`, `app/postcss.config.js` | Vite / TypeScript / Tailwind config (glass shadows + animations live in `tailwind.config.js`). |
+| `app/index.html`, `app/vite.config.ts` (allows importing ../memory/usage.json
+  - `memory/approvals.json` — Shared verification/approval queue & rules for Grok Bot and Claude in dev), `app/tsconfig.json`, `app/tailwind.config.js`, `app/postcss.config.js` | Vite / TypeScript / Tailwind config (glass shadows + animations live in `tailwind.config.js`). |
 | `app/README.md` | How to run and where things live inside the app. |
 | `app/public/favicon.svg` | App icon. |
 | `app/src/main.tsx`, `app/src/App.tsx` | Entry point and shell (ambient orbs, sidebar, active view, command bar, toast). |
 | `app/src/index.css` | Batman-obsidian base, accent CSS variables (`--accent`, `--accent-soft`, `--accent-glow`, `--accent-border` via `data-accent` on <html>) and iOS liquid-glass classes (`.glass`, `.glass-strong`, `.pill`, `.btn`, `.input`). |
 | `app/src/types.ts` | All shared TypeScript types. |
-| `app/src/data/usage.ts` | Types + formatters for `memory/usage.json` (imported directly, so the file stays the single source of truth). |
+| `app/src/data/usage.ts` | Types + formatters for `memory/usage.json
+  - `memory/approvals.json` — Shared verification/approval queue & rules for Grok Bot and Claude` (imported directly, so the file stays the single source of truth). |
 | `app/src/data/seedData.ts` | Seed tasks (Kiz's real To-Do list), projects, memory snapshot, plugin radar, agents. **Edit here to change seed content.** |
 | `app/src/state/HubContext.tsx` | All state, localStorage persistence, focus-timer logic, export/reset. |
 | `app/src/lib/` | `storage.ts` (localStorage hook), `time.ts` (Europe/London clock, weekend dates), `styles.ts` (colour maps, stage/workspace lists), `accent.ts` (Neon Pink / Tactical Green / Stealth Ice presets, persisted). |
@@ -64,3 +67,6 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 - Branches: `grok/<slug>`, `claude/<slug>`; PRs into `main`.
 - Docs go in `docs/`, scripts in `scripts/`, shared memory in `memory/`. App code lives in `app/` (see above).
 - File names: lowercase-kebab-case for new files/folders (existing all-caps root docs stay as they are).
+
+- `prompts/for-claude.md` — Ready-to-run task briefs and setup prompts written by Grok Bot for Claude
+- `.claude/commands/open-hub.md` — Native `/open-hub` Claude Code slash command

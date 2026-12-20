@@ -1,0 +1,18 @@
+{
+  "schema": "hub-approvals-v1",
+  "_readme": "Shared verification/approval queue. Grok Bot or Claude appends pending items here; Kiz approves or rejects them from the HUB dashboard.",
+  "policy": {
+    "requireApprovalFor": [
+      "Spending money or changing billing/subscriptions",
+      "Sending outbound emails, DMs, or public posts on Kiz's behalf",
+      "Deleting data, repositories, or production deployments",
+      "Major architectural or production changes"
+    ],
+    "autoAllowed": [
+      "Research, analysis, and reading public info",
+      "Drafting plans, prompts, and local dev builds",
+      "Updating own agent memory log (log-grok.md / log-claude.md)"
+    ]
+  },
+  "items": []
+}
