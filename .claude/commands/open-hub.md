@@ -1,0 +1,1 @@
+Pull the latest `main` branch in `HUB-by-gc`, ensure `app/` dependencies are installed (`cd app && npm install` if needed), start `npm run dev` on port 5173 in the background, and open `http://localhost:5173` in Kiz's default Windows browser (`start http://localhost:5173`).
