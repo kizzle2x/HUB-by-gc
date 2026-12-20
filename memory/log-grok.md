@@ -19,3 +19,17 @@
 - Recorded north star (making money) in `memory/FACTS.md` and `memory/DECISIONS.md`.
 - Added `REPO_MAP.md` and the "Repo Organization & File Map" rule (`AGENTS.md` §6, `CLAUDE.md`): Grok Bot owns structure; both agents read the map first.
 - **Next:** refresh research ~2026-12-22; scaffold the app via `scripts/scaffold_app.py` once Kiz approves.
+
+## 2026-12-19 — Built the v1 Dashboard (`app/`)
+- Branch: `grok/hub-v1-dashboard` — PR: https://github.com/kizzle2x/HUB-by-gc/pull/1
+- Ran the single generator `scripts/scaffold_app.py` (27 files) to create `app/`: Vite + React 18 + TypeScript + Tailwind + lucide-react, liquid-glass design system, six views (Command Center, To-Do Hub, Projects Launcher, Memory Vault, Plugin Radar, Agent Map) and the floating Ctrl/Cmd+K command bar.
+- Seeded from Kiz's real to-do list (`life-app/todo.md` + `todo-status.json`, 13 tasks) plus HUB board tasks; Memory Vault and Plugin Radar seeded from `memory/*.md` and `docs/plugin-research.md` (static snapshot; live loader is a follow-up in `TASKS.md`). All edits persist in localStorage.
+- Verified: `npx tsc --noEmit && npm run build` = 0 errors; headless Chrome click-through of all six views with no console errors, focus timer ticking, command bar `add`, localStorage persistence after reload.
+- Updated `SPEC.md` (Memory Vault design, Module 6), `REPO_MAP.md` (`scripts/scaffold_app.py` + `app/` tree), `TASKS.md`.
+- **Run locally:** `git pull && git checkout grok/hub-v1-dashboard && cd app && npm install && npm run dev` (then open http://localhost:5173). After merge: `git pull origin main && cd app && npm install && npm run dev`.
+- **Next:** Claude iterates on `app/` via direct edits (do not re-run `scaffold_app.py --force` — it would overwrite hand edits); Grok Bot builds the live memory loader.
+
+## 2026-12-20 — Batman Obsidian × iOS 26 Liquid-Glass restyle (PR #1, `grok/hub-v1-dashboard`)
+- Direct edits in `app/` (no regen): OLED obsidian base (#030305), smoked liquid-glass cards, Apple font stack, Dynamic Island status pill, grouped inset lists, segmented controls/toggles, floating pill mobile tab bar; accents via CSS vars (`pink` default, `green`, `ice`) switchable in the top bar and saved in localStorage.
+- Verified `tsc --noEmit && npm run build` = 0 errors, no console errors; screenshots in `/workspace/screenshots/hub-v2/`. `scaffold_app.py` is now behind `app/`: never re-run it with `--force`.
+- 2026-12-20: Added `memory/usage.json` (Grok real snapshot 69.2% weekly, Claude not synced / null) + AI Usage card in Command Center, and `ROLES.md` (Claude = deep coding, Grok Bot = scaffolding/research/ops/quick visuals).

@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Accent presets (live-switchable via data-accent on <html>) ---- */
+:root {
+  --accent-rgb: 255 45 120;
+  --accent: #ff2d78;
+  --accent-soft: rgba(255, 45, 120, 0.14);
+  --accent-glow: rgba(255, 45, 120, 0.45);
+  --accent-border: rgba(255, 45, 120, 0.45);
+  color-scheme: dark;
+}
+[data-accent="pink"] {
+  --accent-rgb: 255 45 120;
+  --accent: #ff2d78;
+  --accent-soft: rgba(255, 45, 120, 0.14);
+  --accent-glow: rgba(255, 45, 120, 0.45);
+  --accent-border: rgba(255, 45, 120, 0.45);
+}
+[data-accent="green"] {
+  --accent-rgb: 0 230 118;
+  --accent: #00e676;
+  --accent-soft: rgba(0, 230, 118, 0.12);
+  --accent-glow: rgba(0, 230, 118, 0.38);
+  --accent-border: rgba(0, 230, 118, 0.42);
+}
+[data-accent="ice"] {
+  --accent-rgb: 56 189 248;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.13);
+  --accent-glow: rgba(56, 189, 248, 0.4);
+  --accent-border: rgba(56, 189, 248, 0.45);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply font-sans text-white antialiased;
+  letter-spacing: -0.011em;
+  background-color: #030305;
+  /* stealth OLED obsidian with ultra-subtle graphite / carbon lighting (no colour wash) */
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(128, 134, 148, 0.14) 0%, rgba(128, 134, 148, 0) 70%),
+    radial-gradient(ellipse 55% 40% at 105% 105%, rgba(90, 95, 108, 0.1) 0%, rgba(90, 95, 108, 0) 70%),
+    radial-gradient(ellipse 45% 35% at -5% 60%, rgba(70, 74, 86, 0.08) 0%, rgba(70, 74, 86, 0) 70%),
+    linear-gradient(180deg, #06070a 0%, #030305 100%);
+  background-attachment: fixed;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: rgb(var(--accent-rgb) / 0.4);
+}
+
+select option {
+  background: #0d0e13;
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+@layer components {
+  /* Smoked / liquid-glass surface (iOS 26 dark) */
+  .glass {
+    position: relative;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(18, 19, 24, 0.62);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 45%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 24px 60px -18px rgba(0, 0, 0, 0.8),
+      0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+  .glass-strong {
+    position: relative;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(14, 15, 19, 0.78);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 50%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    backdrop-filter: blur(32px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 30px 70px -18px rgba(0, 0, 0, 0.9),
+      0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  .glass-hover {
+    transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .glass-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(26, 27, 34, 0.7);
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/75 backdrop-blur-xl transition;
+  }
+  .pill-active {
+    @apply border-accent/50 bg-accent/20 text-white;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.07] px-3.5 py-1.5 text-xs font-semibold text-white/90 transition hover:border-white/20 hover:bg-white/[0.13] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-transparent bg-accent text-[#05060a] shadow-glow;
+  }
+  .btn-primary:hover {
+    background-color: rgb(var(--accent-rgb));
+    border-color: transparent;
+    filter: brightness(1.12);
+  }
+  .btn-danger {
+    @apply hover:border-rose-300/50 hover:bg-rose-500/25;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-white/[0.08] bg-black/35 px-3.5 py-2.5 text-sm text-white placeholder-white/35 outline-none backdrop-blur-xl transition focus:border-accent/60 focus:bg-black/45 focus:ring-2 focus:ring-accent/20;
+  }
+  .label {
+    @apply mb-1 block text-[11px] font-semibold uppercase tracking-wider text-white/45;
+  }
+  .kpi-label {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-white/50;
+  }
+}
