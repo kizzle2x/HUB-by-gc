@@ -110,6 +110,17 @@ def wa_digits(d):
     return raw
 
 
+def years_phrase(d):
+    """Only claim experience we can back up (marketingskills/copywriting: claims must be supportable)."""
+    y = d.get("carpenterYears")
+    return f", {y} years on the tools" if y else ""
+
+
+def reply_note(d):
+    rt = (d.get("replyTime") or "").strip()
+    return f"We reply with a fixed price, usually {rt}." if rt else "We reply with a fixed price before anything is booked."
+
+
 def services(d):
     town = d.get("town") or "your area"
     items = [
@@ -117,7 +128,7 @@ def services(d):
         ("Single-item delivery", "One sofa, a wardrobe, a washing machine. Picked up and dropped where you want it, not at the kerb.", "singleItem", "📦"),
         ("Marketplace & shop collections", "Bought it on Facebook Marketplace, eBay, IKEA or Gumtree and it won't fit in the car? We collect and deliver it.", "collection", "🛒"),
         ("Flat-pack assembly", "We deliver it and build it. Wardrobes, beds, desks, drawers. No missing screws left behind.", "flatpack", "🔧"),
-        ("Carpentry & handyman", f"Doors hung, shelves fitted, skirting, worktops, repairs. Real carpentry from a time-served carpenter around {town}.", "handymanHour", "🔨"),
+        ("Carpentry & handyman", f"Doors hung, shelves fitted, skirting, worktops, repairs. Done by our family carpenter{years_phrase(d)} around {town}.", "handymanHour", "🔨"),
     ]
     if d.get("wasteCarrierLicence"):
         items.append(("Tip runs", "Old furniture and household rubbish taken away and disposed of properly. Licensed waste carrier.", "tipRun", "♻️"))
@@ -199,11 +210,16 @@ def build_html(d):
     wa = wa_digits(d)
     phone = d.get("phoneDisplay") or ""
     tel = "".join(ch for ch in phone if ch.isdigit() or ch == "+")
-    wa_hello = "https://wa.me/" + wa + "?text=" + urllib.parse.quote(f"Hi {name}, I'd like a quote please.") if wa else ""
-    title = f"{name} | Man and Van, Removals & Carpentry" + (f" in {town}" if town else "")
+    wa_hello = "https://wa.me/" + wa + "?text=" + urllib.parse.quote(f"Hi {name}, I'd like a quote please (from your website).") if wa else ""
+    # Title: search query first, brand last, ~50-60 chars, matching the H1 (marketingskills/seo-audit).
+    title = (f"Man and Van in {town} + Carpenter | {name}" if town else f"Man and Van, Removals & Carpentry | {name}")
+    h1 = (f"Man and van in {esc(town)}, plus a carpenter to build it." if town
+          else f"Man and van in {todo('Town')}, plus a carpenter to build it.")
+    rt = (d.get("replyTime") or "").strip()
     desc = (
         f"Family-run man and van in {town or 'your area'}: removals, single-item delivery, marketplace collections, "
-        "flat-pack assembly and carpentry. Send a photo and postcode on WhatsApp for a same-day fixed price."
+        "flat-pack assembly and carpentry. Send a photo and postcode on WhatsApp for a fixed price"
+        + (f", usually {rt}." if rt else ".")
     )
     draft = ""
     if miss:
@@ -231,6 +247,10 @@ def build_html(d):
     page = TEMPLATE
     for k, v in {
         "@@TITLE@@": esc(title),
+        "@@H1@@": h1,
+        "@@REPLY@@": esc(reply_note(d)),
+        "@@REPLY_STEP@@": esc(f"Usually {rt}. " if rt else "") + "No hourly meter running, no surprises.",
+        "@@LEAD_YEARS@@": esc(f" with {d['carpenterYears']} years' experience" if d.get("carpenterYears") else ""),
         "@@DESC@@": esc(desc),
         "@@CANONICAL@@": canonical,
         "@@JSONLD@@": jsonld(d),
@@ -366,6 +386,7 @@ form{background:#fff;color:var(--ink);border-radius:20px;padding:22px;display:gr
 form .full{grid-column:1/-1}
 @media(max-width:560px){form{grid-template-columns:1fr}}
 label{font-weight:700;font-size:15px;display:grid;gap:6px}
+[hidden]{display:none!important}
 input,select,textarea{font:inherit;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
 textarea{min-height:96px;resize:vertical}
 .formnote{font-size:14px;color:var(--mute);margin:0}
@@ -410,13 +431,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
   <div class="wrap">
     <div>
       <span class="kicker">Man &amp; van + carpenter · @@TOWN@@</span>
-      <h1>Moving it, collecting it, building it. One family, one message.</h1>
-      <p class="lead">Removals, deliveries and marketplace collections, plus a time-served carpenter to fit and fix things when it arrives.</p>
+      <h1>@@H1@@</h1>
+      <p class="lead">Removals, single-item deliveries and marketplace collections, and a family carpenter@@LEAD_YEARS@@ to build, fit or fix it when it arrives. One message, one fixed price.</p>
       <div class="ctas">
-        <a class="btn primary" href="#quote">Get a fixed price</a>
+        <a class="btn primary" href="#quote">Get my fixed price</a>
         @@WA@@
       </div>
-      <p class="note">Send a photo and your postcode. We reply with a fixed price, usually the same day.</p>
+      <p class="note">Send a photo and your postcode. @@REPLY@@</p>
       <p class="note">@@INSTA_PROOF@@</p>
     </div>
     <svg class="vanart" viewBox="0 0 420 260" role="img" aria-label="Illustration of a white van">
@@ -460,7 +481,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
     <h2>How it works</h2>
     <ol class="steps">
       <li><b>Send photos + postcode</b><span>Use the form or WhatsApp. Pickup and drop-off postcodes and your date.</span></li>
-      <li><b>Get a fixed price</b><span>Usually the same day. No hourly meter running, no surprises.</span></li>
+      <li><b>Get a fixed price</b><span>@@REPLY_STEP@@</span></li>
       <li><b>We turn up on time</b><span>Wrapped, strapped, delivered, and built or fixed if you need it.</span></li>
     </ol>
   </div>
@@ -469,7 +490,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
 <section class="band about" id="about">
   <div class="wrap">
     <div>
-      <h2>A family business, not a call centre</h2>
+      <h2>The family behind the van</h2>
       <p>We're a family team. One of us handles the van: removals, deliveries and collections. The other is a carpenter who can fit, fix or build pretty much anything. Book one, get both.</p>
       <p>We treat your things like our own: blankets, straps and a tidy van on every job.</p>
       <p>@@INSTA_PROOF@@</p>
@@ -512,13 +533,12 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
           @@TIPRUN_OPT@@
         </select>
       </label>
-      <label>Your first name<input name="name" autocomplete="given-name" required></label>
-      <label>Date you need it<input name="date" type="date"></label>
-      <label>Pickup postcode<input name="from" autocomplete="postal-code" placeholder="e.g. AB1 2CD"></label>
-      <label>Drop-off postcode<input name="to" placeholder="Leave blank if same"></label>
-      <label class="full">Tell us about the job<textarea name="details" placeholder="Items, floors/stairs, lift, anything to build or fix"></textarea></label>
-      <button class="btn primary full" type="submit">Send on WhatsApp</button>
-      <p class="formnote full" id="qmsg">Opens WhatsApp with your message. Nothing is stored on this website.</p>
+      <label>Your first name<input name="name" autocomplete="given-name" autocapitalize="words" required></label>
+      <label id="lfrom">Postcode<input name="from" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. AB1 2CD"></label>
+      <label id="lto" class="full" hidden>Drop-off postcode (optional)<input name="to" autocapitalize="characters" placeholder="e.g. AB3 4EF"></label>
+      <label class="full">Tell us about the job (optional)<textarea name="details" rows="3" placeholder="e.g. 2-seater sofa, 2nd floor, no lift, next Saturday"></textarea></label>
+      <button class="btn primary full" type="submit">Get my price on WhatsApp</button>
+      <p class="formnote full" id="qmsg">Opens WhatsApp with this filled in: add photos and press send. Nothing is stored on this website.</p>
     </form>
   </div>
 </section>
@@ -550,15 +570,23 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
 (function(){
   var WA = "@@WA_NUM@@", BIZ = @@BIZ_JS@@;
   var f = document.getElementById("qf"), msg = document.getElementById("qmsg");
+  var lto = document.getElementById("lto"), lfrom = document.getElementById("lfrom");
+  // Only ask for a second postcode when the job actually moves something (fewer fields = more enquiries).
+  f.service.addEventListener("change", function(){
+    var moving = /Removal|delivery|collection|Move \+|Tip/.test(f.service.value);
+    lto.hidden = !moving;
+    lfrom.firstChild.nodeValue = moving ? "Pickup postcode" : "Postcode";
+  });
   f.addEventListener("submit", function(e){
     e.preventDefault();
     var d = new FormData(f), service = d.get("service"), name = (d.get("name")||"").trim();
     if(!service || !name){ msg.textContent = "Please choose a service and add your first name."; msg.style.color = "#b42318"; return; }
     if(!WA){ msg.textContent = "WhatsApp number not set up yet: this page is still a draft."; msg.style.color = "#b42318"; return; }
-    var lines = ["Hi " + BIZ + ", I'd like a quote please.", "Service: " + service, "Name: " + name];
-    var date = d.get("date"); if(date){ lines.push("Date: " + new Date(date + "T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})); }
-    if(d.get("from")) lines.push("Pickup: " + d.get("from").toUpperCase());
-    if(d.get("to")) lines.push("Drop-off: " + d.get("to").toUpperCase());
+    // "(from your website)" lets Kiz log the source as Website in the HUB Jobs tracker.
+    var lines = ["Hi " + BIZ + ", I'd like a quote please (from your website).", "Service: " + service, "Name: " + name];
+    var to = lto.hidden ? "" : d.get("to");
+    if(d.get("from")) lines.push((to ? "Pickup: " : "Postcode: ") + d.get("from").toUpperCase());
+    if(to) lines.push("Drop-off: " + to.toUpperCase());
     if(d.get("details")) lines.push("Details: " + d.get("details"));
     lines.push("(I'll send photos next.)");
     window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
@@ -598,11 +626,11 @@ Choose "I deliver goods and services to my customers" and hide the home address.
 {name} is a family-run man and van and carpentry business covering {town} and nearby. One of us handles removals, single-item deliveries and Facebook Marketplace, eBay and IKEA collections, with furniture blanket-wrapped and strapped every time. The other is {dad}, a carpenter with {years} years' experience, who builds flat-pack and fits doors, shelves, skirting and worktops. Book a move and we can build it too, in one booking with one fixed price. Send a photo and your postcode on WhatsApp for a same-day quote.
 
 ## Services (add each with a short description)
-- Removals — House and flat moves, wrapped and strapped, two people when needed.
-- Single-item delivery — Sofas, wardrobes, appliances, placed where you want them.
-- Marketplace & shop collections — We collect what won't fit in your car.
-- Flat-pack assembly — Delivered and built in one booking.
-- Carpentry & handyman — Doors, shelves, skirting, worktops and repairs.
+- Removals: House and flat moves, wrapped and strapped, two people when needed.
+- Single-item delivery: Sofas, wardrobes, appliances, placed where you want them.
+- Marketplace & shop collections: We collect what won't fit in your car.
+- Flat-pack assembly: Delivered and built in one booking.
+- Carpentry & handyman: Doors, shelves, skirting, worktops and repairs.
 
 ## Q&A (post these yourself as the owner)
 - **How do you price jobs?** From photos and postcodes. You get one fixed price before booking.

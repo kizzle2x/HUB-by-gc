@@ -4,7 +4,7 @@ One fast static page (no framework, no build tools, no tracking) plus the Google
 
 | File | What it is |
 | --- | --- |
-| `details.json` | **The only file to edit.** Town, areas, WhatsApp, phone, hours, dad's name/years, prices, deposit, insurance, real reviews. |
+| `details.json` | **The only file to edit.** Town, areas, WhatsApp, phone, hours, reply time (optional), dad's name/years, prices, deposit, insurance, real reviews. |
 | `index.html` | The website. Generated: don't edit by hand. |
 | `google-profile.md` | Copy-paste text for business.google.com. Generated. |
 

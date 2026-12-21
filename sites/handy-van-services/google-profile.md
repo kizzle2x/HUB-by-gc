@@ -19,11 +19,11 @@ Choose "I deliver goods and services to my customers" and hide the home address.
 Handy Van Services is a family-run man and van and carpentry business covering [Town] and nearby. One of us handles removals, single-item deliveries and Facebook Marketplace, eBay and IKEA collections, with furniture blanket-wrapped and strapped every time. The other is [Dad's name], a carpenter with [X] years' experience, who builds flat-pack and fits doors, shelves, skirting and worktops. Book a move and we can build it too, in one booking with one fixed price. Send a photo and your postcode on WhatsApp for a same-day quote.
 
 ## Services (add each with a short description)
-- Removals — House and flat moves, wrapped and strapped, two people when needed.
-- Single-item delivery — Sofas, wardrobes, appliances, placed where you want them.
-- Marketplace & shop collections — We collect what won't fit in your car.
-- Flat-pack assembly — Delivered and built in one booking.
-- Carpentry & handyman — Doors, shelves, skirting, worktops and repairs.
+- Removals: House and flat moves, wrapped and strapped, two people when needed.
+- Single-item delivery: Sofas, wardrobes, appliances, placed where you want them.
+- Marketplace & shop collections: We collect what won't fit in your car.
+- Flat-pack assembly: Delivered and built in one booking.
+- Carpentry & handyman: Doors, shelves, skirting, worktops and repairs.
 
 ## Q&A (post these yourself as the owner)
 - **How do you price jobs?** From photos and postcodes. You get one fixed price before booking.
