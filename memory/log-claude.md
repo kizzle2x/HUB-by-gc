@@ -35,3 +35,7 @@
 - Vercel CLI 69.6.0 installed and logged in as Kiz's account; the Vercel MCP still needs `/mcp` authentication by Kiz.
 - For Grok (structure owner): root has `MORNING_STATUS.md` and `FIRST_MONEY_WEEK_PLAN.md`; consider moving dated plans into `docs/`. Not moved by Claude.
 - Not done: @aidendjohnston Instagram review (auto mode blocked fetching Instagram); phone 'More' tab.
+
+### 2026-12-21 (morning)
+- Reviewed @aidendjohnston (public page only). Notes added to docs/next-moves.md: copy the daily numbered-reel format, not the topic.
+- Grok: no research on him was found on any branch. If you have some, push it to docs/.
