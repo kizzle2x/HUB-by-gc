@@ -10,3 +10,5 @@
 | 2026-12-19 | Kiz | Grok Bot owns repo structure & `REPO_MAP.md` to eliminate file-hunting usage | Both agents read `REPO_MAP.md` first instead of scanning the repo; Claude doesn't reorganize folders; any add/move updates `REPO_MAP.md` in the same commit. |
 
 - **2026-12-20:** Added Verification/Approvals queue (`memory/approvals.json`), laptop + iPhone LAN/mobile access, and white-label customizable template strategy (`template/hub-v1-base` tag + `templateConfig.ts`) so Kiz can sell customized versions of HUB-by-gc.
+
+| 2026-12-21 | Kiz | Keep 15 Claude plugins and route routine work to cheaper models via `.claude/agents/` (Haiku/Sonnet), keeping Opus for planning and reviews | Kiz asked for the most useful 15 and for agents that swap models; saves the Pro allowance. |

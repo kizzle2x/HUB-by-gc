@@ -70,3 +70,4 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 
 - `prompts/for-claude.md` — Ready-to-run task briefs and setup prompts written by Grok Bot for Claude
 - `.claude/commands/open-hub.md` — Native `/open-hub` Claude Code slash command
+- `.claude/agents/` — Claude Code subagents, each pinned to a model so routine work runs cheaper: `quick-editor` (Haiku: small exact edits), `site-builder` (Sonnet: HVS site generator), `researcher` (Sonnet: sourced web research), `marketer` (Sonnet: copy using marketing-skills), `reviewer` (Opus: pre-merge bug/security review). Claude (Opus) delegates to them; none of them commit, send or publish.
