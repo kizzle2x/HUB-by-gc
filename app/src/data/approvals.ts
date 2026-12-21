@@ -1,4 +1,5 @@
-import approvalsJson from "../../../memory/approvals.json";
+// "@memory/approvals.json" is memory/approvals.json, or a generic file in template builds (vite.config.ts).
+import approvalsJson from "@memory/approvals.json";
 
 /* Single source of truth: memory/approvals.json (shared with Claude and Grok Bot).
  * Imported at build time just like memory/usage.json. Kiz's decisions are kept in localStorage

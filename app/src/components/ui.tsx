@@ -48,10 +48,9 @@ export function PageHeader({ title, subtitle, right }: { title: string; subtitle
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3 animate-rise">
       <div>
-        <h1 className="bg-gradient-to-r from-white to-white/60 bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl">
-          {title}
-        </h1>
-        <p className="mt-1 text-sm text-white/55">{subtitle}</p>
+        {/* iOS large title: solid, bold, tight. */}
+        <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.03em] text-white md:text-[40px]">{title}</h1>
+        <p className="mt-1.5 max-w-[60ch] text-[15px] leading-snug text-white/60">{subtitle}</p>
       </div>
       {right}
     </header>

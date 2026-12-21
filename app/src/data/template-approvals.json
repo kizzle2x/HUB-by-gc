@@ -1,0 +1,1 @@
+{"schema":"approvals/v1","policy":{"requireApprovalFor":["Spending money","Messages to customers","Publishing anything"],"autoAllowed":["Drafting","Research","Internal notes"]},"items":[]}

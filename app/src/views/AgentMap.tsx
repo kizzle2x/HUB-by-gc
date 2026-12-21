@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { GitBranch, Network, Radio } from "lucide-react";
 import { Glass, PageHeader, cx } from "../components/ui";
-import { AGENTS } from "../data/seedData";
+import { AGENTS } from "../state/HubContext";
 import { AGENT_STATUS_STYLE } from "../lib/styles";
 
 export function AgentMap() {

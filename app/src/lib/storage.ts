@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
+import { CONFIG } from "../config/templateConfig";
 
-export const STORAGE_PREFIX = "hubbygc.v1.";
+export const STORAGE_PREFIX = CONFIG.storagePrefix;
 
 /**
  * Cheap guard against stale or hand-edited storage: a list must still be a list, an object

@@ -11,3 +11,5 @@
 
 - **2026-12-20 (Claude):** Calendar income tracking reuses the existing `earnings` worked-day map (one source of truth with the weekend card); default day rate £185 is editable, with optional per-day overrides. Claude usage is synced into `memory/usage.json` by Claude from the desktop app's plan limits rather than typed by hand.
 - **2026-12-20:** Added Verification/Approvals queue (`memory/approvals.json`), laptop + iPhone LAN/mobile access, and white-label customizable template strategy (`template/hub-v1-base` tag + `templateConfig.ts`) so Kiz can sell customized versions of HUB-by-gc.
+- **2026-12-21 (Claude):** Template builds swap personal data at resolve time (Vite aliases), not with runtime `if`s: a runtime flag still bundles the data, so the buyer-ready copy could leak Kiz's notes. Checked by searching `dist/template`.
+- **2026-12-21 (Claude):** Order of businesses: HVS first, then websites for trades using HVS's live site as the case study (`docs/next-moves.md`). Fastest cash from what Kiz already owns, and a real result sells better than a demo.

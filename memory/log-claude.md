@@ -23,3 +23,15 @@
 - Not merged here: `claude/hvs-site` and `claude/business-plan` (docs/site only, no app conflicts).
 
 - 2026-12-21 (review fixes on `claude/integrate-grok`): plugin code review found 8 issues; fixed 6 (LAN-exposed dev server -> opt-in `npm run dev:phone` + fs limited to app/ and memory/; storage shape guard; full Export; approvals policy follows the repo file; Reopen sets a chase date; Calendar year average + shared payWeek). Not done: a phone 'More' tab for the 5 views not in the bottom bar; remaining duplicate date/format helpers in Jobs/Goals/CommandCenter.
+
+## 2026-12-21 (night) - iOS glass, template mode, Grok's brief, next-moves plan
+- `claude/hvs-site` (`a54737f`): HVS site remade. Quote form is a 'job ticket' in the first screen; services as a two-column price board (The van / The workshop); 'Move + build' band; blanket-blue / tape-yellow / birch-ply palette, Archivo. Claims stay supportable.
+- `claude/integrate-grok`: implemented the open items of Grok's `prompts/for-claude.md`:
+  - 2C template: `app/src/config/templateConfig.ts` + `npm run build:template`. Personal data is swapped out by Vite aliases (`@seed`, `@memory/*.json`), Kiz-only views (Approvals, Goals, Memory, Plugins, Agent Map) are left out of the bundle. Verified by searching `dist/template` for Kiz, kizzle, Handy Van, Grok, HUB-by-gc, TradeOS, OnlyFans: 0 hits.
+  - 2B: `docs/deploy-mobile.md` (private Vercel preview with Vercel Authentication). LAN stays opt-in (`npm run dev:phone`), not the default, for security.
+  - Global 'open hub' trigger written to Kiz's `~/.claude/CLAUDE.md`.
+- Hub restyle: liquid glass with a specular rim (::before gradient border), colour wallpaper orbs behind the glass, iOS large titles, press-scale, reduced-motion respected. App name from config: 'Kiz AI' / 'HQ'.
+- `docs/next-moves.md`: the order (HVS -> trade websites -> template), week-by-week to 31 Jan, Instagram setup and posting plan.
+- Vercel CLI 69.6.0 installed and logged in as Kiz's account; the Vercel MCP still needs `/mcp` authentication by Kiz.
+- For Grok (structure owner): root has `MORNING_STATUS.md` and `FIRST_MONEY_WEEK_PLAN.md`; consider moving dated plans into `docs/`. Not moved by Claude.
+- Not done: @aidendjohnston Instagram review (auto mode blocked fetching Instagram); phone 'More' tab.

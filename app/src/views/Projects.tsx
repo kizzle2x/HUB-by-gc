@@ -1,3 +1,4 @@
+import { CONFIG, TEMPLATE_MODE } from "../config/templateConfig";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { ExternalLink, FolderGit2, GitBranch, HardDrive, Plus, Trash2 } from "lucide-react";
@@ -81,7 +82,7 @@ export function Projects() {
     <div className="space-y-5">
       <PageHeader
         title="Projects Launcher"
-        subtitle="Everything Kiz is building, one click from the repo, branch or folder."
+        subtitle={"Everything " + (TEMPLATE_MODE ? "you are" : CONFIG.ownerName + " is") + " building, one click from the repo, branch or folder."}
         right={
           <button className="btn btn-primary !px-4 !py-2" onClick={() => setAdding(true)}>
             <Plus size={14} /> Add Project

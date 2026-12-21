@@ -1,3 +1,4 @@
+import { CONFIG, TEMPLATE_MODE } from "../config/templateConfig";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { ChevronDown, Download, Plus, RotateCcw, Trash2, Zap, CheckCheck } from "lucide-react";
@@ -142,7 +143,7 @@ export function TodoHub() {
     <div className="space-y-5">
       <PageHeader
         title="To-Do Hub"
-        subtitle={"Kiz's real to-do list as a pipeline: Backlog, Research, Ready, Trying, Done. " + tasks.length + " tasks, saved in this browser."}
+        subtitle={(TEMPLATE_MODE ? "Your to-do list" : CONFIG.ownerName + "'s real to-do list") + " as a pipeline: Backlog, Research, Ready, Trying, Done. " + tasks.length + " tasks, saved in this browser."}
         right={
           <div className="flex gap-2">
             <button className="btn" onClick={exportJSON}><Download size={13} /> Export JSON</button>

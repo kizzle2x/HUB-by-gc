@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { STORAGE_PREFIX, useLocalStorage } from "./storage";
+import { CONFIG } from "../config/templateConfig";
 
 export type Accent = "pink" | "green" | "ice";
 
@@ -21,16 +22,16 @@ export function applyAccent(a: Accent): void {
 export function initAccent(): void {
   try {
     const raw = window.localStorage.getItem(STORAGE_PREFIX + "accent");
-    const v: unknown = raw ? JSON.parse(raw) : "pink";
-    applyAccent(isAccent(v) ? v : "pink");
+    const v: unknown = raw ? JSON.parse(raw) : CONFIG.defaultAccent;
+    applyAccent(isAccent(v) ? v : CONFIG.defaultAccent);
   } catch {
-    applyAccent("pink");
+    applyAccent(CONFIG.defaultAccent);
   }
 }
 
 export function useAccent(): [Accent, (a: Accent) => void] {
-  const [accent, setAccent] = useLocalStorage<Accent>("accent", "pink");
-  const safe: Accent = isAccent(accent) ? accent : "pink";
+  const [accent, setAccent] = useLocalStorage<Accent>("accent", CONFIG.defaultAccent);
+  const safe: Accent = isAccent(accent) ? accent : CONFIG.defaultAccent;
   useEffect(() => applyAccent(safe), [safe]);
   return [safe, setAccent];
 }

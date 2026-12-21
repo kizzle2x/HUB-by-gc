@@ -1,3 +1,4 @@
+import { TEMPLATE_MODE } from "../config/templateConfig";
 import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { BellRing, CalendarClock, ChevronLeft, ChevronRight, Copy, Inbox, Pencil, Plus, PoundSterling, Trash2, Trophy, Truck, X } from "lucide-react";
@@ -241,7 +242,7 @@ export function Jobs() {
     <div className="space-y-5">
       <PageHeader
         title="Jobs"
-        subtitle="Handy Van Services: every enquiry from first message to review."
+        subtitle={(TEMPLATE_MODE ? "" : "Handy Van Services: ") + "every enquiry from first message to review."}
         right={
           <button className="btn btn-primary" onClick={() => setEditing("new")}>
             <Plus size={14} /> New enquiry

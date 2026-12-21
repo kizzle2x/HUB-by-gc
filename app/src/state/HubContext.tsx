@@ -1,11 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { AGENTS, PLUGINS, SEED_MEMORY, SEED_PROJECTS, SEED_TASKS } from "../data/seedData";
+// "@seed" is data/seedData.ts (Kiz's real data), or data/templateSeed.ts in template builds (vite.config.ts).
+import { AGENTS, PLUGINS, SEED_MEMORY, SEED_PROJECTS, SEED_TASKS } from "@seed";
+import { CONFIG } from "../config/templateConfig";
+
+export { AGENTS };
 import { STORAGE_PREFIX, clearHubStorage, useLocalStorage } from "../lib/storage";
 import { londonISODate } from "../lib/time";
 import type { Job, JobStage, MemoryEntry, Plugin, PluginStatus, Project, Stage, Task, TimerState, ViewId, Workspace } from "../types";
 
-export const DAY_RATE_GBP = 185;
+export const DAY_RATE_GBP = CONFIG.dayRate;
 export const JOB_FLOW: JobStage[] = ["Enquiry", "Quoted", "Booked", "Done", "Reviewed"];
 export type NewJob = Pick<Job, "customer"> & Partial<Omit<Job, "id" | "customer" | "createdAt" | "stageAt">>;
 const STAGE_ORDER: Stage[] = ["Backlog", "Research", "Ready", "Trying", "Done"];
@@ -369,7 +373,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       }
     }
     const data = {
-      app: "HUB-by-gc",
+      app: CONFIG.appName,
       exportedAt: new Date().toISOString(),
       storagePrefix: STORAGE_PREFIX,
       tasks,

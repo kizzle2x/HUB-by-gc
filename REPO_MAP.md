@@ -28,6 +28,8 @@ _Last updated: 2026-12-20 (Approvals, 2027 Goals, TradeOS demo)_
 | --- | --- |
 | `docs/plugin-research.md` | Claude Code plugin / MCP / skills / hooks research (baseline 2026-12-19, refreshed every 3 days). Top 5 "Install First" list. |
 | `docs/2027-goals-analysis.md` | 2027 strategy: 1 main business (TradeOS), 2 background streams, Dec 20 - Jan 31 sprint plan, Q1-Q4 milestones. Grounded in life-app/reports. |
+| `docs/next-moves.md` | Claude's plan, 21 Dec 2026 -> 31 Jan 2027: HVS live first, then websites for trades using HVS as the case study; Instagram setup and posting plan. |
+| `docs/deploy-mobile.md` | Using the hub on the iPhone: same Wi-Fi (`npm run dev:phone`), a private Vercel preview, and the template build. |
 | `docs/.gitkeep` | Keeps the folder in git. |
 
 ## Inside `memory/`
@@ -60,6 +62,8 @@ _Last updated: 2026-12-20 (Approvals, 2027 Goals, TradeOS demo)_
 | `app/src/types.ts` | All shared TypeScript types. |
 | `app/src/data/usage.ts` | Types + formatters for `memory/usage.json` (imported directly, so the file stays the single source of truth). |
 | `app/src/data/seedData.ts` | Seed tasks (Kiz's real To-Do list), projects, memory snapshot, plugin radar, agents. **Edit here to change seed content.** |
+| `app/src/config/templateConfig.ts` | **Every personal setting in one place** (app name, owner, accent, enabled views, day rate, storage namespace) for Kiz's hub vs the buyer-ready template (`npm run build:template` -> `app/dist/template`). |
+| `app/src/data/templateSeed.ts`, `app/src/data/template-*.json` | Generic demo data used instead of `seedData.ts` and `memory/*.json` in template builds (swapped by aliases in `app/vite.config.ts`: `@seed`, `@memory/approvals.json`, `@memory/usage.json`). |
 | `app/src/state/HubContext.tsx` | All state, localStorage persistence, focus-timer logic, export/reset. |
 | `app/src/lib/` | `storage.ts` (localStorage hook), `time.ts` (Europe/London clock, weekend dates), `styles.ts` (colour maps, stage/workspace lists), `accent.ts` (Neon Pink / Tactical Green / Stealth Ice presets, persisted). |
 | `app/src/components/` | `Sidebar.tsx` (sidebar + mobile nav + `NAV` list), `CommandBar.tsx` (floating Ctrl/Cmd+K bar), `TopBar.tsx` (Dynamic Island status pill + accent switcher), `UsageCard.tsx` (AI Usage card: Grok Bot + Claude, Claude % quick-log in localStorage), `ui.tsx` (Glass, Modal, headers, iOS Toggle + Segmented control). |

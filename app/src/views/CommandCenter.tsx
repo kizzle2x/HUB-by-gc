@@ -4,6 +4,7 @@ import {
 } from "lucide-react";
 import { gbp, jobStats } from "../lib/jobs";
 import { UsageCard } from "../components/UsageCard";
+import { CONFIG, TEMPLATE_MODE } from "../config/templateConfig";
 import { useLocalStorage } from "../lib/storage";
 import { Glass, SectionTitle, Toggle, cx } from "../components/ui";
 import { PRIORITY_STYLE, PRIORITY_WEIGHT, STAGE_STYLE, STAGE_WEIGHT } from "../lib/styles";
@@ -199,7 +200,7 @@ function EarningsPair() {
           </button>
         </div>
         <div className="mt-3 flex items-center justify-between text-[11px] text-white/40">
-          <span>Websites, TradeOS, templates</span>
+          <span>{TEMPLATE_MODE ? "Side income" : "Websites, TradeOS, templates"}</span>
           {entries.length > 0 && (
             <button className="transition hover:text-white/70" onClick={() => setEntries((l) => l.slice(0, -1))}>
               Undo last ({entries.length})
@@ -347,7 +348,7 @@ export function CommandCenter() {
         <div>
           <div className="text-sm text-white/50">{formatDateLong(now)} - London</div>
           <h1 className="bg-gradient-to-r from-white to-white/60 bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl">
-            {greeting(now)}, Kiz
+            {greeting(now)}, {CONFIG.ownerName}
           </h1>
           <div className="mt-1 font-mono text-lg tabular-nums text-white/70">{formatClock(now)}</div>
         </div>
@@ -370,7 +371,7 @@ export function CommandCenter() {
 
       <Kpis />
 
-      <UsageCard />
+      {!TEMPLATE_MODE && <UsageCard />}
 
       <div className="grid gap-6 lg:grid-cols-5">
         <FocusTimer />

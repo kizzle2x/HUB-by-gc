@@ -8,6 +8,7 @@
     "dev": "vite",
     "dev:phone": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "build:template": "tsc --noEmit && vite build --mode template --outDir dist/template",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },

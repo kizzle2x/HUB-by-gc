@@ -5,6 +5,7 @@ import { useApprovals } from "../state/ApprovalsContext";
 import { useHub } from "../state/HubContext";
 import type { ViewId } from "../types";
 import { cx } from "./ui";
+import { CONFIG, isEnabled } from "../config/templateConfig";
 
 export interface NavItem {
   id: ViewId;
@@ -13,7 +14,7 @@ export interface NavItem {
   aliases: string[];
 }
 
-export const NAV: NavItem[] = [
+const ALL_NAV: NavItem[] = [
   { id: "command", label: "Command Center", icon: LayoutDashboard, aliases: ["home", "command", "center", "dashboard"] },
   { id: "jobs", label: "Jobs", icon: Truck, aliases: ["jobs", "job", "van", "bookings", "booking", "enquiry", "enquiries", "pipeline", "crm", "quotes"] },
   { id: "todo", label: "To-Do Hub", icon: ListChecks, aliases: ["todo", "to-do", "tasks", "task"] },
@@ -38,8 +39,8 @@ export function Sidebar() {
             <Sparkles size={18} />
           </div>
           <div>
-            <div className="text-base font-semibold leading-tight">HUB-by-gc</div>
-            <div className="text-[11px] uppercase tracking-wider text-white/45">Kiz Personal OS</div>
+            <div className="text-[17px] font-semibold leading-tight tracking-[-0.02em]">{CONFIG.appName}</div>
+            <div className="text-[12px] text-white/50">{CONFIG.tagline}</div>
           </div>
         </div>
 
@@ -112,7 +113,7 @@ export function MobileNav() {
   const { pending } = useApprovals();
   return (
     <nav className="glass-strong fixed inset-x-4 bottom-4 z-30 flex justify-around !rounded-full p-1.5 md:hidden">
-      {NAV.filter((n) => MOBILE_IDS.includes(n.id)).map((n) => {
+      {NAV.filter((n) => MOBILE_IDS.includes(n.id)).slice(0, 5).map((n) => {
         const Icon = n.icon;
         return (
           <button
@@ -137,3 +138,6 @@ export function MobileNav() {
     </nav>
   );
 }
+
+/** Only the modules switched on in config/templateConfig.ts (the template build hides Kiz-only views). */
+export const NAV: NavItem[] = ALL_NAV.filter((n) => isEnabled(n.id));

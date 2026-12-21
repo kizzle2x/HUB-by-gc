@@ -1,4 +1,5 @@
-import usageJson from "../../../memory/usage.json";
+// "@memory/usage.json" is memory/usage.json, or an empty file in template builds (vite.config.ts).
+import usageJson from "@memory/usage.json";
 
 /* Single source of truth: memory/usage.json (shared with Claude and Grok Bot).
  * Vite bundles it at build time; in dev, vite.config.ts allows reading the repo root. */
