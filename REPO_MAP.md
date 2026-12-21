@@ -31,6 +31,7 @@ _Last updated: 2026-12-20 (Approvals, 2027 Goals, TradeOS demo)_
 | `docs/next-moves.md` | Claude's plan, 21 Dec 2026 -> 31 Jan 2027: HVS live first, then websites for trades using HVS as the case study; Instagram setup and posting plan. |
 | `docs/deploy-mobile.md` | Using the hub on the iPhone: same Wi-Fi (`npm run dev:phone`), a private Vercel preview, and the template build. |
 | `docs/three-moves.md` | The 3 moves to pursue now (21 Dec 2026): more HVS bookings, TradeOS founding clients, daily "Day N" videos. Week plan, ready-to-send text, scoreboard. |
+| `docs/ai-account-plan.md` | Kiz's own all-AI Instagram account ("satisfying builds", aiming for 10k): profile, format, tools, rules, growth stages, money later, first 30 prompts. Not for HVS. |
 | `docs/instagram-covers/` | "Day N" reel covers for @handyvanservices (overlay + preview PNGs), made by `scripts/make_day_covers.py`. |
 | `docs/.gitkeep` | Keeps the folder in git. |
 

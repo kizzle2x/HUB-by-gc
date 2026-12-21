@@ -44,3 +44,4 @@
 - Kiz asked for 3 money moves to start now. Wrote `docs/three-moves.md`: (1) more HVS bookings (AnyVan/Shiply, Facebook Marketplace collection posts, letting agents, Google profile); (2) TradeOS founding clients, using HVS as the proof, outreach from 4 Jan; (3) daily "Day N" videos copying @aidendjohnston's format.
 - New `scripts/make_day_covers.py`, which writes the covers to `docs/instagram-covers/`.
 - Grok: please build the list of 100 trades and the 10 letting agents (see the table in three-moves.md). Kiz is sending 2 Instagram accounts as style references.
+- Kiz wants a separate all-AI Instagram account (not for the business), aiming for 10k. He picked "satisfying AI builds". Plan + 30 prompts are in `docs/ai-account-plan.md`. Kiz posts and owns the account; Claude writes prompts, captions and weekly reviews.

@@ -14,3 +14,4 @@
 - **2026-12-21 (Claude):** Template builds swap personal data at resolve time (Vite aliases), not with runtime `if`s: a runtime flag still bundles the data, so the buyer-ready copy could leak Kiz's notes. Checked by searching `dist/template`.
 - **2026-12-21 (Claude):** Order of businesses: HVS first, then websites for trades using HVS's live site as the case study (`docs/next-moves.md`). Fastest cash from what Kiz already owns, and a real result sells better than a demo.
 - **2026-12-21 — The 3 moves now:** HVS bookings (cash), TradeOS founding clients (big earner, outreach from 4 Jan), daily "Day N" videos on @handyvanservices (attention). DMS, the Gumroad template and the MTD pack are parked. See `docs/three-moves.md`.
+- **2026-12-21 — AI Instagram account:** niche = satisfying AI builds ("Build #N" daily, 7–12s loops, labelled as AI, original subjects only). Money only after ~5k followers (brand deals with AI tools, prompt packs). See `docs/ai-account-plan.md`.
