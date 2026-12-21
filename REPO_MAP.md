@@ -30,6 +30,8 @@ _Last updated: 2026-12-20 (Approvals, 2027 Goals, TradeOS demo)_
 | `docs/2027-goals-analysis.md` | 2027 strategy: 1 main business (TradeOS), 2 background streams, Dec 20 - Jan 31 sprint plan, Q1-Q4 milestones. Grounded in life-app/reports. |
 | `docs/next-moves.md` | Claude's plan, 21 Dec 2026 -> 31 Jan 2027: HVS live first, then websites for trades using HVS as the case study; Instagram setup and posting plan. |
 | `docs/deploy-mobile.md` | Using the hub on the iPhone: same Wi-Fi (`npm run dev:phone`), a private Vercel preview, and the template build. |
+| `docs/three-moves.md` | The 3 moves to pursue now (21 Dec 2026): more HVS bookings, TradeOS founding clients, daily "Day N" videos. Week plan, ready-to-send text, scoreboard. |
+| `docs/instagram-covers/` | "Day N" reel covers for @handyvanservices (overlay + preview PNGs), made by `scripts/make_day_covers.py`. |
 | `docs/.gitkeep` | Keeps the folder in git. |
 
 ## Inside `memory/`
@@ -48,6 +50,7 @@ _Last updated: 2026-12-20 (Approvals, 2027 Goals, TradeOS demo)_
 | --- | --- |
 | `scripts/scaffold_app.py` | ONE-TIME generator that wrote everything under `app/` (config, glass design system, state, 6 views, seed data). Refuses to overwrite unless `--force`. After the first run, edit `app/` files directly instead of re-running. |
 | `scripts/scaffold_tradeos.py` | ONE-TIME generator that wrote everything under `tradeos/` (27 files). Refuses to overwrite without `--force` (keeps node_modules and package-lock.json). After the first run, edit `tradeos/` directly. |
+| `scripts/make_day_covers.py` | Makes the "Day N" Instagram covers (edit the `DAYS` list, re-run any time). Needs Pillow. |
 | `scripts/.gitkeep` | Placeholder; generator and helper scripts go here. |
 
 ## Inside `app/`

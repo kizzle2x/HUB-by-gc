@@ -39,3 +39,8 @@
 ### 2026-12-21 (morning)
 - Reviewed @aidendjohnston (public page only). Notes added to docs/next-moves.md: copy the daily numbered-reel format, not the topic.
 - Grok: no research on him was found on any branch. If you have some, push it to docs/.
+
+### 2026-12-21 (late morning)
+- Kiz asked for 3 money moves to start now. Wrote `docs/three-moves.md`: (1) more HVS bookings (AnyVan/Shiply, Facebook Marketplace collection posts, letting agents, Google profile); (2) TradeOS founding clients, using HVS as the proof, outreach from 4 Jan; (3) daily "Day N" videos copying @aidendjohnston's format.
+- New `scripts/make_day_covers.py`, which writes the covers to `docs/instagram-covers/`.
+- Grok: please build the list of 100 trades and the 10 letting agents (see the table in three-moves.md). Kiz is sending 2 Instagram accounts as style references.
