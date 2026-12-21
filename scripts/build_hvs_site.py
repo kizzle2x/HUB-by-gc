@@ -122,41 +122,56 @@ def reply_note(d):
 
 
 def services(d):
+    """Price board: van work on one side, workshop (carpentry) work on the other."""
     town = d.get("town") or "your area"
-    items = [
-        ("Removals", "House and flat moves, students, office bits. Furniture blanket-wrapped and strapped, two people when you need them.", "removal", "🏠"),
-        ("Single-item delivery", "One sofa, a wardrobe, a washing machine. Picked up and dropped where you want it, not at the kerb.", "singleItem", "📦"),
-        ("Marketplace & shop collections", "Bought it on Facebook Marketplace, eBay, IKEA or Gumtree and it won't fit in the car? We collect and deliver it.", "collection", "🛒"),
-        ("Flat-pack assembly", "We deliver it and build it. Wardrobes, beds, desks, drawers. No missing screws left behind.", "flatpack", "🔧"),
-        ("Carpentry & handyman", f"Doors hung, shelves fitted, skirting, worktops, repairs. Done by our family carpenter{years_phrase(d)} around {town}.", "handymanHour", "🔨"),
+    van = [
+        ("Removals", "House and flat moves, students, office bits. Blanket-wrapped and strapped, two people when you need them.", "removal", ""),
+        ("Single-item delivery", "One sofa, a wardrobe, a washing machine. Placed where you want it, not left at the kerb.", "singleItem", ""),
+        ("Marketplace and shop collections", "Facebook Marketplace, eBay, IKEA or Gumtree: we collect what won't fit in your car.", "collection", ""),
     ]
     if d.get("wasteCarrierLicence"):
-        items.append(("Tip runs", "Old furniture and household rubbish taken away and disposed of properly. Licensed waste carrier.", "tipRun", "♻️"))
-    cards = []
-    for title, text, key, icon in items:
-        suffix = "/hr" if key == "handymanHour" and not blank(get(d, "prices.handymanHour")) else ""
-        p = price(d, key)
-        if suffix:
-            p = p.replace("</b>", "</b>" + suffix, 1)
-        cards.append(
-            f'<article class="card"><div class="ic" aria-hidden="true">{icon}</div><h3>{esc(title)}</h3>'
-            f'<p>{esc(text)}</p>{p}</article>'
-        )
-    return "\n".join(cards)
+        van.append(("Tip runs", "Old furniture and household rubbish taken away and disposed of properly. Licensed waste carrier.", "tipRun", ""))
+    shop = [
+        ("Flat-pack assembly", "Wardrobes, beds, desks, drawers. Delivered and built in one visit.", "flatpack", ""),
+        ("Carpentry and handyman", f"Doors hung, shelves fitted, skirting, worktops, repairs around {town}{years_phrase(d)}.", "handymanHour", "an hour"),
+    ]
+
+    def rows(items):
+        out = []
+        for title, text, key, unit in items:
+            v = get(d, "prices." + key)
+            if blank(v):
+                amt = '<span class="amt">Price on<br>request</span>'
+            else:
+                amt = f'<span class="amt">{"from" if not unit else ""}<strong>£{esc(v)}</strong>{esc(unit)}</span>'
+            out.append(f"<li><div><b>{esc(title)}</b><small>{esc(text)}</small></div>{amt}</li>")
+        return "".join(out)
+
+    return (
+        '<div class="board">'
+        '<div class="col van"><h3>The van</h3><p class="sub">Removals, deliveries and collections</p>'
+        f'<ul class="prices">{rows(van)}</ul></div>'
+        '<div class="col shop"><h3>The workshop</h3><p class="sub">Building, fitting and fixing</p>'
+        f'<ul class="prices">{rows(shop)}</ul></div>'
+        "</div>"
+    )
 
 
 def trust(d):
+    """Only things Kiz has confirmed (marketingskills: claims must be supportable)."""
     ins = d.get("insurance") or {}
-    pills = ["Family-run, local", "Wrapped &amp; strapped, every time", "Same-day quotes", "Fixed prices, no surprises"]
+    items = ["Family-run and local", "Fixed price before we book", "Wrapped and strapped, every time"]
+    if (d.get("replyTime") or "").strip():
+        items.insert(2, "Replies " + esc(d["replyTime"].strip()))
     if ins.get("goodsInTransit") and ins.get("publicLiability"):
-        pills.insert(1, "Fully insured")
+        items.append("Fully insured")
     elif ins.get("goodsInTransit"):
-        pills.insert(1, "Goods-in-transit insured")
+        items.append("Goods-in-transit insured")
     elif ins.get("publicLiability"):
-        pills.insert(1, "Public liability insured")
+        items.append("Public liability insured")
     if d.get("wasteCarrierLicence"):
-        pills.append("Licensed waste carrier")
-    return "".join(f"<li>{p}</li>" for p in pills)
+        items.append("Licensed waste carrier")
+    return "".join(f"<li>{x}</li>" for x in items)
 
 
 def areas(d):
@@ -229,7 +244,7 @@ def build_html(d):
             "<code>sites/handy-van-services/details.json</code> and re-run "
             f"<code>python scripts/build_hvs_site.py</code>:<ul>{lis}</ul></div>"
         )
-    call_btn = f'<a class="btn ghost" href="tel:{esc(tel)}">Call <span class="num">{esc(phone)}</span></a>' if tel else f'<span class="btn ghost disabled">Call {todo("phone")}</span>'
+    call_btn = f'<a class="btn ghost" href="tel:{esc(tel)}">Call<span class="num">&nbsp;{esc(phone)}</span></a>' if tel else f'<span class="btn ghost disabled">Call {todo("phone")}</span>'
     wa_btn = f'<a class="btn wa" href="{esc(wa_hello)}" rel="noopener">WhatsApp us</a>' if wa else f'<span class="btn wa disabled">WhatsApp {todo("number")}</span>'
     dad = val(d, "dadName", "Dad's name")
     years = val(d, "carpenterYears", "X")
@@ -295,141 +310,180 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#10202e">
+<meta name="theme-color" content="#22395A">
 @@CANONICAL@@
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310202e'/%3E%3Cpath d='M10 40V24h26l8 8h10v8z' fill='%23ffb000'/%3E%3Ccircle cx='21' cy='42' r='5' fill='%23fff'/%3E%3Ccircle cx='46' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322395A'/%3E%3Crect x='8' y='40' width='48' height='8' fill='%23F5C400'/%3E%3Cpath d='M10 38V20h28l10 9h6v9z' fill='%23F6F7F5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <script type="application/ld+json">@@JSONLD@@</script>
 <style>
-:root{--navy:#10202e;--navy2:#1b3247;--amber:#ffb000;--ink:#14212d;--paper:#f7f4ee;--card:#fff;--mute:#5b6670;--line:#e3ddd2;--wa:#1faa59}
+:root{
+  --paint:#F6F7F5;      /* van paintwork */
+  --ink:#1F2429;        /* graphite */
+  --mute:#5A626A;
+  --line:#D8DCDF;
+  --blanket:#22395A;    /* removal blanket blue */
+  --blanket-2:#2D4B75;
+  --tape:#F5C400;       /* tape measure */
+  --ply:#D9BB8C;        /* birch ply */
+  --ply-deep:#7A5A2E;
+  --wa:#25D366;
+  --wide:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);padding-bottom:76px}
-@media(min-width:800px){body{padding-bottom:0}}
-img{max-width:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paint);color:var(--ink);font:400 17px/1.55 var(--wide);font-stretch:100%;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em}
-h1{font-size:clamp(34px,6vw,58px);font-weight:900}
-h2{font-size:clamp(28px,4vw,40px);font-weight:850}
-h3{font-size:20px;font-weight:800}
+:focus-visible{outline:3px solid var(--tape);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.band{padding:64px 0}
-.center{text-align:center}
-.draft{background:#fff3c4;border-bottom:3px solid #e0a100;padding:12px 20px;font-size:15px}
-.draft ul{margin:6px 0 0;padding-left:20px;columns:2;column-gap:28px}
-.draft code{background:#0001;padding:1px 5px;border-radius:4px}
-mark.todo{background:#ffe48a;color:#5a3d00;padding:0 4px;border-radius:4px;font-weight:700}
-/* header */
-.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;letter-spacing:-.01em}
-.logo svg{width:38px;height:38px;flex:none}
-.top nav{display:none;gap:22px;font-weight:600;font-size:15px}
-.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
-@media(min-width:900px){.top nav{display:flex}}
+h1,h2,h3{font-family:var(--wide);font-stretch:125%;font-weight:800;line-height:1.04;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(36px,6.2vw,68px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;font-stretch:112%}
+p{margin:0}
+mark.todo{background:#FFE58A;color:#5c4200;padding:0 .2em;border-radius:4px;font-stretch:100%}
+.draft{background:#FFF4C2;border-bottom:2px solid #E8C000;padding:12px 20px;font-size:14px;line-height:1.5}
+.draft ul{margin:6px 0 0;padding-left:18px;columns:2 220px}
+.draft code{background:#fff6;padding:0 4px;border-radius:4px}
+
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid transparent;font-size:17px;cursor:pointer}
-.btn.primary{background:var(--amber);color:#1b1300}
-.btn.primary:hover{filter:brightness(1.05)}
-.btn.wa{background:var(--wa);color:#fff}
-.btn.ghost{border-color:currentColor;background:transparent}
-.btn.disabled{opacity:.7;cursor:not-allowed}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;font:700 16px/1 var(--wide);font-stretch:108%;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.wa{background:var(--wa);color:#08351c}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.disabled{opacity:.6;pointer-events:none}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,247,245,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(31,36,41,.07)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.mark{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.mark b{font-stretch:125%;font-weight:900;font-size:19px;letter-spacing:.01em}
+.mark span{font-size:12px;color:var(--mute);margin-top:3px;font-stretch:100%}
+header.top .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:560px){header.top .num{display:none}}
+
 /* hero */
-.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;gap:36px;padding-top:56px;padding-bottom:64px;align-items:center}
-@media(min-width:900px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
-.kicker{display:inline-block;background:#ffffff14;border:1px solid #ffffff2a;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:16px}
-.hero p.lead{font-size:20px;opacity:.9;max-width:34ch;margin:0 0 24px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .ctas .ghost{color:#fff}
-.hero .note{margin-top:14px;font-size:14px;opacity:.75}
-a.insta{font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.hero a.insta{color:var(--amber)}
-p:empty{display:none}
-.vanart{width:100%;height:auto;filter:drop-shadow(0 20px 30px #0006)}
-.trust{background:#0c1924;color:#fff}
-.trust ul{list-style:none;margin:0;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font-weight:700;font-size:15px}
-.trust li::before{content:"✓";color:var(--amber);margin-right:8px}
-/* services */
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 #0000000a}
-.card p{margin:0;color:var(--mute);flex:1}
-.card .ic{font-size:30px;line-height:1}
-.from{margin-top:10px;font-size:15px;color:var(--mute)}
-.from b{color:var(--ink);font-size:22px}
-.prices-note{color:var(--mute);font-size:15px;margin-top:18px}
-/* combo */
-.combo{background:var(--amber);color:#1b1300}
-.combo .wrap{display:grid;gap:20px;align-items:center}
-@media(min-width:900px){.combo .wrap{grid-template-columns:1fr auto}}
-.combo p{margin:0;font-size:18px;max-width:60ch}
-.combo .btn{background:var(--navy);color:#fff}
-/* steps */
-.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));counter-reset:s;list-style:none;padding:0;margin:0}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 22px 70px;position:relative}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--amber);display:grid;place-items:center;font-weight:900}
-.steps b{display:block;font-size:18px}
-.steps span{color:var(--mute)}
-/* about */
-.about{background:#fff}
-.about .wrap{display:grid;gap:28px}
-@media(min-width:900px){.about .wrap{grid-template-columns:1fr 1fr}}
-.who{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--paper)}
-.who p{margin:0}
-/* reviews */
-.reviews{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.review{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.review blockquote{margin:0 0 10px;font-size:17px}
-.review figcaption{color:var(--mute);font-weight:700;font-size:15px}
-.review figcaption::before{content:"★★★★★ ";color:var(--amber);letter-spacing:2px}
-/* areas */
-.areas{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
-.areas li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700}
-/* quote */
-.quote{background:var(--navy);color:#fff}
-.quote .wrap{display:grid;gap:32px}
-@media(min-width:900px){.quote .wrap{grid-template-columns:.8fr 1.2fr}}
-form{background:#fff;color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.hero{padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.hero .lead{margin-top:18px;font-size:19px;color:#3a4148;max-width:34em}
+.proof{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:#3a4148}
+.proof li{display:flex;align-items:center;gap:7px}
+.proof li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:var(--blanket) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.hero .insta-line{margin-top:18px;font-size:15px}
+a.insta{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--tape)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:28px}.hero{padding-top:28px}}
+
+/* the job ticket: the one bold thing on the page */
+.ticket{position:relative;background:#fff;border-radius:18px;padding:0 0 22px;box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(34,57,90,.55),0 0 0 1px rgba(31,36,41,.05);overflow:hidden;scroll-margin-top:84px}
+.tape{height:30px;background:
+  repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 9px) left bottom/100% 7px no-repeat,
+  repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 45px) left bottom/100% 15px no-repeat,
+  var(--tape);transform-origin:left center;animation:pull 1s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes pull{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ticket-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 22px 4px}
+.ticket-head h2{font-size:24px}
+.ticket-head span{font-size:13px;color:var(--mute)}
+.ticket p.hint{padding:0 22px 14px;font-size:15px;color:var(--mute)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 22px}
 form .full{grid-column:1/-1}
-@media(max-width:560px){form{grid-template-columns:1fr}}
-label{font-weight:700;font-size:15px;display:grid;gap:6px}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
 [hidden]{display:none!important}
-input,select,textarea{font:inherit;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
-textarea{min-height:96px;resize:vertical}
-.formnote{font-size:14px;color:var(--mute);margin:0}
-.quote .side p{opacity:.9}
-.quote .side ul{padding-left:20px;opacity:.9}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paint);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blanket);background:#fff;box-shadow:0 0 0 4px rgba(45,75,117,.15)}
+textarea{min-height:88px;resize:vertical}
+form .btn{width:100%;min-height:54px;font-size:17px}
+.formnote{font-size:13px;color:var(--mute)}
+
+/* sections */
+section.band{padding:72px 0}
+section.band > .wrap > p.intro{margin-top:12px;color:#3a4148;max-width:40em}
+
+/* price board */
+.board{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.col{border-radius:20px;padding:26px 24px 10px}
+.col.van{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.col.shop{background:var(--ply);color:#2b1f0d}
+.col .sub{font-size:15px;margin-top:6px;opacity:.8}
+.prices{list-style:none;margin:18px 0 0;padding:0}
+.prices li{display:grid;grid-template-columns:1fr auto;gap:18px;padding:16px 0;border-top:1px solid rgba(31,36,41,.12)}
+.prices b{display:block;font-stretch:110%;font-size:17px}
+.prices small{display:block;font-size:14.5px;line-height:1.45;margin-top:3px;opacity:.82}
+.amt{text-align:right;font-size:14px;white-space:nowrap;padding-top:2px}
+.amt strong{display:block;font-stretch:118%;font-size:22px;line-height:1.05}
+.prices-note{margin-top:18px;font-size:15px;color:var(--mute);max-width:46em}
+@media(max-width:820px){.board{grid-template-columns:1fr}}
+
+/* move + build */
+.combo{background:var(--blanket);color:#fff;background-image:linear-gradient(45deg,rgba(255,255,255,.035) 25%,transparent 25% 75%,rgba(255,255,255,.035) 75%),linear-gradient(45deg,rgba(255,255,255,.035) 25%,transparent 25% 75%,rgba(255,255,255,.035) 75%);background-size:28px 28px;background-position:0 0,14px 14px}
+.combo .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.combo p{margin-top:10px;max-width:36em;color:#d9e2ee}
+.combo .btn{background:var(--tape);color:var(--ink)}
+
+/* steps */
+.steps{list-style:none;counter-reset:s;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.steps li{counter-increment:s;padding-top:18px;border-top:3px solid var(--ink)}
+.steps li::before{content:counter(s);display:block;font-stretch:125%;font-weight:900;font-size:34px;line-height:1;margin-bottom:10px;color:var(--blanket)}
+.steps b{display:block;font-size:18px;font-stretch:110%}
+.steps span{display:block;margin-top:6px;color:#3a4148}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* family */
+.about .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+.about p+p{margin-top:12px}
+.about .who{background:#fff;border-radius:20px;padding:24px;box-shadow:0 0 0 1px var(--line);border-left:6px solid var(--ply)}
+.about .who h3{margin-bottom:8px}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+
+/* reviews (only when real ones exist) */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:26px}
+.review{margin:0;background:#fff;border-radius:18px;padding:22px;box-shadow:0 0 0 1px var(--line)}
+.review blockquote{margin:0;font-size:17px}
+.review figcaption{margin-top:12px;font-size:14px;color:var(--mute)}
+.center{text-align:center;margin-top:20px}
+
+/* areas */
+.areas{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.areas li{background:#fff;border-radius:999px;padding:8px 16px;box-shadow:0 0 0 1px var(--line);font-weight:600;font-size:15px}
+
 /* faq */
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-summary{font-weight:800;cursor:pointer}
-details p{margin:10px 0 0;color:var(--mute)}
+.faq details{border-top:1px solid var(--line);padding:6px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:14px 32px 14px 0;font-weight:700;font-stretch:108%;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.faq details p{padding:0 0 16px;color:#3a4148;max-width:44em}
+.faq .wrap{max-width:820px}
+
 /* footer */
-footer{background:#0c1924;color:#cfd6dc;padding:40px 0 30px;font-size:15px}
-footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-footer h3{color:#fff;font-size:17px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;color:#8d99a3}
-/* sticky mobile bar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#10202ef2;backdrop-filter:blur(8px)}
-.bar .btn{min-height:52px;padding:0 10px;white-space:nowrap}
+footer{background:var(--ink);color:#d6dade;padding:48px 0 120px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+footer h3{color:#fff;font-size:17px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff40}
+footer .fine{grid-column:1/-1;font-size:13px;color:#9aa2aa;margin-top:8px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+/* sticky phone bar */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:none;gap:10px;padding:8px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);box-shadow:0 10px 30px -10px rgba(31,36,41,.35),0 0 0 1px rgba(31,36,41,.06)}
+.bar .btn{flex:1}
 .bar .num{display:none}
-.top .btn{min-height:42px;padding:0 14px;font-size:15px;white-space:nowrap}
-@media(max-width:420px){.logo{font-size:16px}.logo svg{width:32px;height:32px}}
-.bar .ghost{color:#fff}
-@media(min-width:800px){.bar{display:none}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){.bar{display:flex}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 @@DRAFT@@
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="@@NAME@@ home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ffb000"/><path d="M9 41V22h27l9 9h10v10z" fill="#10202e"/><path d="M39 25l5 6h-5z" fill="#ffb000"/><circle cx="20" cy="43" r="6" fill="#10202e" stroke="#ffb000" stroke-width="3"/><circle cx="46" cy="43" r="6" fill="#10202e" stroke="#ffb000" stroke-width="3"/></svg>
-      <span>@@NAME@@</span>
-    </a>
-    <nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About us</a><a href="#areas">Areas</a><a href="#faq">FAQ</a></nav>
-    <a class="btn primary" href="#quote">Get a price</a>
+    <a class="mark" href="#top" aria-label="@@NAME@@ home"><b>HANDY VAN</b><span>services</span></a>
+    @@CALL@@
   </div>
 </header>
 
@@ -437,59 +491,66 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="kicker">Man &amp; van + carpenter · @@TOWN@@</span>
       <h1>@@H1@@</h1>
       <p class="lead">Removals, single-item deliveries and marketplace collections, and a family carpenter@@LEAD_YEARS@@ to build, fit or fix it when it arrives. One message, one fixed price.</p>
-      <div class="ctas">
-        <a class="btn primary" href="#quote">Get my fixed price</a>
-        @@WA@@
-      </div>
-      <p class="note">Send a photo and your postcode. @@REPLY@@</p>
-      <p class="note">@@INSTA_PROOF@@</p>
+      <ul class="proof">@@TRUST@@</ul>
+      <p class="insta-line">@@INSTA_PROOF@@</p>
     </div>
-    <svg class="vanart" viewBox="0 0 420 260" role="img" aria-label="Illustration of a white van">
-      <ellipse cx="210" cy="232" rx="190" ry="14" fill="#00000040"/>
-      <path d="M30 190V86q0-14 14-14h196q10 0 16 7l62 70q8 9 26 11l34 4q12 2 12 14v12q0 10-10 10H40q-10 0-10-10z" fill="#f4f6f8"/>
-      <path d="M262 84l52 60h-52z" fill="#9fc4e0"/>
-      <rect x="44" y="96" width="196" height="64" rx="8" fill="#e6eaee"/>
-      <text x="142" y="136" text-anchor="middle" font-family="system-ui,Arial" font-weight="900" font-size="25" fill="#10202e">HANDY VAN</text>
-      <rect x="44" y="164" width="356" height="10" fill="#ffb000"/>
-      <circle cx="102" cy="200" r="30" fill="#10202e"/><circle cx="102" cy="200" r="13" fill="#9aa5ad"/>
-      <circle cx="330" cy="200" r="30" fill="#10202e"/><circle cx="330" cy="200" r="13" fill="#9aa5ad"/>
-      <rect x="380" y="176" width="22" height="10" rx="3" fill="#ffb000"/>
-    </svg>
+
+    <div class="ticket" id="quote">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="ticket-head"><h2>Get a fixed price</h2><span>Replies on WhatsApp</span></div>
+      <p class="hint">Fill this in and WhatsApp opens with it written for you. Add a photo and send. @@REPLY@@</p>
+      <form id="qf" novalidate>
+        <label class="full">What do you need?
+          <select name="service" required>
+            <option value="">Choose a service</option>
+            <option>Removal / house or flat move</option>
+            <option>Single-item delivery</option>
+            <option>Marketplace or shop collection</option>
+            <option>Flat-pack assembly</option>
+            <option>Carpentry / handyman job</option>
+            <option>Move + build (van and carpenter)</option>
+            @@TIPRUN_OPT@@
+          </select>
+        </label>
+        <label>Your first name<input name="name" autocomplete="given-name" autocapitalize="words" required></label>
+        <label id="lfrom">Postcode<input name="from" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. AB1 2CD"></label>
+        <label id="lto" class="full" hidden>Drop-off postcode (optional)<input name="to" autocapitalize="characters" placeholder="e.g. AB3 4EF"></label>
+        <label class="full">About the job (optional)<textarea name="details" rows="3" placeholder="e.g. 2-seater sofa, 2nd floor, no lift, next Saturday"></textarea></label>
+        <button class="btn wa full" type="submit">Get my price on WhatsApp</button>
+        <p class="formnote full" id="qmsg">Nothing is stored on this website. You see the message before it's sent.</p>
+      </form>
+    </div>
   </div>
 </section>
-<div class="trust"><ul>@@TRUST@@</ul></div>
 
 <section class="band" id="services">
   <div class="wrap">
-    <h2>What we do</h2>
-    <p>Not sure if we do it? Ask. If it fits in a van or needs fixing with wood, we probably do.</p>
-    <div class="grid">
-@@SERVICES@@
-    </div>
+    <h2>What we do, and what it costs</h2>
+    <p class="intro">Two trades, one family. If it fits in a van or needs fixing with wood, ask.</p>
+    @@SERVICES@@
     <p class="prices-note">"From" prices are a guide. You always get a fixed price before we book, based on your photos, distance, stairs and how many people the job needs. A @@DEPOSIT@@ deposit secures your slot.</p>
   </div>
 </section>
 
-<section class="combo band">
+<section class="band combo">
   <div class="wrap">
     <div>
       <h2>Moving? We'll build it too.</h2>
-      <p>Most firms drop your flat-pack in the hallway and leave. We deliver it, build it and put the shelves up, in one booking with one price.</p>
+      <p>No need to book a van and a handyman separately. We deliver it, build it and put the shelves up, in one booking with one price.</p>
     </div>
-    <a class="btn" href="#quote">Price a move + build</a>
+    <a class="btn" href="#quote" data-service="Move + build (van and carpenter)">Price a move and build</a>
   </div>
 </section>
 
 <section class="band" id="how">
   <div class="wrap">
-    <h2>How it works</h2>
+    <h2>How booking works</h2>
     <ol class="steps">
-      <li><b>Send photos + postcode</b><span>Use the form or WhatsApp. Pickup and drop-off postcodes and your date.</span></li>
+      <li><b>Send a photo and postcode</b><span>Use the form above or WhatsApp. Tell us pickup, drop-off and your date.</span></li>
       <li><b>Get a fixed price</b><span>@@REPLY_STEP@@</span></li>
-      <li><b>We turn up on time</b><span>Wrapped, strapped, delivered, and built or fixed if you need it.</span></li>
+      <li><b>We turn up and do it</b><span>Wrapped, strapped and delivered, then built or fixed if you need it.</span></li>
     </ol>
   </div>
 </section>
@@ -498,76 +559,47 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
   <div class="wrap">
     <div>
       <h2>The family behind the van</h2>
-      <p>We're a family team. One of us handles the van: removals, deliveries and collections. The other is a carpenter who can fit, fix or build pretty much anything. Book one, get both.</p>
-      <p>We treat your things like our own: blankets, straps and a tidy van on every job.</p>
+      <p style="margin-top:14px">One of us drives the van: removals, deliveries and collections. The other is a carpenter who can fit, fix or build pretty much anything in wood. Book one and you can have both.</p>
+      <p>Blankets, straps and a tidy van on every job. Your things are treated like ours.</p>
       <p>@@INSTA_PROOF@@</p>
     </div>
     <div class="who">
       <h3>Meet the carpenter</h3>
-      <p>@@DAD@@ has been a carpenter for @@YEARS@@ years. Doors, shelves, skirting, worktops, flat-pack and small repairs: if it's wood, he's on it.</p>
+      <p>@@DAD@@ has been a carpenter for @@YEARS@@ years. Doors, shelves, skirting, worktops, flat-pack and repairs: if it's wood, he's on it.</p>
     </div>
   </div>
 </section>
 
 @@REVIEWS@@
 
-<section class="band" id="areas">
+<section class="band" id="areas" style="padding-top:24px">
   <div class="wrap">
-    <h2>Areas we cover</h2>
-    <p>Based in @@TOWN@@. Further afield? Ask, we often do longer runs.</p>
+    <h2>Where we work</h2>
+    <p class="intro">Based in @@TOWN@@. Further afield? Ask: we often do longer runs.</p>
     <ul class="areas">@@AREAS@@</ul>
   </div>
 </section>
 
-<section class="band quote" id="quote">
-  <div class="wrap">
-    <div class="side">
-      <h2>Get a fixed price</h2>
-      <p>Fill this in and it opens WhatsApp with your details ready to send. Then attach a few photos of the items or the job.</p>
-      <ul><li>Working hours: @@HOURS@@</li><li>Deposit: @@DEPOSIT@@ to secure the date</li></ul>
-      <div class="ctas">@@CALL@@</div>
-    </div>
-    <form id="qf" novalidate>
-      <label class="full">What do you need?
-        <select name="service" required>
-          <option value="">Choose a service</option>
-          <option>Removal / house or flat move</option>
-          <option>Single-item delivery</option>
-          <option>Marketplace or shop collection</option>
-          <option>Flat-pack assembly</option>
-          <option>Carpentry / handyman job</option>
-          <option>Move + build (van and carpenter)</option>
-          @@TIPRUN_OPT@@
-        </select>
-      </label>
-      <label>Your first name<input name="name" autocomplete="given-name" autocapitalize="words" required></label>
-      <label id="lfrom">Postcode<input name="from" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. AB1 2CD"></label>
-      <label id="lto" class="full" hidden>Drop-off postcode (optional)<input name="to" autocapitalize="characters" placeholder="e.g. AB3 4EF"></label>
-      <label class="full">Tell us about the job (optional)<textarea name="details" rows="3" placeholder="e.g. 2-seater sofa, 2nd floor, no lift, next Saturday"></textarea></label>
-      <button class="btn primary full" type="submit">Get my price on WhatsApp</button>
-      <p class="formnote full" id="qmsg">Opens WhatsApp with this filled in: add photos and press send. Nothing is stored on this website.</p>
-    </form>
-  </div>
-</section>
-
-<section class="band" id="faq">
+<section class="band faq" id="faq" style="padding-top:24px">
   <div class="wrap">
     <h2>Questions</h2>
+    <div style="margin-top:22px">
     <details><summary>How do you price a job?</summary><p>From your photos, the postcodes, stairs or lifts and how long it takes. You get one fixed price before booking, so the clock never matters.</p></details>
-    <details><summary>Do you bring two people?</summary><p>For removals and heavy items, yes, when the job needs it. Just say in your message and it's included in the price.</p></details>
-    <details><summary>Can you collect something I bought online?</summary><p>Yes. Facebook Marketplace, eBay, Gumtree, IKEA and shops. Send the listing or photo and both postcodes.</p></details>
+    <details><summary>Do you bring two people?</summary><p>For removals and heavy items, yes, when the job needs it. Say so in your message and it's included in the price.</p></details>
+    <details><summary>Can you collect something I bought online?</summary><p>Yes: Facebook Marketplace, eBay, Gumtree, IKEA and shops. Send the listing or a photo and both postcodes.</p></details>
     <details><summary>Will you build the furniture as well?</summary><p>Yes. That's the point of a van and a carpenter in one family: we deliver it and build it, or fit it to the wall.</p></details>
     <details><summary>How do I secure a date?</summary><p>A @@DEPOSIT@@ deposit secures your slot, and the rest is paid on the day.</p></details>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div><h3>@@NAME@@</h3><p>Man &amp; van, removals, collections, flat-pack assembly and carpentry in @@TOWN@@ and nearby.</p></div>
+    <div><h3>@@NAME@@</h3><p>Man and van, removals, collections, flat-pack assembly and carpentry in @@TOWN@@ and nearby.</p></div>
     <div><h3>Contact</h3><ul><li>@@CALL@@</li><li>@@WA@@</li>@@EMAIL@@@@INSTA@@</ul></div>
     <div><h3>Hours</h3><p>@@HOURS@@</p></div>
-    <p class="fine">© @@NAME@@. Prices are a guide; your fixed quote is confirmed before booking.</p>
+    <p class="fine">© @@NAME@@. Prices are a guide; your fixed price is confirmed before booking.</p>
   </div>
 </footer>
 
@@ -578,17 +610,25 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
   var WA = "@@WA_NUM@@", BIZ = @@BIZ_JS@@;
   var f = document.getElementById("qf"), msg = document.getElementById("qmsg");
   var lto = document.getElementById("lto"), lfrom = document.getElementById("lfrom");
-  // Only ask for a second postcode when the job actually moves something (fewer fields = more enquiries).
-  f.service.addEventListener("change", function(){
+  function sync(){
+    // Only ask for a second postcode when the job moves something (fewer fields = more enquiries).
     var moving = /Removal|delivery|collection|Move \+|Tip/.test(f.service.value);
     lto.hidden = !moving;
     lfrom.firstChild.nodeValue = moving ? "Pickup postcode" : "Postcode";
+  }
+  f.service.addEventListener("change", sync);
+  // "Price a move and build" pre-fills the ticket.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-service]"), function(a){
+    a.addEventListener("click", function(){
+      f.service.value = a.getAttribute("data-service"); sync();
+      setTimeout(function(){ f.name.focus({preventScroll:true}); }, 450);
+    });
   });
   f.addEventListener("submit", function(e){
     e.preventDefault();
     var d = new FormData(f), service = d.get("service"), name = (d.get("name")||"").trim();
-    if(!service || !name){ msg.textContent = "Please choose a service and add your first name."; msg.style.color = "#b42318"; return; }
-    if(!WA){ msg.textContent = "WhatsApp number not set up yet: this page is still a draft."; msg.style.color = "#b42318"; return; }
+    if(!service || !name){ msg.textContent = "Choose a service and add your first name, then try again."; msg.style.color = "#b42318"; return; }
+    if(!WA){ msg.textContent = "The WhatsApp number isn't set up yet: this page is still a draft."; msg.style.color = "#b42318"; return; }
     // "(from your website)" lets Kiz log the source as Website in the HUB Jobs tracker.
     var lines = ["Hi " + BIZ + ", I'd like a quote please (from your website).", "Service: " + service, "Name: " + name];
     var to = lto.hidden ? "" : d.get("to");
@@ -689,7 +729,7 @@ def build_share_image(d, path):
         print("Pillow not installed: skipped share.png (pip install pillow)")
         return False
     W, H = 1200, 630
-    img = Image.new("RGB", (W, H), "#10202e")
+    img = Image.new("RGB", (W, H), "#22395A")
     g = ImageDraw.Draw(img)
 
     def font(names, size):
@@ -706,17 +746,17 @@ def build_share_image(d, path):
     name = d.get("businessName") or "Handy Van Services"
     town = d.get("town") or ""
     # amber stripe + van (same art as the page)
-    g.rectangle([0, H - 22, W, H], fill="#ffb000")
+    g.rectangle([0, H - 22, W, H], fill="#F5C400")
     vx, vy = 700, 250
     g.rounded_rectangle([vx, vy, vx + 400, vy + 170], 22, fill="#f4f6f8")
     g.polygon([(vx + 290, vy), (vx + 400, vy + 110), (vx + 290, vy + 110)], fill="#9fc4e0")
-    g.rectangle([vx, vy + 140, vx + 400, vy + 156], fill="#ffb000")
-    g.text((vx + 140, vy + 70), "HANDY VAN", font=font(bold, 34), fill="#10202e", anchor="mm")
+    g.rectangle([vx, vy + 140, vx + 400, vy + 156], fill="#F5C400")
+    g.text((vx + 140, vy + 70), "HANDY VAN", font=font(bold, 34), fill="#22395A", anchor="mm")
     for cx in (vx + 80, vx + 320):
         g.ellipse([cx - 40, vy + 140, cx + 40, vy + 220], fill="#0b1620")
         g.ellipse([cx - 17, vy + 163, cx + 17, vy + 197], fill="#9aa5ad")
     # text block
-    g.text((70, 90), "Man & van + carpenter" + (f" · {town}" if town else ""), font=font(bold, 34), fill="#ffb000")
+    g.text((70, 90), "Man & van + carpenter" + (f" · {town}" if town else ""), font=font(bold, 34), fill="#F5C400")
     g.text((70, 150), name, font=font(bold, 72), fill="#ffffff")
     y = 270
     for line in ("Removals · Deliveries", "Marketplace collections", "Flat-pack & carpentry"):
