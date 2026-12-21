@@ -1,0 +1,30 @@
+{
+  "_readme": "Fill these in, then run: python scripts/build_hvs_site.py. Leave a value empty/null if unknown: it shows as a highlighted placeholder and the page is marked DRAFT. Only add REAL reviews (with the customer's OK).",
+  "businessName": "Handy Van Services",
+  "town": "",
+  "areas": [],
+  "whatsapp": "",
+  "phoneDisplay": "",
+  "email": "",
+  "hours": "",
+  "dadName": "",
+  "carpenterYears": null,
+  "prices": {
+    "removal": null,
+    "singleItem": null,
+    "collection": null,
+    "flatpack": null,
+    "handymanHour": null,
+    "tipRun": null
+  },
+  "deposit": "",
+  "insurance": {
+    "goodsInTransit": false,
+    "publicLiability": false
+  },
+  "wasteCarrierLicence": false,
+  "instagram": "",
+  "googleReviewLink": "",
+  "siteUrl": "",
+  "reviews": []
+}
