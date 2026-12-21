@@ -65,6 +65,19 @@ function addDays(ymd: string, n: number): string {
   return dt.toISOString().slice(0, 10);
 }
 
+/** Shift a YYYY-MM-DD date by n days. */
+export function shiftYmd(ymd: string, n: number): string {
+  return addDays(ymd, n);
+}
+
+/** Kiz's pay week: Sunday to Saturday. Returns the 7 YYYY-MM-DD dates containing ymd. */
+export function payWeek(ymd: string): string[] {
+  const [y, m, d] = ymd.split("-").map((x) => parseInt(x, 10));
+  const dow = new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay();
+  const start = addDays(ymd, -dow);
+  return Array.from({ length: 7 }, (_, i) => addDays(start, i));
+}
+
 export interface Weekend {
   sat: string;
   sun: string;

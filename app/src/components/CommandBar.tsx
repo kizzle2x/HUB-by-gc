@@ -5,7 +5,7 @@ import { useHub } from "../state/HubContext";
 import { NAV } from "./Sidebar";
 
 export function CommandBar() {
-  const { setView, addTask, notify, workspaceFilter } = useHub();
+  const { setView, addTask, addJob, notify, workspaceFilter } = useHub();
   const [text, setText] = useState("");
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,7 +26,12 @@ export function CommandBar() {
   const q = trimmed.toLowerCase();
   const isAdd = /^add(\s|$)/i.test(trimmed);
   const addTitle = isAdd ? trimmed.slice(3).trim() : "";
-  const matches = isAdd
+  // "job Sarah sofa from marketplace" -> enquiry for Sarah with the rest as notes
+  const isJob = /^job\s+\S/i.test(trimmed);
+  const jobWords = isJob ? trimmed.slice(3).trim().split(/\s+/) : [];
+  const jobCustomer = jobWords[0] ?? "";
+  const jobNotes = jobWords.slice(1).join(" ");
+  const matches = isAdd || isJob
     ? []
     : NAV.filter((n) => !q || n.label.toLowerCase().includes(q) || n.aliases.some((a) => a.includes(q)));
 
@@ -38,7 +43,12 @@ export function CommandBar() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (isAdd) {
+    if (isJob) {
+      addJob({ customer: jobCustomer, notes: jobNotes, stage: "Enquiry" });
+      notify("Enquiry logged: " + jobCustomer);
+      setView("jobs");
+      close();
+    } else if (isAdd) {
       if (!addTitle) {
         notify("Type a task after add, e.g. add call the bank");
         return;
@@ -58,7 +68,13 @@ export function CommandBar() {
     <div className="fixed bottom-24 left-1/2 z-40 w-[min(92vw,640px)] -translate-x-1/2 md:bottom-6">
       {open && (
         <div className="glass-strong mb-2 animate-rise p-2">
-          {isAdd ? (
+          {isJob ? (
+            <div className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-white/80">
+              <Plus size={15} className="text-accent" />
+              <span>Log enquiry: <b className="text-white">{jobCustomer}</b>{jobNotes && <span className="text-white/55"> · {jobNotes}</span>}</span>
+              <CornerDownLeft size={14} className="ml-auto text-white/40" />
+            </div>
+          ) : isAdd ? (
             <div className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-white/80">
               <Plus size={15} className="text-emerald-300" />
               {addTitle ? <span>Add task: <b className="text-white">{addTitle}</b></span> : <span>Type the task after add</span>}
@@ -85,7 +101,7 @@ export function CommandBar() {
               );
             })
           )}
-          {!isAdd && matches.length === 0 && <div className="px-3 py-2 text-sm text-white/50">No matching view. Try: add buy milk</div>}
+          {!isAdd && !isJob && matches.length === 0 && <div className="px-3 py-2 text-sm text-white/50">No matching view. Try: add buy milk</div>}
         </div>
       )}
       <form onSubmit={submit} className="glass-strong flex items-center gap-3 !rounded-full px-5 py-2.5">
@@ -99,7 +115,7 @@ export function CommandBar() {
           onKeyDown={(e) => {
             if (e.key === "Escape") close();
           }}
-          placeholder="add <task>  or jump to a view...   (Ctrl/Cmd + K)"
+          placeholder="job <name>, add <task> or jump to a view...   (Ctrl/Cmd + K)"
           className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder-white/40 outline-none"
           aria-label="Command bar"
         />

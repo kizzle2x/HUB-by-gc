@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import {
-  Bot, Brain, CheckCheck, Clock, FolderKanban, Pause, Play, PoundSterling, Puzzle, RotateCcw, Search, Sparkles, Target, Timer, Zap,
+  Bot, Brain, CheckCheck, Clock, FolderKanban, Pause, Play, PoundSterling, Puzzle, RotateCcw, Search, Sparkles, Target, Timer, Truck, Zap,
 } from "lucide-react";
+import { gbp, jobStats } from "../lib/jobs";
 import { UsageCard } from "../components/UsageCard";
 import { Glass, SectionTitle, Toggle, cx } from "../components/ui";
 import { PRIORITY_STYLE, PRIORITY_WEIGHT, STAGE_STYLE, STAGE_WEIGHT } from "../lib/styles";
-import { formatClock, formatDateLong, formatElapsed, formatShort, greeting, useNow, weekendDates } from "../lib/time";
+import { formatClock, formatDateLong, formatElapsed, formatShort, greeting, londonISODate, useNow, weekendDates } from "../lib/time";
 import { activeAgentCount, useHub } from "../state/HubContext";
 import type { Task } from "../types";
 
@@ -118,7 +119,7 @@ function FocusTimer() {
 }
 
 function Kpis() {
-  const { tasks, totalFocusSec, timer, earnings, toggleEarning, incomeFor, dayRate } = useHub();
+  const { tasks, totalFocusSec, timer, earnings, toggleEarning, incomeFor, dayRate, jobs, setView } = useHub();
   const now = useNow(1000);
   const done = tasks.filter((t) => t.stage === "Done").length;
   const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
@@ -128,9 +129,17 @@ function Kpis() {
   const days = [wk.sat, wk.sun];
   const earned = days.reduce((sum, d) => sum + incomeFor(d), 0);
   const agents = activeAgentCount();
+  const js = jobStats(jobs, londonISODate(now));
 
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <Glass hover className="col-span-2 p-4 lg:col-span-1" onClick={() => setView("jobs")}>
+        <div className="kpi-label flex items-center gap-1.5"><Truck size={13} /> Jobs this pay week</div>
+        <div className="mt-2 text-3xl font-semibold tabular-nums">{gbp(js.bookedValue)}</div>
+        <div className={cx("mt-3 text-xs", js.followUpsDue > 0 ? "text-amber-200" : "text-white/50")}>
+          {js.enquiries} enquir{js.enquiries === 1 ? "y" : "ies"} · {js.bookedCount} booked{js.followUpsDue > 0 ? " · " + js.followUpsDue + " to chase" : ""}
+        </div>
+      </Glass>
       <Glass hover className="p-4">
         <div className="kpi-label flex items-center gap-1.5"><CheckCheck size={13} /> Tasks Done</div>
         <div className="mt-2 text-3xl font-semibold tabular-nums">{done} <span className="text-lg font-normal text-white/50">of {tasks.length}</span></div>

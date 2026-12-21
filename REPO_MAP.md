@@ -60,7 +60,8 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | `app/src/state/HubContext.tsx` | All state, localStorage persistence, focus-timer logic, export/reset. |
 | `app/src/lib/` | `storage.ts` (localStorage hook), `time.ts` (Europe/London clock, weekend dates), `styles.ts` (colour maps, stage/workspace lists), `accent.ts` (Neon Pink / Tactical Green / Stealth Ice presets, persisted). |
 | `app/src/components/` | `Sidebar.tsx` (sidebar + mobile nav + `NAV` list), `CommandBar.tsx` (floating Ctrl/Cmd+K bar), `TopBar.tsx` (Dynamic Island status pill + accent switcher), `UsageCard.tsx` (AI Usage card: Grok Bot + Claude, Claude % quick-log in localStorage), `ui.tsx` (Glass, Modal, headers, iOS Toggle + Segmented control). |
-| `app/src/views/` | `CommandCenter.tsx`, `TodoHub.tsx`, `Calendar.tsx` (month grid: mark worked days, day rate + per-day pay, day / Sun–Sat pay week / month / year income; shares `earnings` with the weekend card), `Projects.tsx`, `MemoryVault.tsx`, `PluginRadar.tsx`, `AgentMap.tsx`. |
+| `app/src/lib/jobs.ts` | Jobs pipeline helpers: services/sources lists, pay-week stats (enquiries, booked £, chase-today, win rate, bookings by source) and ready-to-send WhatsApp messages. |
+| `app/src/views/` | `CommandCenter.tsx`, `Jobs.tsx` (Handy Van Services pipeline: Enquiry → Quoted → Booked → Done → Reviewed / Lost; command bar `job <name> <notes>` logs an enquiry), `TodoHub.tsx`, `Calendar.tsx` (month grid: mark worked days, day rate + per-day pay, day / Sun–Sat pay week / month / year income; shares `earnings` with the weekend card), `Projects.tsx`, `MemoryVault.tsx`, `PluginRadar.tsx`, `AgentMap.tsx`. |
 | `app/node_modules/`, `app/dist/` | Generated, git-ignored. |
 
 ## Conventions (owned by Grok Bot)

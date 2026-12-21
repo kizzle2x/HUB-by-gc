@@ -5,6 +5,7 @@ import { TopBar } from "./components/TopBar";
 import { HubProvider, useHub } from "./state/HubContext";
 import { AgentMap } from "./views/AgentMap";
 import { Calendar } from "./views/Calendar";
+import { Jobs } from "./views/Jobs";
 import { CommandCenter } from "./views/CommandCenter";
 import { MemoryVault } from "./views/MemoryVault";
 import { PluginRadar } from "./views/PluginRadar";
@@ -43,6 +44,7 @@ function Shell() {
           <div className="mx-auto max-w-6xl">
             <TopBar />
             {view === "command" && <CommandCenter />}
+            {view === "jobs" && <Jobs />}
             {view === "todo" && <TodoHub />}
             {view === "calendar" && <Calendar />}
             {view === "projects" && <Projects />}

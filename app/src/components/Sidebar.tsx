@@ -1,4 +1,4 @@
-import { Brain, CalendarDays, FolderKanban, LayoutDashboard, ListChecks, Network, Puzzle, Sparkles, Target } from "lucide-react";
+import { Brain, CalendarDays, FolderKanban, LayoutDashboard, ListChecks, Network, Puzzle, Sparkles, Target, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { WORKSPACES } from "../lib/styles";
 import { useHub } from "../state/HubContext";
@@ -14,6 +14,7 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   { id: "command", label: "Command Center", icon: LayoutDashboard, aliases: ["home", "command", "center", "dashboard"] },
+  { id: "jobs", label: "Jobs", icon: Truck, aliases: ["jobs", "job", "van", "bookings", "booking", "enquiry", "enquiries", "pipeline", "crm", "quotes"] },
   { id: "todo", label: "To-Do Hub", icon: ListChecks, aliases: ["todo", "to-do", "tasks", "task"] },
   { id: "calendar", label: "Calendar", icon: CalendarDays, aliases: ["calendar", "cal", "work", "income", "pay", "earnings", "money"] },
   { id: "projects", label: "Projects", icon: FolderKanban, aliases: ["project", "launcher", "repos"] },
@@ -96,11 +97,14 @@ export function Sidebar() {
   );
 }
 
+/** The phone tab bar only fits ~5 items; the rest stay one command-bar search away. */
+const MOBILE_IDS: ViewId[] = ["command", "jobs", "todo", "calendar", "memory"];
+
 export function MobileNav() {
   const { view, setView } = useHub();
   return (
     <nav className="glass-strong fixed inset-x-4 bottom-4 z-30 flex justify-around !rounded-full p-1.5 md:hidden">
-      {NAV.map((n) => {
+      {NAV.filter((n) => MOBILE_IDS.includes(n.id)).map((n) => {
         const Icon = n.icon;
         return (
           <button

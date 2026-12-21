@@ -1,4 +1,28 @@
-export type ViewId = "command" | "todo" | "calendar" | "projects" | "memory" | "plugins" | "agents";
+export type ViewId = "command" | "jobs" | "todo" | "calendar" | "projects" | "memory" | "plugins" | "agents";
+
+/* ---------- Jobs pipeline (Handy Van Services, later client work) ---------- */
+export type JobStage = "Enquiry" | "Quoted" | "Booked" | "Done" | "Reviewed" | "Lost";
+export type JobService = "Removal" | "Single item" | "Collection" | "Flat-pack" | "Carpentry" | "Move + build" | "Other";
+export type JobSource = "Instagram" | "Google" | "Facebook" | "WhatsApp" | "Website" | "Referral" | "Partner" | "Repeat" | "Other";
+
+export interface Job {
+  id: string;
+  /** First name only: never store addresses or full contact details here. */
+  customer: string;
+  service: JobService;
+  source: JobSource;
+  stage: JobStage;
+  /** Quoted / agreed price in GBP. */
+  value: number | null;
+  /** Job date, YYYY-MM-DD (Europe/London). */
+  date: string | null;
+  /** When to chase it next, YYYY-MM-DD. */
+  followUp: string | null;
+  notes: string;
+  createdAt: string;
+  /** YYYY-MM-DD the job entered its current stage. */
+  stageAt: string;
+}
 export type Workspace = "Life" | "Work" | "Projects" | "Research";
 export type Stage = "Backlog" | "Research" | "Ready" | "Trying" | "Done";
 export type Priority = "High" | "Medium" | "Low";

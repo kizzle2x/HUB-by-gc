@@ -3,9 +3,11 @@ import type { ReactNode } from "react";
 import { AGENTS, PLUGINS, SEED_MEMORY, SEED_PROJECTS, SEED_TASKS } from "../data/seedData";
 import { STORAGE_PREFIX, clearHubStorage, useLocalStorage } from "../lib/storage";
 import { londonISODate } from "../lib/time";
-import type { MemoryEntry, Plugin, PluginStatus, Project, Stage, Task, TimerState, ViewId, Workspace } from "../types";
+import type { Job, JobStage, MemoryEntry, Plugin, PluginStatus, Project, Stage, Task, TimerState, ViewId, Workspace } from "../types";
 
 export const DAY_RATE_GBP = 185;
+export const JOB_FLOW: JobStage[] = ["Enquiry", "Quoted", "Booked", "Done", "Reviewed"];
+export type NewJob = Pick<Job, "customer"> & Partial<Omit<Job, "id" | "customer" | "createdAt" | "stageAt">>;
 const STAGE_ORDER: Stage[] = ["Backlog", "Research", "Ready", "Trying", "Done"];
 
 export type NewTask = Pick<Task, "title"> & Partial<Pick<Task, "workspace" | "priority" | "stage" | "notes">>;
@@ -61,6 +63,12 @@ interface Hub {
   /** Income for a day: 0 if not worked, else its override or the day rate. */
   incomeFor: (ymd: string) => number;
 
+  jobs: Job[];
+  addJob: (j: NewJob) => Job;
+  updateJob: (id: string, patch: Partial<Job>) => void;
+  setJobStage: (id: string, stage: JobStage) => void;
+  deleteJob: (id: string) => void;
+
   toast: string | null;
   notify: (msg: string) => void;
 
@@ -93,6 +101,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
   const [earnings, setEarnings] = useLocalStorage<Record<string, boolean>>("earnings", {});
   const [dayRate, setDayRateRaw] = useLocalStorage<number>("dayRate", DAY_RATE_GBP);
   const [earningAmounts, setEarningAmounts] = useLocalStorage<Record<string, number>>("earningAmounts", {});
+  const [jobs, setJobs] = useLocalStorage<Job[]>("jobs", []);
 
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number | undefined>(undefined);
@@ -296,6 +305,54 @@ export function HubProvider({ children }: { children: ReactNode }) {
     [earnings, earningAmounts, dayRate],
   );
 
+  /* ---------- jobs ---------- */
+  const addJob = useCallback(
+    (j: NewJob): Job => {
+      const today = londonISODate(new Date());
+      const job: Job = {
+        id: uid("job"),
+        customer: j.customer.trim() || "Customer",
+        service: j.service ?? "Other",
+        source: j.source ?? "Other",
+        stage: j.stage ?? "Enquiry",
+        value: j.value ?? null,
+        date: j.date ?? null,
+        followUp: j.followUp ?? null,
+        notes: j.notes ?? "",
+        createdAt: new Date().toISOString(),
+        stageAt: today,
+      };
+      setJobs((prev) => [job, ...prev]);
+      return job;
+    },
+    [setJobs],
+  );
+
+  const updateJob = useCallback(
+    (id: string, patch: Partial<Job>) => setJobs((prev) => prev.map((j) => (j.id === id ? { ...j, ...patch } : j))),
+    [setJobs],
+  );
+
+  const setJobStage = useCallback(
+    (id: string, stage: JobStage) =>
+      setJobs((prev) =>
+        prev.map((j) =>
+          j.id === id
+            ? {
+                ...j,
+                stage,
+                stageAt: londonISODate(new Date()),
+                // a chase date only matters while a job is still open
+                followUp: stage === "Enquiry" || stage === "Quoted" ? j.followUp : null,
+              }
+            : j,
+        ),
+      ),
+    [setJobs],
+  );
+
+  const deleteJob = useCallback((id: string) => setJobs((prev) => prev.filter((j) => j.id !== id)), [setJobs]);
+
   /* ---------- export / reset ---------- */
   const exportJSON = useCallback(() => {
     const data = {
@@ -309,6 +366,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       earnings,
       earningAmounts,
       dayRate,
+      jobs,
       timer,
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -319,7 +377,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
     a.click();
     URL.revokeObjectURL(url);
     notify("Exported JSON");
-  }, [tasks, projects, memories, pluginStatus, earnings, earningAmounts, dayRate, timer, notify]);
+  }, [tasks, projects, memories, pluginStatus, earnings, earningAmounts, dayRate, jobs, timer, notify]);
 
   const resetAll = useCallback(() => {
     clearHubStorage();
@@ -335,6 +393,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       memories, addMemory, deleteMemory,
       plugins: PLUGINS, pluginStatus, setPluginStatus,
       earnings, toggleEarning, setWorked, dayRate, setDayRate, earningAmounts, setEarningAmount, incomeFor,
+      jobs, addJob, updateJob, setJobStage, deleteJob,
       toast, notify, exportJSON, resetAll,
     }),
     [
@@ -342,7 +401,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       timer, focusTask, toggleTimer, pauseTimer, resetTimer, elapsedFor, totalFocusSec,
       projects, addProject, deleteProject, memories, addMemory, deleteMemory,
       pluginStatus, setPluginStatus, earnings, toggleEarning, setWorked, dayRate, setDayRate, earningAmounts, setEarningAmount,
-      incomeFor, toast, notify, exportJSON, resetAll,
+      incomeFor, jobs, addJob, updateJob, setJobStage, deleteJob, toast, notify, exportJSON, resetAll,
     ],
   );
 

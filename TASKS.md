@@ -11,6 +11,7 @@
 - [ ] **[Unclaimed]** v2 sync: Supabase (or Cloudflare D1) so tasks sync between PC and phone; Stripe only once there is something to sell.
 
 ## In Progress
+- [ ] **[Claude — `claude/jobs-pipeline`]** Jobs pipeline view for Handy Van Services (stacked on `claude/calendar-and-usage`): stages, pay-week stats, chase dates, copy-ready messages, bookings by source, Command Center card, `job <name>` command. Built and verified; awaiting merge.
 - [ ] **[Claude — `claude/calendar-and-usage`]** Calendar view (worked days → daily/weekly/monthly income) + Claude block of the AI Usage card synced from real plan limits. Built and verified locally; awaiting Kiz's OK to commit/PR.
 
 ## In PR (awaiting Kiz's review/merge)
