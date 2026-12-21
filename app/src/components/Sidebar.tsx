@@ -1,6 +1,7 @@
-import { Brain, CalendarDays, FolderKanban, LayoutDashboard, ListChecks, Network, Puzzle, Sparkles, Target, Truck } from "lucide-react";
+import { Brain, CalendarDays, Flag, FolderKanban, LayoutDashboard, ListChecks, Network, Puzzle, ShieldCheck, Sparkles, Target, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { WORKSPACES } from "../lib/styles";
+import { useApprovals } from "../state/ApprovalsContext";
 import { useHub } from "../state/HubContext";
 import type { ViewId } from "../types";
 import { cx } from "./ui";
@@ -21,10 +22,13 @@ export const NAV: NavItem[] = [
   { id: "memory", label: "Memory Vault", icon: Brain, aliases: ["memory", "vault", "facts", "decisions"] },
   { id: "plugins", label: "Plugin Radar", icon: Puzzle, aliases: ["plugin", "plugins", "radar", "mcp"] },
   { id: "agents", label: "Agent Map", icon: Network, aliases: ["agent", "agents", "map", "graph"] },
+  { id: "approvals", label: "Approvals", icon: ShieldCheck, aliases: ["approval", "approvals", "verify", "verification", "approve"] },
+  { id: "goals", label: "2027 Goals", icon: Flag, aliases: ["goal", "goals", "2027", "timeline", "milestone", "tradeos"] },
 ];
 
 export function Sidebar() {
   const { view, setView, tasks, workspaceFilter, setWorkspaceFilter, setStageFilter } = useHub();
+  const { pending } = useApprovals();
 
   return (
     <aside className="sticky top-4 m-4 hidden h-[calc(100vh-2rem)] w-64 shrink-0 flex-col md:flex">
@@ -56,6 +60,9 @@ export function Sidebar() {
               >
                 <Icon size={17} className={active ? "text-accent" : ""} />
                 {n.label}
+                {n.id === "approvals" && pending.length > 0 && (
+                  <span className="ml-auto rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-[#05060a] shadow-glow">{pending.length}</span>
+                )}
               </button>
             );
           })}
@@ -98,10 +105,11 @@ export function Sidebar() {
 }
 
 /** The phone tab bar only fits ~5 items; the rest stay one command-bar search away. */
-const MOBILE_IDS: ViewId[] = ["command", "jobs", "todo", "calendar", "memory"];
+const MOBILE_IDS: ViewId[] = ["command", "jobs", "calendar", "todo", "approvals"];
 
 export function MobileNav() {
   const { view, setView } = useHub();
+  const { pending } = useApprovals();
   return (
     <nav className="glass-strong fixed inset-x-4 bottom-4 z-30 flex justify-around !rounded-full p-1.5 md:hidden">
       {NAV.filter((n) => MOBILE_IDS.includes(n.id)).map((n) => {
@@ -112,11 +120,16 @@ export function MobileNav() {
             aria-label={n.label}
             onClick={() => setView(n.id)}
             className={cx(
-              "flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[10px] font-medium transition",
+              "flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-full px-0.5 py-2 text-[9px] font-medium transition",
               view === n.id ? "bg-white/[0.14] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]" : "text-white/50",
             )}
           >
-            <Icon size={18} className={view === n.id ? "text-accent" : ""} />
+            <span className="relative">
+              <Icon size={18} className={view === n.id ? "text-accent" : ""} />
+              {n.id === "approvals" && pending.length > 0 && (
+                <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-accent px-1 text-[9px] font-bold text-[#05060a]">{pending.length}</span>
+              )}
+            </span>
             {n.label.split(" ")[0]}
           </button>
         );

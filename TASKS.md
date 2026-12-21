@@ -11,12 +11,15 @@
 - [ ] **[Unclaimed]** v2 sync: Supabase (or Cloudflare D1) so tasks sync between PC and phone; Stripe only once there is something to sell.
 
 ## In Progress
+- [ ] **[Claude — `claude/integrate-grok`]** One PR combining Grok's TradeOS/Approvals/Goals branch with Calendar + Jobs; pay cards merged. Supersedes merging PR #2, `claude/calendar-and-usage` and `claude/jobs-pipeline` separately.
 - [ ] **[Claude — `claude/jobs-pipeline`]** Jobs pipeline view for Handy Van Services (stacked on `claude/calendar-and-usage`): stages, pay-week stats, chase dates, copy-ready messages, bookings by source, Command Center card, `job <name>` command. Built and verified; awaiting merge.
 - [ ] **[Claude — `claude/calendar-and-usage`]** Calendar view (worked days → daily/weekly/monthly income) + Claude block of the AI Usage card synced from real plan limits. Built and verified locally; awaiting Kiz's OK to commit/PR.
 
 ## In PR (awaiting Kiz's review/merge)
 - [x] **[Foundation]** `scripts/scaffold_app.py` (single Python generator) scaffolding the Vite + React + TypeScript + Tailwind app and glass theme tokens — Grok Bot, `grok/hub-v1-dashboard`
 - [x] **[Dashboard v1]** All six views (Command Center, To-Do Hub, Projects Launcher, Memory Vault, Plugin Radar, Agent Map) + floating command bar, localStorage persistence and seed data from Kiz's real To-Do list — Grok Bot, `grok/hub-v1-dashboard` (covers the earlier planned `grok/data-and-todos`, `claude/glass-ui-shell`, `claude/agent-map`, `grok/projects-memory-plugins` and `claude/projects-and-radar-ui` items)
+
+- [x] **[TradeOS + Approvals + 2027 Goals]** `tradeos/` demo, HUB Approvals queue, laptop/iPhone LAN config, earnings pair, 2027 Goals Timeline, `MORNING_STATUS.md` - Grok Bot, `grok/tradeos-overnight-demo`
 
 ## Done
 - [x] Initial repo scaffold & shared Grok Bot + Claude workflow rules (`AGENTS.md`, `CLAUDE.md`, `SPEC.md`, `TASKS.md`) — Grok Bot (`d2edcfb`)

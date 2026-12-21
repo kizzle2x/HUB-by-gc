@@ -14,3 +14,10 @@
 - **Claude usage**: `memory/usage.json` `claude` block now holds real plan limits read from the Claude desktop app (Pro; 5h 6%, weekly 3% at 2026-12-20 01:17 GMT). Added optional `sessionResetsAt` + `source`. UsageCard shows both reset times, labels "Synced by Claude", and a manual browser log only overrides the file when it is newer (`loggedAtMs`). CLAUDE.md: "open hub" / "update my Claude usage" → Claude refreshes the block.
 - Verified: `tsc --noEmit` = 0 errors; in-browser: marking 18+19 Dec with a £220 override gave Day £220 / Week £405 / Month £405 and weekend card £185; no console errors; test marks removed afterwards.
 - **Not live:** Claude usage is a snapshot; it updates when Claude is asked, not continuously.
+
+## 2026-12-21 — Combined Grok's TradeOS branch with Calendar + Jobs (`claude/integrate-grok`)
+- Merged `origin/grok/tradeos-overnight-demo` (PR #2) into `claude/jobs-pipeline` (which already holds `claude/calendar-and-usage`). Kiz asked for this; one PR now covers all three.
+- Conflicts resolved: types (ViewId has jobs, calendar, approvals, goals), App imports, Sidebar (all 10 pages; phone bar = Command, Jobs, To-Do, Calendar, Approvals with badge), REPO_MAP, CommandCenter.
+- Pay cards merged into one: Grok's "This week" card now uses the Calendar model (Sun–Sat pay week, editable day rate, per-day overrides); "Last pay week" is calculated, not typed. Grok's Online money log kept as-is (same localStorage key `online.entries`). KPI row: Jobs this pay week, Tasks, Focus, Agents.
+- Verified: tsc + vite build clean; browser on a separate 127.0.0.1 origin: pay-week sums (£370 this week / £185 last), Online money log, Approvals + Goals pages, 375px phone bar, no console errors; test data removed.
+- Not merged here: `claude/hvs-site` and `claude/business-plan` (docs/site only, no app conflicts).

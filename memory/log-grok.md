@@ -35,3 +35,9 @@
 - 2026-12-20: Added `memory/usage.json` (Grok real snapshot 69.2% weekly, Claude not synced / null) + AI Usage card in Command Center, and `ROLES.md` (Claude = deep coding, Grok Bot = scaffolding/research/ops/quick visuals).
 
 - **2026-12-20:** Tagged clean `template/hub-v1-base`, created `memory/approvals.json`, and wrote full Claude build brief in `prompts/for-claude.md` (Approvals UI, laptop+iPhone access, white-label template config).
+
+## 2026-12-20 (overnight) - TradeOS demo, HUB Approvals, 2027 Goals (branch `grok/tradeos-overnight-demo`)
+- Scaffolded `tradeos/` with `scripts/scaffold_tradeos.py` (single generator, then direct edits): 5 modules + live white-label Customize Brand, port 5174, host true.
+- HUB direct edits: Approvals view + context + pending badges, `vite --host` LAN config, Command Center earnings pair (This week / Online money, starts at GBP 0), 2027 Goals Timeline view, `docs/2027-goals-analysis.md`.
+- Added two example pending items to `memory/approvals.json` (merge PR, publish demo) for Kiz to test.
+- Verified: tsc + build 0 errors in app/ and tradeos/; headless Chrome 35/35 checks, 0 console errors; screenshots in /workspace/screenshots/overnight/. Wrote `MORNING_STATUS.md`. Nothing pushed to main.

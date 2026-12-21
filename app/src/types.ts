@@ -1,4 +1,4 @@
-export type ViewId = "command" | "jobs" | "todo" | "calendar" | "projects" | "memory" | "plugins" | "agents";
+export type ViewId = "command" | "jobs" | "todo" | "calendar" | "approvals" | "goals" | "projects" | "memory" | "plugins" | "agents";
 
 /* ---------- Jobs pipeline (Handy Van Services, later client work) ---------- */
 export type JobStage = "Enquiry" | "Quoted" | "Booked" | "Done" | "Reviewed" | "Lost";
