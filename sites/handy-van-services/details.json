@@ -3,8 +3,8 @@
   "businessName": "Handy Van Services",
   "town": "",
   "areas": [],
-  "whatsapp": "",
-  "phoneDisplay": "",
+  "whatsapp": "07449897413",
+  "phoneDisplay": "07449 897413",
   "email": "",
   "hours": "",
   "dadName": "",
@@ -23,7 +23,7 @@
     "publicLiability": false
   },
   "wasteCarrierLicence": false,
-  "instagram": "",
+  "instagram": "https://www.instagram.com/handyvanservices/",
   "googleReviewLink": "",
   "siteUrl": "",
   "reviews": []

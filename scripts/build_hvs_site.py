@@ -219,7 +219,12 @@ def build_html(d):
     years = val(d, "carpenterYears", "X")
     deposit = val(d, "deposit", "deposit")
     hours = val(d, "hours", "working days and hours")
-    insta = f'<li><a href="{esc(d["instagram"])}" rel="noopener">Instagram</a></li>' if d.get("instagram") else ""
+    insta = ""
+    insta_proof = ""
+    if d.get("instagram"):
+        handle = "@" + d["instagram"].rstrip("/").split("/")[-1].lstrip("@")
+        insta = f'<li><a href="{esc(d["instagram"])}" rel="noopener">Instagram {esc(handle)}</a></li>'
+        insta_proof = f'<a class="insta" href="{esc(d["instagram"])}" rel="noopener">See our latest jobs on Instagram {esc(handle)}</a>'
     email = f'<li><a href="mailto:{esc(d["email"])}">{esc(d["email"])}</a></li>' if d.get("email") else ""
     canonical = f'<link rel="canonical" href="{esc(d["siteUrl"])}">' if d.get("siteUrl") else ""
 
@@ -245,6 +250,7 @@ def build_html(d):
         "@@WA_NUM@@": esc(wa),
         "@@BIZ_JS@@": json.dumps(name),
         "@@INSTA@@": insta,
+        "@@INSTA_PROOF@@": insta_proof,
         "@@EMAIL@@": email,
         "@@TIPRUN_OPT@@": '<option>Tip run</option>' if d.get("wasteCarrierLicence") else "",
     }.items():
@@ -310,6 +316,9 @@ mark.todo{background:#ffe48a;color:#5a3d00;padding:0 4px;border-radius:4px;font-
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hero .ctas .ghost{color:#fff}
 .hero .note{margin-top:14px;font-size:14px;opacity:.75}
+a.insta{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hero a.insta{color:var(--amber)}
+p:empty{display:none}
 .vanart{width:100%;height:auto;filter:drop-shadow(0 20px 30px #0006)}
 .trust{background:#0c1924;color:#fff}
 .trust ul{list-style:none;margin:0;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font-weight:700;font-size:15px}
@@ -408,6 +417,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
         @@WA@@
       </div>
       <p class="note">Send a photo and your postcode. We reply with a fixed price, usually the same day.</p>
+      <p class="note">@@INSTA_PROOF@@</p>
     </div>
     <svg class="vanart" viewBox="0 0 420 260" role="img" aria-label="Illustration of a white van">
       <ellipse cx="210" cy="232" rx="190" ry="14" fill="#00000040"/>
@@ -462,6 +472,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:16px;co
       <h2>A family business, not a call centre</h2>
       <p>We're a family team. One of us handles the van: removals, deliveries and collections. The other is a carpenter who can fit, fix or build pretty much anything. Book one, get both.</p>
       <p>We treat your things like our own: blankets, straps and a tidy van on every job.</p>
+      <p>@@INSTA_PROOF@@</p>
     </div>
     <div class="who">
       <h3>Meet the carpenter</h3>
