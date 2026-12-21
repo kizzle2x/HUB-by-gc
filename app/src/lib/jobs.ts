@@ -17,7 +17,9 @@ export function isOpen(j: Job): boolean {
 
 /** YYYY-MM-DD (Europe/London) the job was created. */
 export function createdYmd(j: Job): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date(j.createdAt));
+  const d = new Date(j.createdAt);
+  if (Number.isNaN(d.getTime())) return ""; // bad/hand-edited data must not crash the Command Center
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(d);
 }
 
 export interface JobStats {

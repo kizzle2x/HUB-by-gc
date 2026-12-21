@@ -52,7 +52,7 @@ _Last updated: 2026-12-20 (Approvals, 2027 Goals, TradeOS demo)_
 | Path | What lives there |
 | --- | --- |
 | `app/package.json` | Scripts: `dev` (`vite --host`, LAN-reachable), `build` (`tsc --noEmit && vite build`), `typecheck`, `preview`. |
-| `app/index.html`, `app/vite.config.ts` (allows importing ../memory/usage.json in dev), `app/tsconfig.json`, `app/tailwind.config.js`, `app/postcss.config.js` | Vite / TypeScript / Tailwind config (glass shadows + animations live in `tailwind.config.js`). |
+| `app/index.html`, `app/vite.config.ts` (allows importing ../memory/usage.json in dev), `app/tsconfig.json`, `app/tailwind.config.js`, `app/postcss.config.js` | Vite / TypeScript / Tailwind config (`npm run dev` = this PC only; `npm run dev:phone` = also reachable from the iPhone on the same Wi-Fi) (glass shadows + animations live in `tailwind.config.js`). |
 | `app/README.md` | How to run and where things live inside the app. |
 | `app/public/favicon.svg` | App icon. |
 | `app/src/main.tsx`, `app/src/App.tsx` | Entry point and shell (ambient orbs, sidebar, active view, command bar, toast). |

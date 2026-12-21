@@ -21,3 +21,5 @@
 - Pay cards merged into one: Grok's "This week" card now uses the Calendar model (Sun–Sat pay week, editable day rate, per-day overrides); "Last pay week" is calculated, not typed. Grok's Online money log kept as-is (same localStorage key `online.entries`). KPI row: Jobs this pay week, Tasks, Focus, Agents.
 - Verified: tsc + vite build clean; browser on a separate 127.0.0.1 origin: pay-week sums (£370 this week / £185 last), Online money log, Approvals + Goals pages, 375px phone bar, no console errors; test data removed.
 - Not merged here: `claude/hvs-site` and `claude/business-plan` (docs/site only, no app conflicts).
+
+- 2026-12-21 (review fixes on `claude/integrate-grok`): plugin code review found 8 issues; fixed 6 (LAN-exposed dev server -> opt-in `npm run dev:phone` + fs limited to app/ and memory/; storage shape guard; full Export; approvals policy follows the repo file; Reopen sets a chase date; Calendar year average + shared payWeek). Not done: a phone 'More' tab for the 5 views not in the bottom bar; remaining duplicate date/format helpers in Jobs/Goals/CommandCenter.

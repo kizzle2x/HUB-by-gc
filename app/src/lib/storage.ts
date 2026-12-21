@@ -3,12 +3,27 @@ import type { Dispatch, SetStateAction } from "react";
 
 export const STORAGE_PREFIX = "hubbygc.v1.";
 
+/**
+ * Cheap guard against stale or hand-edited storage: a list must still be a list, an object
+ * an object, a number a number. Anything else falls back to the default instead of crashing
+ * the app on .map/.filter (one bad key used to white-screen the whole hub).
+ */
+function sameShape(value: unknown, initial: unknown): boolean {
+  if (Array.isArray(initial)) return Array.isArray(value);
+  if (initial !== null && typeof initial === "object") return value !== null && typeof value === "object" && !Array.isArray(value);
+  if (initial === null || initial === undefined) return true;
+  return typeof value === typeof initial;
+}
+
 export function useLocalStorage<T>(key: string, initial: T): [T, Dispatch<SetStateAction<T>>] {
   const fullKey = STORAGE_PREFIX + key;
   const [value, setValue] = useState<T>(() => {
     try {
       const raw = window.localStorage.getItem(fullKey);
-      if (raw !== null) return JSON.parse(raw) as T;
+      if (raw !== null) {
+        const parsed: unknown = JSON.parse(raw);
+        if (sameShape(parsed, initial)) return parsed as T;
+      }
     } catch {
       /* ignore corrupt storage */
     }

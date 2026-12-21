@@ -355,6 +355,19 @@ export function HubProvider({ children }: { children: ReactNode }) {
 
   /* ---------- export / reset ---------- */
   const exportJSON = useCallback(() => {
+    // Every hubbygc.v1.* key, so nothing a view stores on its own (online money, goal ticks,
+    // approvals, usage log, accent) is lost if Kiz exports and then resets.
+    const storage: Record<string, unknown> = {};
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (!k || !k.startsWith(STORAGE_PREFIX)) continue;
+      const raw = window.localStorage.getItem(k);
+      try {
+        storage[k.slice(STORAGE_PREFIX.length)] = raw === null ? null : JSON.parse(raw);
+      } catch {
+        storage[k.slice(STORAGE_PREFIX.length)] = raw;
+      }
+    }
     const data = {
       app: "HUB-by-gc",
       exportedAt: new Date().toISOString(),
@@ -368,6 +381,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       dayRate,
       jobs,
       timer,
+      storage,
     };
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);

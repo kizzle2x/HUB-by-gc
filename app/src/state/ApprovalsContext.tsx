@@ -34,7 +34,26 @@ function stamp(): string {
 export function ApprovalsProvider({ children }: { children: ReactNode }) {
   const [statusMap, setStatusMap] = useLocalStorage<Record<string, { status: ApprovalStatus; at: string }>>("approvals.status", {});
   const [log, setLog] = useLocalStorage<DecisionEntry[]>("approvals.log", []);
-  const [policy, setPolicy] = useLocalStorage<ApprovalPolicy>("approvals.policy", APPROVALS.policy);
+  // Kiz's edits are kept only while memory/approvals.json's policy is unchanged. When Grok or
+  // Claude update the file, the hub shows the new rules instead of a stale browser copy.
+  const repoPolicyKey = JSON.stringify(APPROVALS.policy);
+  const [stored, setStored] = useLocalStorage<{ src: string; policy: ApprovalPolicy }>("approvals.policyV2", {
+    src: repoPolicyKey,
+    policy: APPROVALS.policy,
+  });
+  const policy = useMemo<ApprovalPolicy>(() => {
+    const p = stored.policy;
+    const valid = p && Array.isArray(p.requireApprovalFor) && Array.isArray(p.autoAllowed);
+    return valid && stored.src === repoPolicyKey ? p : APPROVALS.policy;
+  }, [stored, repoPolicyKey]);
+  const setPolicy = useCallback(
+    (next: ApprovalPolicy | ((p: ApprovalPolicy) => ApprovalPolicy)) =>
+      setStored((s) => {
+        const base = s.src === repoPolicyKey && Array.isArray(s.policy?.requireApprovalFor) && Array.isArray(s.policy?.autoAllowed) ? s.policy : APPROVALS.policy;
+        return { src: repoPolicyKey, policy: typeof next === "function" ? next(base) : next };
+      }),
+    [setStored, repoPolicyKey],
+  );
 
   const items = useMemo<ApprovalItem[]>(
     () =>

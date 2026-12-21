@@ -222,7 +222,7 @@ function JobCard({ job, today, onEdit }: { job: Job; today: string; onEdit: () =
 }
 
 export function Jobs() {
-  const { jobs, setJobStage, notify } = useHub();
+  const { jobs, setJobStage, updateJob, notify } = useHub();
   const now = useNow(60_000);
   const today = londonISODate(now);
   const stats = useMemo(() => jobStats(jobs, today), [jobs, today]);
@@ -312,7 +312,9 @@ export function Jobs() {
                   className="btn !py-1 text-[11px]"
                   onClick={() => {
                     setJobStage(j.id, "Quoted");
-                    notify(j.customer + " back in Quoted");
+                    // Lost cleared the chase date; give the reopened quote one so it shows in "Chase today".
+                    updateJob(j.id, { followUp: shiftYmd(today, 1) });
+                    notify(j.customer + " back in Quoted, chase tomorrow");
                   }}
                 >
                   Reopen

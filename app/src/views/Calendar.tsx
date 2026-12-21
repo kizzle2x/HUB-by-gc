@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BriefcaseBusiness, CalendarDays, Check, ChevronLeft, ChevronRight, PoundSterling } from "lucide-react";
 import { Glass, PageHeader, SectionTitle, Toggle, cx } from "../components/ui";
-import { londonISODate, useNow } from "../lib/time";
+import { londonISODate, payWeek, useNow } from "../lib/time";
 import { useHub } from "../state/HubContext";
 
 /* All dates are "YYYY-MM-DD" in Europe/London, the same keys the weekend card uses,
@@ -20,22 +20,13 @@ function toYmd(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
-function addDays(ymd: string, n: number): string {
-  const d = toDate(ymd);
-  d.setUTCDate(d.getUTCDate() + n);
-  return toYmd(d);
-}
-
 /** Position in the pay week: 0 = Sunday ... 6 = Saturday. */
 function weekIndex(ymd: string): number {
   return toDate(ymd).getUTCDay();
 }
 
-/** The Sunday-to-Saturday pay week containing ymd. */
-function weekOf(ymd: string): string[] {
-  const start = addDays(ymd, -weekIndex(ymd));
-  return Array.from({ length: 7 }, (_, i) => addDays(start, i));
-}
+/** The Sunday-to-Saturday pay week containing ymd (single definition lives in lib/time). */
+const weekOf = payWeek;
 
 function monthKey(ymd: string): string {
   return ymd.slice(0, 7);
@@ -112,6 +103,7 @@ export function Calendar() {
     () => Object.keys(earnings).filter((d) => d.startsWith(yearKey)).reduce((s, d) => s + incomeFor(d), 0),
     [earnings, yearKey, incomeFor],
   );
+  const yearWorked = useMemo(() => Object.keys(earnings).filter((d) => d.startsWith(yearKey) && earnings[d]).length, [earnings, yearKey]);
 
   const pick = (ymd: string) => {
     setSelected(ymd);
@@ -174,7 +166,7 @@ export function Calendar() {
         <Stat label={selected === today ? "Today" : "Day"} value={gbp(dayTotal)} sub={dayShort(selected) + (selWorked ? " - worked" : " - not worked")} accent={dayTotal > 0} />
         <Stat label="Pay week" value={gbp(weekTotal)} sub={dayShort(week[0]) + " - " + dayShort(week[6]) + " - " + worked(week) + " day" + (worked(week) === 1 ? "" : "s")} />
         <Stat label="Month" value={gbp(monthTotal)} sub={monthLabel(shown) + " - " + monthWorked + " day" + (monthWorked === 1 ? "" : "s")} />
-        <Stat label={"Year " + yearKey} value={gbp(yearTotal)} sub={"Avg " + gbp(monthWorked ? Math.round((monthTotal / monthWorked) * 100) / 100 : 0) + " per worked day this month"} />
+        <Stat label={"Year " + yearKey} value={gbp(yearTotal)} sub={"Avg " + gbp(yearWorked ? Math.round((yearTotal / yearWorked) * 100) / 100 : 0) + " per worked day this year"} />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_300px]">
