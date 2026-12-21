@@ -73,5 +73,14 @@ I can't log in to Instagram for you. Entering your password, or running the acco
 1. Intro: the van, the two of you, what you do. 2. Price guide graphic. 3. Areas covered graphic. 4–9. Real jobs as they happen.
 
 ## Notes
-- @aidendjohnston: I couldn't look at this profile. Auto mode blocked fetching Instagram pages. Tell me what you like about it (or allow me to look), and I'll fold it into the plan above.
+- @aidendjohnston (looked at 21 Dec 2026, public page only, no login):
+  - **Who he is:** a Dallas student, about 40k followers and around 180 posts. His bio says "posting every day until we make it".
+  - **His format:** a daily numbered reel ("Day 147", "Day 146", …). Each cover is his face plus a short title, such as "$3K AI Stack for $0", "Prompts vs Gates", "$1M/mo Operator", "How I Keep Up With AI". He posts about AI and making money online.
+  - **What we copy:**
+    1. A visible daily streak: "Day 1 of building a family van business".
+    2. The same cover template every time: big day number, a 3–5 word title, a real face, the same font.
+    3. One idea per reel, under 45 seconds.
+    4. A promise in the bio that he keeps.
+  - **What we don't copy:** his topic. HVS posts real jobs, prices and before/after shots. Money and AI hype doesn't win a removals customer.
+  - **Next:** a "Day N" cover template in the HVS colours (blue, yellow, plywood), added to the first-9-posts plan above.
 - Claims on the site and in posts stay ones you can back up: no invented reviews, no "fully insured" until you are.
