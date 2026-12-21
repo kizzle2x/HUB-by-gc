@@ -11,7 +11,9 @@ import type { ViewId } from "../types";
  * import.meta.env.MODE ("vite build --mode template") at build time, so the personal branches are dropped
  * from the template bundle entirely (checked by grepping dist/ after the build).
  */
-export const TEMPLATE_MODE = import.meta.env.MODE === "template" || import.meta.env.VITE_TEMPLATE_MODE === "true";
+// One switch only: the build mode. vite.config.ts uses the same check to swap the data files,
+// so the screens and the bundled data can never disagree.
+export const TEMPLATE_MODE = import.meta.env.MODE === "template";
 
 export type AccentId = "pink" | "green" | "ice";
 
