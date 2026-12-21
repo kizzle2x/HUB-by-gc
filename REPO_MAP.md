@@ -26,7 +26,8 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | --- | --- |
 | `sites/handy-van-services/details.json` | The only file to edit for the HVS site: town, areas, WhatsApp, phone, hours, prices, deposit, insurance, real reviews. |
 | `sites/handy-van-services/index.html` | Generated one-page site (quote form opens WhatsApp). Don't hand-edit. |
-| `sites/handy-van-services/google-profile.md` | Generated copy-paste text for the Google Business Profile. |
+| `sites/handy-van-services/google-profile.md` | Generated copy-paste text for the Google Business Profile, plus the WhatsApp Business setup (greeting/away messages, quick replies, labels). |
+| `sites/handy-van-services/share.png` | Generated 1200×630 link-preview image (WhatsApp / Instagram / Facebook). `robots.txt` + `sitemap.xml` are also generated once `siteUrl` is set. |
 | `sites/handy-van-services/README.md` | How to update and publish the site. |
 
 ## Inside `docs/`
@@ -50,7 +51,7 @@ _Last updated: 2026-12-19 (v1 app scaffold)_
 | Path | What lives there |
 | --- | --- |
 | `scripts/scaffold_app.py` | ONE-TIME generator that wrote everything under `app/` (config, glass design system, state, 6 views, seed data). Refuses to overwrite unless `--force`. After the first run, edit `app/` files directly instead of re-running. |
-| `scripts/build_hvs_site.py` | Generator for the Handy Van Services site: reads `sites/handy-van-services/details.json`, writes `index.html` + `google-profile.md`. Re-run after every details change (`--check` lists what's missing). |
+| `scripts/build_hvs_site.py` | Generator for the Handy Van Services site: reads `sites/handy-van-services/details.json`, writes `index.html`, `google-profile.md` and `share.png` (Pillow). Re-run after every details change (`--check` lists what's missing). |
 | `scripts/.gitkeep` | Placeholder; generator and helper scripts go here. |
 
 ## Inside `app/`

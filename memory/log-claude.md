@@ -12,3 +12,5 @@
   - WhatsApp messages say "(from your website)" so the source can be logged as Website in the HUB Jobs tracker.
   - Schema stays LocalBusiness-type with town only (no home address), no review/aggregateRating and no FAQPage.
 - Verified in the browser: form branching, the WhatsApp message (447449897413, tagged, postcodes upper-cased), 375px with no overflow.
+
+- 2026-12-21 (later): HVS site gets a generated link-preview image (share.png, og:image) and robots/sitemap once siteUrl is set; google-profile.md gets a WhatsApp Business setup (greeting, away message, quick replies, labels matching the Jobs stages); review request made neutral per Google's rules.

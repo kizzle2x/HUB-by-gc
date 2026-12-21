@@ -40,5 +40,24 @@ Handy Van Services is a family-run man and van and carpentry business covering [
 3. "Moving in January? Book early for weekend slots. Send a photo and postcode for a fixed price."
 4. A thank-you to a customer (first name only, with their OK).
 
-## Review request (send the same day as the job)
-Thanks again today! If you were happy, a quick Google review really helps a small family business: [your Google review link]
+## Review request (send the same day as the job, to every customer)
+Thanks again today! Would you mind leaving a quick Google review? Honest feedback really helps a small family business: [your Google review link]
+
+(Google's rules: ask every customer the same way, never offer a discount for a review, never ask for 5 stars. Reply to every review, good or bad.)
+
+# WhatsApp Business setup (free, 15 minutes, on the business SIM)
+Install **WhatsApp Business** (not normal WhatsApp) on the phone with 07449 897413. Then in Settings → Business tools:
+
+- **Business profile:** category "Moving company", description from the top of this file, hours, website, Instagram.
+- **Greeting message** (new chats):
+  > Hi, thanks for messaging Handy Van Services! Send a photo of the item or job, both postcodes and your date, and we'll come back with a fixed price.
+- **Away message** (outside hours, or set it while you're on a job):
+  > Thanks for your message! We're out on a job right now. Send photos + postcodes and we'll reply with a fixed price as soon as we're back.
+- **Quick replies** (type / to use them):
+  - `/price`: "Thanks! For a fixed price please send: a photo, pickup and drop-off postcodes, floors/stairs, and the date."
+  - `/deposit`: "Great, that's booked in pencil. A [deposit] deposit secures the date, and the rest is paid on the day."
+  - `/chase`: "Hi, just checking you got our price? Happy to hold the date for you if you'd like it."
+  - `/review`: the review request above.
+- **Labels:** New enquiry, Quoted, Booked, Done. They match the stages in the HUB Jobs tracker.
+
+Log every enquiry in the HUB (type `job <name> <notes>` in the command bar). Messages from the website start with "(from your website)", so mark those as source **Website**.
